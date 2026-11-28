@@ -1,17 +1,17 @@
 {
   "status": "ok",
-  "lastAttemptAt": "2026-11-28T09:21:59.193Z",
-  "lastSuccessAt": "2026-11-28T09:21:59.193Z",
-  "dataAt": "2026-11-28T09:14:35.894Z",
+  "lastAttemptAt": "2026-11-28T21:22:02.288Z",
+  "lastSuccessAt": "2026-11-28T21:22:02.288Z",
+  "dataAt": "2026-11-28T21:14:35.870Z",
   "error": null,
-  "quotaRemaining": 132,
-  "quotaAt": "2026-11-28T09:21:59.193Z",
+  "quotaRemaining": 130,
+  "quotaAt": "2026-11-28T21:22:02.288Z",
   "nextAttemptAt": null,
   "authBlocked": false,
   "collector": "cloudflare-cron",
   "lastDecision": {
-    "at": "2026-11-28T13:21:59.086Z",
-    "reason": "interval_or_normal_budget",
+    "at": "2026-11-28T21:22:02.288Z",
+    "reason": "request_reserved",
     "area": null
   }
 }
