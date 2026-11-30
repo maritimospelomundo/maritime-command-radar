@@ -1,6 +1,6 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-11-30T12:05:54.433Z",
+  "generatedAt": "2026-11-30T12:09:32.513Z",
   "timezone": "UTC",
   "status": {
     "code": "operational",
@@ -9118,8 +9118,8 @@
       {
         "label": "AÇÃO AGORA",
         "level": "live",
-        "value": "VesselAPI · 0 d 2 h 46 min",
-        "summary": "Fonte priorizada: VesselAPI, pelo UTC original mais recente. VesselAPI: 22°49.370′ S · 043°08.579′ W, observado em 2026-11-30T09:19:37.747Z, idade 0 d 2 h 46 min. MarineTraffic: 22°49.620′ S · 043°08.650′ W, observado em 2026-11-30T03:11:00Z, idade 0 d 8 h 54 min. SPOT: 22°49.633′ S · 043°08.674′ W, observado em 2026-11-25T14:17:40+0000, idade 4 d 21 h 48 min, bateria GOOD. SPOT está há mais de 24 h sem novo ponto consolidado. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
+        "value": "VesselAPI · 0 d 2 h 49 min",
+        "summary": "Fonte priorizada: VesselAPI, pelo UTC original mais recente. VesselAPI: 22°49.370′ S · 043°08.579′ W, observado em 2026-11-30T09:19:37.747Z, idade 0 d 2 h 49 min. MarineTraffic: 22°49.620′ S · 043°08.650′ W, observado em 2026-11-30T03:11:00Z, idade 0 d 8 h 58 min. SPOT: 22°49.633′ S · 043°08.674′ W, observado em 2026-11-25T14:17:40+0000, idade 4 d 21 h 51 min, bateria GOOD. SPOT está há mais de 24 h sem novo ponto consolidado. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
       },
       {
         "label": "PRÓXIMAS 72 H",
@@ -9892,7 +9892,7 @@
       "market": "A-43 é leilão de alocação de longo prazo e não altera por si só capacidade diária, calado ou garantia fora dos pacotes. Booking permanece o único mecanismo que garante data.",
       "geopolitics": "Baixo risco de conflito; risco operacional concentrado em disponibilidade hídrica, regras de reserva e competição por slots.",
       "authority": "Autoridad del Canal de Panamá (ACP)",
-      "reporting": "ETA/pre-arrival, documentação e reserva via agente/ACP. A-43 não publicou mudança de limite, formato ou frequência de reporte; a consulta oficial é de 29 nov.",
+      "reporting": "ETA/pre-arrival, documentação e reserva via agente/ACP. A-43 não publicou mudança de limite, formato ou frequência de reporte; consulta oficial de 30 nov.",
       "masterFocus": [
         "Confirmar reserva e janela: desde 12 nov. a capacidade anunciada é 34 slots/dia, incluindo 19 Super Panamax; chegada sem booking pode ter espera extensa.",
         "Validar calado TFW contra o novo máximo Neopanamax de 15,24 m (50,0 pés), além de carga perigosa, documentação e condição real do lago.",
@@ -10529,7 +10529,7 @@
       {
         "category": "POSIÇÃO",
         "title": "VesselAPI é a fonte consolidada mais recente",
-        "summary": "Fonte priorizada: VesselAPI, pelo UTC original mais recente. VesselAPI: 22°49.370′ S · 043°08.579′ W, observado em 2026-11-30T09:19:37.747Z, idade 0 d 2 h 46 min. MarineTraffic: 22°49.620′ S · 043°08.650′ W, observado em 2026-11-30T03:11:00Z, idade 0 d 8 h 54 min. SPOT: 22°49.633′ S · 043°08.674′ W, observado em 2026-11-25T14:17:40+0000, idade 4 d 21 h 48 min, bateria GOOD. SPOT está há mais de 24 h sem novo ponto consolidado. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
+        "summary": "Fonte priorizada: VesselAPI, pelo UTC original mais recente. VesselAPI: 22°49.370′ S · 043°08.579′ W, observado em 2026-11-30T09:19:37.747Z, idade 0 d 2 h 49 min. MarineTraffic: 22°49.620′ S · 043°08.650′ W, observado em 2026-11-30T03:11:00Z, idade 0 d 8 h 58 min. SPOT: 22°49.633′ S · 043°08.674′ W, observado em 2026-11-25T14:17:40+0000, idade 4 d 21 h 51 min, bateria GOOD. SPOT está há mais de 24 h sem novo ponto consolidado. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
       },
       {
         "category": "ROTA",
@@ -10622,7 +10622,7 @@
     },
     {
       "name": "Baltic Exchange",
-      "url": "https://www.balticexchange.com/en/data-services/WeeklyRoundup/tanker/news/2026/tanker-report-week-47.html",
+      "url": "https://www.balticexchange.com/en/data-services/WeeklyRoundup/tanker/news/2026/tanker-report-week-48.html",
       "scope": "W48 publicada em 27 nov.: TD3C, TD20 e TD7 em níveis extremos; TD19 recuou no Atlântico. TCEs de rotas padronizadas, não fixtures individuais.",
       "typeLabel": "Oficial"
     },
@@ -10659,7 +10659,7 @@
     {
       "name": "Paris MoU",
       "url": "https://parismou.org/paris-and-tokyo-mous-launch-2026-concentrated-inspection-campaign-on-cargo-securing/",
-      "scope": "CIC Cargo Securing ativa de 1 set. a 30 nov. 2026; reconfirmada em 29 nov.",
+      "scope": "CIC Cargo Securing ativa de 1 set. a 30 nov. 2026; reconfirmada oficialmente em 30 nov.",
       "typeLabel": "Oficial"
     },
     {
