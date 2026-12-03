@@ -9397,7 +9397,7 @@
   },
   "market": {
     "week": "W48",
-    "sourceLabel": "BDTI/BCTI com proxy histórico público de 2 dez.; VLSFO indicativo de Singapura, Rotterdam e Fujairah no fechamento de 2 dez. Baltic W48 permanece o roundup oficial semanal mais recente localizado; benchmarks TC de 1 ano permanecem nas referências públicas W42/W41.",
+    "sourceLabel": "BDTI/BCTI com proxy histórico público de 2 dez.; VLSFO estimado por fontes abertas Laminar361/Bunker Index para Singapura, Rotterdam e Fujairah no fechamento de 2 dez. Baltic W48 permanece o roundup oficial semanal mais recente localizado; benchmarks TC de 1 ano permanecem nas referências públicas W42/W41.",
     "benchmarks": [
       {
         "segment": "VLCC",
@@ -10835,9 +10835,9 @@
       "typeLabel": "Imprensa / complementar"
     },
     {
-      "name": "Ship & Bunker — preços mundiais",
-      "url": "https://shipandbunker.com/prices",
-      "scope": "VLSFO indicativo aberto de 2 dez.: Singapura US$ 826/t, Rotterdam US$ 678/t e Fujairah US$ 820/t; estimativas de fechamento, não cotações firmes.",
+      "name": "Laminar361 / Bunker Index — VLSFO",
+      "url": "https://www.laminar361.com/bunker-prices",
+      "scope": "VLSFO estimado em fontes abertas para o fechamento de 2 dez.: Singapura US$ 826/t, Rotterdam US$ 678/t e Fujairah US$ 820/t; valores indicativos, não cotações firmes.",
       "typeLabel": "Indústria / complementar"
     },
     {
@@ -11003,9 +11003,9 @@
       "typeLabel": "Oficial / mercado público"
     },
     {
-      "name": "Ship & Bunker — VLSFO",
-      "url": "https://shipandbunker.com/prices",
-      "scope": "Referências indicativas abertas de 2 dez. para Singapura, Rotterdam e Fujairah; confirmar stem, especificação e entrega.",
+      "name": "Laminar361 — VLSFO",
+      "url": "https://www.laminar361.com/bunker-prices",
+      "scope": "Estimativas indicativas abertas de 2 dez. para Singapura, Rotterdam e Fujairah; confirmar stem, especificação e entrega.",
       "typeLabel": "Indústria / mercado público"
     }
   ],
