@@ -8314,7 +8314,7 @@
   "vesselApiPosition": {
     "label": "VesselAPI",
     "provider": "VesselAPI terrestrial AIS",
-    "checkedAt": "2026-12-10T07:46:52.215Z",
+    "checkedAt": "2026-12-11T00:57:01.716Z",
     "refreshIntervalMinutes": 360,
     "history": [
       {
@@ -9924,19 +9924,55 @@
         "sog": 0,
         "cog": 330.1,
         "heading": 23
+      },
+      {
+        "dateTime": "2026-12-10T09:17:10.000Z",
+        "unixTime": 1796894230,
+        "latitude": -23.73466,
+        "longitude": -45.35621,
+        "eventType": "Position Report",
+        "sourceType": "terrestrial",
+        "importedAt": "2026-12-11T00:57:01.706Z",
+        "sog": 0,
+        "cog": 330.9,
+        "heading": 241
+      },
+      {
+        "dateTime": "2026-12-10T15:17:10.318Z",
+        "unixTime": 1796915830,
+        "latitude": -23.73403,
+        "longitude": -45.35929,
+        "eventType": "Position Report",
+        "sourceType": "terrestrial",
+        "importedAt": "2026-12-11T00:57:01.712Z",
+        "sog": 0,
+        "cog": 225.6,
+        "heading": 132
+      },
+      {
+        "dateTime": "2026-12-10T21:20:10.000Z",
+        "unixTime": 1796937610,
+        "latitude": -23.7379,
+        "longitude": -45.35821,
+        "eventType": "Position Report",
+        "sourceType": "terrestrial",
+        "importedAt": "2026-12-11T00:57:01.716Z",
+        "sog": 0,
+        "cog": 345.8,
+        "heading": 354
       }
     ],
     "lastKnown": {
-      "dateTime": "2026-12-10T03:47:10.000Z",
-      "unixTime": 1796874430,
-      "latitude": -23.73789,
-      "longitude": -45.35922,
+      "dateTime": "2026-12-10T21:20:10.000Z",
+      "unixTime": 1796937610,
+      "latitude": -23.7379,
+      "longitude": -45.35821,
       "eventType": "Position Report",
       "sourceType": "terrestrial",
-      "importedAt": "2026-12-10T07:46:52.215Z",
+      "importedAt": "2026-12-11T00:57:01.716Z",
       "sog": 0,
-      "cog": 330.1,
-      "heading": 23
+      "cog": 345.8,
+      "heading": 354
     }
   },
   "dailyWatch": {
