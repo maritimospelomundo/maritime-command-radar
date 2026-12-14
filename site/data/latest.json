@@ -8428,7 +8428,7 @@
   "vesselApiPosition": {
     "label": "VesselAPI",
     "provider": "VesselAPI terrestrial AIS",
-    "checkedAt": "2026-12-13T14:02:12.825Z",
+    "checkedAt": "2026-12-14T05:12:03.757Z",
     "refreshIntervalMinutes": 360,
     "history": [
       {
@@ -10170,19 +10170,55 @@
         "sog": 0,
         "cog": 298.5,
         "heading": 207
+      },
+      {
+        "dateTime": "2026-12-13T15:46:11.000Z",
+        "unixTime": 1797176771,
+        "latitude": -23.12085,
+        "longitude": -44.39762,
+        "eventType": "Position Report",
+        "sourceType": "terrestrial",
+        "importedAt": "2026-12-14T05:12:03.749Z",
+        "sog": 0,
+        "cog": 185.5,
+        "heading": 176
+      },
+      {
+        "dateTime": "2026-12-13T16:31:07.000Z",
+        "unixTime": 1797179467,
+        "latitude": -23.12082,
+        "longitude": -44.39773,
+        "eventType": "Position Report",
+        "sourceType": "terrestrial",
+        "importedAt": "2026-12-14T05:12:03.754Z",
+        "sog": 0,
+        "cog": 64,
+        "heading": 170
+      },
+      {
+        "dateTime": "2026-12-14T03:37:47.000Z",
+        "unixTime": 1797219467,
+        "latitude": -23.07261,
+        "longitude": -44.24529,
+        "eventType": "Position Report",
+        "sourceType": "terrestrial",
+        "importedAt": "2026-12-14T05:12:03.757Z",
+        "sog": 6.3,
+        "cog": 49,
+        "heading": 59
       }
     ],
     "lastKnown": {
-      "dateTime": "2026-12-13T09:01:07.000Z",
-      "unixTime": 1797152467,
-      "latitude": -23.12102,
-      "longitude": -44.39598,
+      "dateTime": "2026-12-14T03:37:47.000Z",
+      "unixTime": 1797219467,
+      "latitude": -23.07261,
+      "longitude": -44.24529,
       "eventType": "Position Report",
       "sourceType": "terrestrial",
-      "importedAt": "2026-12-13T14:02:12.825Z",
-      "sog": 0,
-      "cog": 298.5,
-      "heading": 207
+      "importedAt": "2026-12-14T05:12:03.757Z",
+      "sog": 6.3,
+      "cog": 49,
+      "heading": 59
     }
   },
   "dailyWatch": {
@@ -12099,4 +12135,3 @@
     ]
   }
 }
-
