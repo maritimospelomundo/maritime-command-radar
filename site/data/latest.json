@@ -8521,7 +8521,7 @@
   "vesselApiPosition": {
     "label": "VesselAPI",
     "provider": "VesselAPI terrestrial AIS",
-    "checkedAt": "2026-12-16T07:53:07.175Z",
+    "checkedAt": "2026-12-16T18:38:55.014Z",
     "refreshIntervalMinutes": 360,
     "history": [
       {
@@ -10347,19 +10347,43 @@
         "sog": 11.6,
         "cog": 100.1,
         "heading": 99
+      },
+      {
+        "dateTime": "2026-12-16T09:14:05.000Z",
+        "unixTime": 1797412445,
+        "latitude": -23.59195,
+        "longitude": -42.80909,
+        "eventType": "Position Report",
+        "sourceType": "terrestrial",
+        "importedAt": "2026-12-16T18:38:55.011Z",
+        "sog": 10.6,
+        "cog": 100.1,
+        "heading": 100
+      },
+      {
+        "dateTime": "2026-12-16T14:20:25.000Z",
+        "unixTime": 1797430825,
+        "latitude": -23.87401,
+        "longitude": -41.8436,
+        "eventType": "Position Report",
+        "sourceType": "terrestrial",
+        "importedAt": "2026-12-16T18:38:55.014Z",
+        "sog": 10.7,
+        "cog": 112.6,
+        "heading": 110
       }
     ],
     "lastKnown": {
-      "dateTime": "2026-12-16T04:19:55.000Z",
-      "unixTime": 1797394795,
-      "latitude": -23.43628,
-      "longitude": -43.7479,
+      "dateTime": "2026-12-16T14:20:25.000Z",
+      "unixTime": 1797430825,
+      "latitude": -23.87401,
+      "longitude": -41.8436,
       "eventType": "Position Report",
       "sourceType": "terrestrial",
-      "importedAt": "2026-12-16T07:53:07.175Z",
-      "sog": 11.6,
-      "cog": 100.1,
-      "heading": 99
+      "importedAt": "2026-12-16T18:38:55.014Z",
+      "sog": 10.7,
+      "cog": 112.6,
+      "heading": 110
     }
   },
   "dailyWatch": {
