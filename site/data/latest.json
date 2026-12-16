@@ -5973,42 +5973,18 @@
       "Any validated MarineTraffic notification with observed UTC time and position"
     ],
     "lastKnown": {
-      "dateTime": "2026-12-16T03:11:00Z",
-      "latitude": -23.3905,
-      "longitude": -43.986,
-      "eventType": "Position Report",
+      "dateTime": "2026-12-16T14:57:00Z",
+      "latitude": -23.909,
+      "longitude": -41.732,
+      "eventType": "Noon Position Report",
       "sourceType": "terrestrial",
       "positionSource": "TERR-AIS",
-      "sog": 11.6,
-      "cog": 100,
-      "unixTime": 1797390660
+      "sog": 10.6,
+      "cog": 109,
+      "unixTime": 1797433020
     },
-    "checkedAt": "2026-12-16T03:20:03.951Z",
+    "checkedAt": "2026-12-16T15:24:38.831Z",
     "history": [
-      {
-        "dateTime": "2026-09-17T12:32:00Z",
-        "latitude": 19.603833333333334,
-        "longitude": -21.412666666666667,
-        "eventType": "ETA Changed",
-        "sourceType": "terrestrial",
-        "positionSource": "TERR-AIS",
-        "sog": 12.1,
-        "cog": 211,
-        "unixTime": 1789648320,
-        "importedAt": "2026-09-24T02:52:33.185901Z"
-      },
-      {
-        "dateTime": "2026-09-17T13:13:00Z",
-        "unixTime": 1789650780,
-        "latitude": 19.503333333333334,
-        "longitude": -21.486666666666668,
-        "eventType": "Noon Position Report",
-        "sourceType": "terrestrial",
-        "positionSource": "TERR-AIS",
-        "importedAt": "2026-09-22T14:46:34Z",
-        "sog": 11.8,
-        "cog": 215
-      },
       {
         "dateTime": "2026-09-18T01:13:00Z",
         "unixTime": 1789693980,
@@ -8516,9 +8492,20 @@
         "sog": 11.6,
         "cog": 100,
         "unixTime": 1797390660
+      },
+      {
+        "dateTime": "2026-12-16T14:57:00Z",
+        "latitude": -23.909,
+        "longitude": -41.732,
+        "eventType": "Noon Position Report",
+        "sourceType": "terrestrial",
+        "positionSource": "TERR-AIS",
+        "sog": 10.6,
+        "cog": 109,
+        "unixTime": 1797433020
       }
     ],
-    "lastImportedAt": "2026-12-16T03:20:03.951Z"
+    "lastImportedAt": "2026-12-16T15:24:38.831Z"
   },
   "vesselApiPosition": {
     "label": "VesselAPI",
