@@ -10556,7 +10556,7 @@
         "label": "AÇÃO AGORA",
         "level": "live",
         "value": "SPOT · 0 d 05 h 43 min",
-        "summary": "Fonte priorizada: SPOT, pelo UTC original mais recente, com desempate por precisão e prioridade vigente. SPOT: 26°22.334′ S · 033°53.802′ W, observado em 2026-12-18T06:23:32+0000, idade 0 d 05 h 43 min, bateria GOOD. MarineTraffic: 26°07.090′ S · 034°46.140′ W, observado em 2026-12-18T02:00:00Z, idade 0 d 10 h 06 min. VesselAPI: 23°52.441′ S · 041°50.616′ W, observado em 2026-12-16T14:20:25.000Z, idade 1 d 21 h 46 min — dado com mais de 24 h. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
+        "summary": "Fonte priorizada: SPOT, pelo UTC original mais recente, com desempate por precisão e prioridade vigente. SPOT: 26°22.334′ S · 033°53.802′ W, observado em 2026-12-18T06:23:32+0000, idade 0 d 05 h 43 min, bateria GOOD. MarineTraffic: 26°07.090′ S · 034°46.140′ W, observado em 2026-12-18T02:00:00Z, idade 0 d 10 h 06 min. VesselAPI: 23°52.440′ S · 041°50.616′ W, observado em 2026-12-16T14:20:25.000Z, idade 1 d 21 h 46 min — dado com mais de 24 h. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
       },
       {
         "label": "PRÓXIMAS 72 H",
@@ -12010,7 +12010,7 @@
       {
         "category": "POSIÇÃO",
         "title": "SPOT é a fonte consolidada mais recente",
-        "summary": "Fonte priorizada: SPOT, pelo UTC original mais recente, com desempate por precisão e prioridade vigente. SPOT: 26°22.334′ S · 033°53.802′ W, observado em 2026-12-18T06:23:32+0000, idade 0 d 05 h 43 min, bateria GOOD. MarineTraffic: 26°07.090′ S · 034°46.140′ W, observado em 2026-12-18T02:00:00Z, idade 0 d 10 h 06 min. VesselAPI: 23°52.441′ S · 041°50.616′ W, observado em 2026-12-16T14:20:25.000Z, idade 1 d 21 h 46 min — dado com mais de 24 h. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
+        "summary": "Fonte priorizada: SPOT, pelo UTC original mais recente, com desempate por precisão e prioridade vigente. SPOT: 26°22.334′ S · 033°53.802′ W, observado em 2026-12-18T06:23:32+0000, idade 0 d 05 h 43 min, bateria GOOD. MarineTraffic: 26°07.090′ S · 034°46.140′ W, observado em 2026-12-18T02:00:00Z, idade 0 d 10 h 06 min. VesselAPI: 23°52.440′ S · 041°50.616′ W, observado em 2026-12-16T14:20:25.000Z, idade 1 d 21 h 46 min — dado com mais de 24 h. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
       },
       {
         "category": "ROTA",
