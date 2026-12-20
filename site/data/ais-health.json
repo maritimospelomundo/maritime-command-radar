@@ -10,8 +10,8 @@
   "authBlocked": false,
   "collector": "cloudflare-cron",
   "lastDecision": {
-    "at": "2026-12-19T22:22:03.062Z",
-    "reason": "interval_or_normal_budget",
+    "at": "2026-12-20T00:51:57.458Z",
+    "reason": "recent_alternative",
     "area": null
   }
 }
