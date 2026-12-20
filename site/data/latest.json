@@ -13,14 +13,14 @@
     "endpoint": "",
     "mapUrl": "https://maps.findmespot.com/s/VCV3",
     "lastKnown": {
-      "id": "2538218041",
-      "unixTime": 1797715901,
-      "dateTime": "2026-12-19T21:31:41+0000",
-      "latitude": -28.47353,
-      "longitude": -25.16632,
+      "id": "2538229053",
+      "unixTime": 1797719485,
+      "dateTime": "2026-12-19T22:31:25+0000",
+      "latitude": -28.52094,
+      "longitude": -24.94012,
       "messageType": "UNLIMITED-TRACK",
       "batteryState": "GOOD",
-      "altitude": 56
+      "altitude": 5
     },
     "excludedTestMessageIds": [
       "2493309049",
@@ -6312,9 +6312,19 @@
         "messageType": "UNLIMITED-TRACK",
         "batteryState": "GOOD",
         "altitude": 56
+      },
+      {
+        "id": "2538229053",
+        "unixTime": 1797719485,
+        "dateTime": "2026-12-19T22:31:25+0000",
+        "latitude": -28.52094,
+        "longitude": -24.94012,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 5
       }
     ],
-    "lastSyncAt": "2026-12-19T21:40:18.586Z"
+    "lastSyncAt": "2026-12-20T00:00:19.146Z"
   },
   "marineTrafficPosition": {
     "label": "MarineTraffic",
