@@ -13,14 +13,14 @@
     "endpoint": "",
     "mapUrl": "https://maps.findmespot.com/s/VCV3",
     "lastKnown": {
-      "id": "2538257239",
-      "unixTime": 1797730248,
-      "dateTime": "2026-12-20T01:30:48+0000",
-      "latitude": -28.64154,
-      "longitude": -24.26495,
+      "id": "2538306882",
+      "unixTime": 1797759258,
+      "dateTime": "2026-12-20T09:34:18+0000",
+      "latitude": -28.97139,
+      "longitude": -22.42871,
       "messageType": "UNLIMITED-TRACK",
       "batteryState": "GOOD",
-      "altitude": -103
+      "altitude": -4
     },
     "excludedTestMessageIds": [
       "2493309049",
@@ -6352,9 +6352,59 @@
         "messageType": "UNLIMITED-TRACK",
         "batteryState": "GOOD",
         "altitude": -103
+      },
+      {
+        "id": "2538283303",
+        "unixTime": 1797744951,
+        "dateTime": "2026-12-20T05:35:51+0000",
+        "latitude": -28.80034,
+        "longitude": -23.33774,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": -19
+      },
+      {
+        "id": "2538288630",
+        "unixTime": 1797748492,
+        "dateTime": "2026-12-20T06:34:52+0000",
+        "latitude": -28.84966,
+        "longitude": -23.11389,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 14
+      },
+      {
+        "id": "2538306900",
+        "unixTime": 1797752058,
+        "dateTime": "2026-12-20T07:34:18+0000",
+        "latitude": -28.89157,
+        "longitude": -22.8837,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 0
+      },
+      {
+        "id": "2538300142",
+        "unixTime": 1797755674,
+        "dateTime": "2026-12-20T08:34:34+0000",
+        "latitude": -28.92746,
+        "longitude": -22.65616,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 2
+      },
+      {
+        "id": "2538306882",
+        "unixTime": 1797759258,
+        "dateTime": "2026-12-20T09:34:18+0000",
+        "latitude": -28.97139,
+        "longitude": -22.42871,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": -4
       }
     ],
-    "lastSyncAt": "2026-12-20T04:40:18.609Z"
+    "lastSyncAt": "2026-12-20T10:25:18.921Z"
   },
   "marineTrafficPosition": {
     "label": "MarineTraffic",
