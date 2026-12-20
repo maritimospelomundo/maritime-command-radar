@@ -13,14 +13,14 @@
     "endpoint": "",
     "mapUrl": "https://maps.findmespot.com/s/VCV3",
     "lastKnown": {
-      "id": "2538370333",
-      "unixTime": 1797780768,
-      "dateTime": "2026-12-20T15:32:48+0000",
-      "latitude": -29.20985,
-      "longitude": -21.06512,
+      "id": "2538420720",
+      "unixTime": 1797795091,
+      "dateTime": "2026-12-20T19:31:31+0000",
+      "latitude": -29.37346,
+      "longitude": -20.18335,
       "messageType": "UNLIMITED-TRACK",
       "batteryState": "GOOD",
-      "altitude": -103
+      "altitude": 2
     },
     "excludedTestMessageIds": [
       "2493309049",
@@ -6442,9 +6442,49 @@
         "messageType": "UNLIMITED-TRACK",
         "batteryState": "GOOD",
         "altitude": -103
+      },
+      {
+        "id": "2538384001",
+        "unixTime": 1797784345,
+        "dateTime": "2026-12-20T16:32:25+0000",
+        "latitude": -29.25214,
+        "longitude": -20.84506,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 17
+      },
+      {
+        "id": "2538396260",
+        "unixTime": 1797787921,
+        "dateTime": "2026-12-20T17:32:01+0000",
+        "latitude": -29.29767,
+        "longitude": -20.62772,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 80
+      },
+      {
+        "id": "2538408767",
+        "unixTime": 1797791491,
+        "dateTime": "2026-12-20T18:31:31+0000",
+        "latitude": -29.33406,
+        "longitude": -20.40631,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 41
+      },
+      {
+        "id": "2538420720",
+        "unixTime": 1797795091,
+        "dateTime": "2026-12-20T19:31:31+0000",
+        "latitude": -29.37346,
+        "longitude": -20.18335,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 2
       }
     ],
-    "lastSyncAt": "2026-12-20T15:45:18.646Z"
+    "lastSyncAt": "2026-12-20T19:35:18.581Z"
   },
   "marineTrafficPosition": {
     "label": "MarineTraffic",
