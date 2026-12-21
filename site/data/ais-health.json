@@ -10,7 +10,7 @@
   "authBlocked": true,
   "collector": "cloudflare-cron",
   "lastDecision": {
-    "at": "2026-12-21T06:22:01.485Z",
+    "at": "2026-12-21T16:22:03.530Z",
     "reason": "authentication_blocked",
     "area": null
   }
