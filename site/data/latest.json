@@ -1,6 +1,6 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-12-21T12:09:48.309Z",
+  "generatedAt": "2026-12-22T12:06:27.114Z",
   "timezone": "UTC",
   "status": {
     "code": "operational",
@@ -11320,20 +11320,20 @@
       {
         "label": "AÇÃO AGORA",
         "level": "live",
-        "value": "SPOT · 0 d 05 h 41 min",
-        "summary": "Fonte priorizada: SPOT, pelo UTC original mais recente, com desempate por precisão e prioridade vigente. SPOT: 29°46.441′ S · 017°39.214′ W, observado em 2026-12-21T06:28:03+0000, idade 0 d 05 h 41 min, bateria GOOD. MarineTraffic: 29°35.990′ S · 018°52.380′ W, observado em 2026-12-21T01:09:00Z, idade 0 d 11 h 00 min. VesselAPI: 23°52.440′ S · 041°50.616′ W, observado em 2026-12-16T14:20:25.000Z, idade 4 d 21 h 49 min — dado com mais de 24 h. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
+        "value": "SPOT · 0 d 00 h 46 min",
+        "summary": "Fonte priorizada: SPOT, pelo UTC original mais recente, com desempate por precisão e prioridade vigente. SPOT: 31°18.913′ S · 011°25.865′ W, observado em 2026-12-22T11:19:32+0000, idade 0 d 00 h 46 min, bateria GOOD. MarineTraffic: 30°44.240′ S · 013°35.750′ W, observado em 2026-12-22T01:09:00Z, idade 0 d 10 h 57 min. VesselAPI: 23°52.440′ S · 041°50.616′ W, observado em 2026-12-16T14:20:25.000Z, idade 5 d 21 h 46 min — dado com mais de 24 h. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
       },
       {
         "label": "PRÓXIMAS 72 H",
         "level": "critical",
-        "value": "NOAA 21 dez.; CHM 864/863/862",
-        "summary": "NAVAREA V é consumida da base pública independente, sem Gmail ou alteração de navarea.json. NOAA de 21 dez. mantém força de furacão/storm no Atlântico Norte e storms no Pacífico Norte; HSFAT2 não traz warning formal, mas mantém swell de até 5 m. CHM 864 prevê força 8 com rajadas 9 a partir de 21 dez. 12Z; 862 segue até 22 dez. 00Z e 863 encerrou em 20 dez. 18Z."
+        "value": "NOAA 22 dez.; CHM 864 vigente",
+        "summary": "NAVAREA V é consumida da base pública independente, sem Gmail ou alteração de navarea.json. NOAA de 22 dez. mantém força de furacão no Atlântico Norte e prevê força de furacão no Pacífico Norte, além de gale no Golfo da América. CHM 864 permanece o aviso mais recente localizado e vigora até 23 dez. 06Z; 863 e 862 expiraram."
       },
       {
         "label": "PREPARAR",
         "level": "critical",
-        "value": "Ormuz/Al Faw · UKMTO 256/255/254",
-        "summary": "UKMTO #256 e #255, ambos de 20 dez., passam a liderar os alertas: graneleiro atingido e com incêndio em Ormuz; tanker danificado 22,5 MN ao sul de Al Faw, sem vítimas reportadas. #254 preserva o tanker atingido em Ormuz em 17 dez. Atualizar threat assessment, BMP-MS, CSO, vigia, incêndio/avaria, abandono, SSAS e reportes sem atribuir autoria."
+        "value": "Sohar/Ormuz · UKMTO 258/257/256",
+        "summary": "UKMTO #258 registra tanker atingido 8 MN ao norte de Sohar, com tripulação segura e danos/impacto ambiental ainda desconhecidos. #257 registra tanker atingido no bow em Ormuz, incêndio extinto e sem vítimas ou impacto ambiental reportados. #256 preserva graneleiro atingido e com incêndio. Atualizar threat assessment, BMP-MS, CSO e prontidão de incêndio/avaria sem atribuir autoria."
       }
     ],
     "modules": [
@@ -11389,12 +11389,12 @@
         "id": "chokepoints",
         "icon": "▲",
         "label": "CHOKEPOINTS",
-        "value": "Ormuz/Al Faw · UKMTO 256/255/254",
+        "value": "Sohar/Ormuz · UKMTO 258/257/256",
         "status": "high",
-        "summary": "UKMTO 256/255/254 são os três avisos públicos mais recentes: graneleiro atingido e em chamas em Ormuz, tanker danificado ao sul de Al Faw e tanker atingido em Ormuz. Windward complementa com contagens AIS/satélite atribuídas; elas não são censo oficial, gross tonnage ou fluxo de petróleo.",
+        "summary": "UKMTO 258/257/256 são os três avisos públicos mais recentes: tanker atingido ao norte de Sohar, tanker atingido em Ormuz com incêndio extinto e graneleiro atingido/em chamas em Ormuz. Contagens Windward continuam atribuídas e não são censo oficial, gross tonnage ou fluxo de petróleo.",
         "source": {
-          "name": "UKMTO · avisos 256/255/254",
-          "url": "https://www.ukmto.org/recent-incidents"
+          "name": "UKMTO · avisos 258/257/256",
+          "url": "https://www.ukmto.org/ukmto-products"
         }
       },
       {
@@ -11437,7 +11437,7 @@
   },
   "market": {
     "week": "W51",
-    "sourceLabel": "BDTI e BCTI de 18 dez. em proxies públicos identificados. VLSFO Ship & Bunker no fechamento de 18 dez.; preços indicativos, não ofertas. Baltic W51 é o roundup semanal oficial mais recente.",
+    "sourceLabel": "BDTI e BCTI de 21 dez. em proxies públicos identificados. VLSFO Ship & Bunker no fechamento de 21 dez.; preços indicativos, não ofertas. Baltic W51 permanece o roundup semanal oficial mais recente.",
     "benchmarks": [
       {
         "segment": "VLCC",
@@ -11527,13 +11527,13 @@
     "indices": [
       {
         "name": "BDTI",
-        "value": 4351,
-        "previous": 4395
+        "value": 4335,
+        "previous": 4351
       },
       {
         "name": "BCTI",
-        "value": 2750,
-        "previous": 2823
+        "value": 2694,
+        "previous": 2750
       }
     ]
   },
@@ -11543,7 +11543,7 @@
       "title": "Pirataria e roubo armado",
       "shortTitle": "Pirataria",
       "icon": "☠",
-      "description": "ReCAAP 8–14 dez. permanece o semanal público mais recente localizado em 21 dez.; o relatório 15–21 dez. ainda não estava publicado na consulta. Como não houve três novos registros comprovados, foram preservados os eventos anteriores com as datas originais, sem preencher lacunas artificialmente.",
+      "description": "ReCAAP 8–14 dez. permanece o semanal público mais recente localizado em 22 dez.; o relatório 15–21 dez. ainda não estava publicado. Como não houve três novos registros comprovados, os eventos anteriores foram preservados com as datas originais, sem preencher lacunas artificialmente.",
       "items": [
         {
           "id": "recaap-manila-2026-12-09",
@@ -11617,34 +11617,34 @@
       "title": "Condições meteorológicas extremas",
       "shortTitle": "Meteo",
       "icon": "◒",
-      "description": "Três produtos oficiais NOAA de 21 dez. foram revistos. Os boletins são substituídos a cada seis horas; obter o sucessor antes da decisão.",
+      "description": "Três produtos oficiais NOAA de 22 dez. 1030Z foram revistos. Os boletins são substituídos a cada seis horas; obter o sucessor antes da decisão.",
       "items": [
         {
-          "id": "noaa-hsfat1-2026-12-21",
-          "date": "2026-12-21",
+          "id": "noaa-hsfat1-2026-12-22",
+          "date": "2026-12-22",
           "region": "Atlântico Norte · METAREA IV",
           "level": "critical",
-          "headline": "NOAA: força de furacão com 55–70 kt e mar de até 18 m",
-          "summary": "HSFAT1 de 211030Z traz baixa de 953 hPa perto de 43N55W, com 50–65 kt e mar de 5–10,5 m; em 24 h prevê 55–70 kt e 10–16 m, com pico de 18 m no cenário de 30 h.",
-          "details": "Produto oficial METAREA IV substituído a cada seis horas; limites, gelo, visibilidade e evolução devem ser confirmados no sucessor.",
+          "headline": "NOAA: força de furacão com 55–70 kt e mar de até 14 m",
+          "summary": "HSFAT1 de 221030Z traz baixa de 952 hPa perto de 53N44W, com 55–70 kt e mar de 8–14 m; condições adicionais de 40–55 kt e mar de até 12 m cercam o sistema.",
+          "details": "Produto oficial METAREA IV substituído a cada seis horas; inclui ainda gales, heavy freezing spray e nevoeiro denso. Confirmar limites e evolução no sucessor.",
           "action": "Obter o sucessor, reavaliar weather routing, esforços e restrições de convés e confirmar gelo/visibilidade na derrota.",
           "map": {
-            "x": 35.7,
-            "y": 28.6,
+            "x": 38.2,
+            "y": 25.5,
             "label": "Atlântico Norte · área regional do boletim"
           },
           "source": {
-            "name": "NOAA/OPC · HSFAT1 · 21 dez. 1030Z",
+            "name": "NOAA/OPC · HSFAT1 · 22 dez. 1030Z",
             "url": "https://ocean.weather.gov/shtml/NFDHSFAT1.php"
           }
         },
         {
-          "id": "noaa-hsfep1-2026-12-21",
-          "date": "2026-12-21",
+          "id": "noaa-hsfep1-2026-12-22",
+          "date": "2026-12-22",
           "region": "Pacífico Norte",
           "level": "critical",
-          "headline": "NOAA: storms com 45–60 kt e mar de até 10 m",
-          "summary": "HSFEP1 de 211030Z informa baixa de 956 hPa perto de 52N171W, 45–60 kt e mar de 7–10 m; outro sistema chega a 35–50 kt e mar de até 9,5 m em 48 h.",
+          "headline": "NOAA: força de furacão prevista, 50–65 kt e mar de até 10,5 m",
+          "summary": "HSFEP1 de 221030Z prevê em 24 h baixa de 952 hPa perto de 53N142W, com 50–65 kt e mar de 6,5–10,5 m. Outro sistema mantém 35–50 kt e mar de até 10 m.",
           "details": "O produto contém outros avisos de gale e heavy freezing spray e é substituído a cada seis horas; confirmar limites e evolução no sucessor.",
           "action": "Reavaliar rota, velocidade, esforços e amarrações; restringir convés e obter o produto sucessor.",
           "map": {
@@ -11653,26 +11653,26 @@
             "label": "Pacífico Norte · áreas regionais do boletim"
           },
           "source": {
-            "name": "NOAA/OPC · HSFEP1 · 21 dez. 1030Z",
+            "name": "NOAA/OPC · HSFEP1 · 22 dez. 1030Z",
             "url": "https://ocean.weather.gov/shtml/NFDHSFEP1.php"
           }
         },
         {
-          "id": "noaa-hsfat2-2026-12-21",
-          "date": "2026-12-21",
-          "region": "Atlântico tropical e Caribe",
+          "id": "noaa-hsfat2-2026-12-22",
+          "date": "2026-12-22",
+          "region": "Golfo da América, Atlântico tropical e Caribe",
           "level": "high",
-          "headline": "NOAA: swell de até 5 m no Atlântico tropical, sem warning formal",
-          "summary": "HSFAT2 de 211030Z não traz warning formal; mantém swell de NW/N de 2,5–5 m entre 31N44W e 30N76W, além de 20–25 kt em setores do Caribe e Golfo da América.",
-          "details": "Produto oficial do NHC substituído a cada seis horas; a previsão é futura e seus limites/evolução devem ser confirmados no sucessor.",
+          "headline": "NOAA: gale prevista no Golfo da América e swell de até 5,5 m",
+          "summary": "HSFAT2 de 221030Z prevê, em 36 h, rajadas de gale e 20–30 kt junto a frente fria no Golfo da América, com mar de até 3 m; o Atlântico mantém swell de até 5,5 m.",
+          "details": "Produto oficial do NHC substituído a cada seis horas; é previsão futura e seus limites/evolução devem ser confirmados no sucessor.",
           "action": "Confirmar o produto sucessor, previsões costeiras e janela do terminal; revisar amarrações e trabalho no convés.",
           "map": {
-            "x": 31.2,
-            "y": 45.1,
-            "label": "Atlântico tropical · área regional"
+            "x": 26.5,
+            "y": 48.5,
+            "label": "Golfo da América e Atlântico tropical · área regional"
           },
           "source": {
-            "name": "NOAA/NHC · HSFAT2 · 21 dez. 1030Z",
+            "name": "NOAA/NHC · HSFAT2 · 22 dez. 1030Z",
             "url": "https://ocean.weather.gov/shtml/MIAHSFAT2.php"
           }
         }
@@ -11683,7 +11683,7 @@
       "title": "Costa do Brasil",
       "shortTitle": "Costa BR",
       "icon": "◆",
-      "description": "A consulta oficial CHM de 21 dez. mantém 864/863/862 como os três registros mais recentes localizados. As vigências originais foram preservadas; 863 encerrou em 20 dez. 18Z, 862 segue até 22 dez. 00Z e 864 vigora de 21 dez. 12Z a 23 dez. 06Z.",
+      "description": "A consulta oficial CHM de 22 dez. mantém 864/863/862 como os três registros mais recentes localizados. As vigências originais foram preservadas: 864 segue até 23 dez. 06Z; 863 encerrou em 20 dez. 18Z e 862 em 22 dez. 00Z.",
       "items": [
         {
           "id": "chm-864-2026",
@@ -11749,8 +11749,46 @@
       "title": "Conflito e segurança de rota",
       "shortTitle": "Segurança",
       "icon": "▲",
-      "description": "UKMTO 256/255/254 são os três avisos públicos mais recentes localizados em 21 dez., em ordem decrescente. Os #256 e #255 ocorreram em 20 dez.; autoria e mecanismo além de “projétil desconhecido” não foram inferidos.",
+      "description": "UKMTO 258/257/256 são os três avisos públicos mais recentes localizados em 22 dez., em ordem decrescente. Os avisos registram projéteis desconhecidos; autoria não foi inferida.",
       "items": [
+        {
+          "id": "ukmto-258-2026",
+          "date": "2026-12-21",
+          "region": "Golfo de Omã · 8 MN ao norte de Sohar",
+          "level": "critical",
+          "headline": "UKMTO 258: tanker atingido ao norte de Sohar",
+          "summary": "O CSO relatou que um tanker foi atingido por projétil desconhecido às 0955 UTC de 21 dez., 8 MN ao norte de Sohar, Omã. A tripulação foi reportada segura.",
+          "details": "Avaliação completa dos danos e impacto ambiental ainda eram desconhecidos na publicação; o aviso não atribui autoria e autoridades investigam.",
+          "action": "Transitar com cautela, atualizar CSO/threat assessment, manter prontidão de incêndio/avaria e reportar atividade suspeita ao UKMTO.",
+          "map": {
+            "x": 67.1,
+            "y": 46.1,
+            "label": "Norte de Sohar · área oficial aproximada"
+          },
+          "source": {
+            "name": "UKMTO 258-26 · 21 dez.",
+            "url": "https://www.ukmto.org/-/media/ukmto/products/20261221-ukmto_warning_258-26.pdf"
+          }
+        },
+        {
+          "id": "ukmto-257-2026",
+          "date": "2026-12-20",
+          "region": "Estreito de Ormuz",
+          "level": "critical",
+          "headline": "UKMTO 257: tanker atingido; incêndio extinto em Ormuz",
+          "summary": "O mestre relatou tanker atingido no bow por projétil desconhecido às 2315 UTC de 20 dez.; o incêndio foi extinto.",
+          "details": "Não houve vítimas ou impacto ambiental reportados no aviso; autoria não foi atribuída e autoridades investigam.",
+          "action": "Transitar com cautela, atualizar CSO/threat assessment, manter prontidão de incêndio/avaria e reportar atividade suspeita ao UKMTO.",
+          "map": {
+            "x": 65.3,
+            "y": 44,
+            "label": "Ormuz · área oficial aproximada"
+          },
+          "source": {
+            "name": "UKMTO 257-26 · 20 dez.",
+            "url": "https://www.ukmto.org/-/media/ukmto/products/20261220-ukmto_warning_257_26.pdf"
+          }
+        },
         {
           "id": "ukmto-256-2026",
           "date": "2026-12-20",
@@ -11769,44 +11807,6 @@
             "name": "UKMTO 256-26 · 20 dez.",
             "url": "https://www.ukmto.org/-/media/ukmto/products/20261220-ukmto_warning_256_26.pdf"
           }
-        },
-        {
-          "id": "ukmto-255-2026",
-          "date": "2026-12-20",
-          "region": "Norte do Golfo Pérsico · sul de Al Faw, Iraque",
-          "level": "critical",
-          "headline": "UKMTO 255: tanker danificado 22,5 MN ao sul de Al Faw",
-          "summary": "Terceiro relatou distress call de tanker atingido por projétil desconhecido, com dano ao navio e sem vítimas reportadas no momento do aviso.",
-          "details": "Hora do incidente não informada. A área publicada fica 22,5 MN ao sul de Al Faw; o aviso não atribui autoria e autoridades investigam.",
-          "action": "Revalidar ameaça por viagem, prontidão de incêndio/avaria, comunicações e contingência; reportar atividade suspeita ao UKMTO.",
-          "map": {
-            "x": 62.3,
-            "y": 40.7,
-            "label": "Sul de Al Faw · área oficial aproximada"
-          },
-          "source": {
-            "name": "UKMTO 255-26 · 20 dez.",
-            "url": "https://www.ukmto.org/-/media/ukmto/products/07-20261220ukmtowarning255.pdf"
-          }
-        },
-        {
-          "id": "ukmto-254-2026",
-          "date": "2026-12-17",
-          "region": "Estreito de Ormuz",
-          "level": "critical",
-          "headline": "UKMTO 254: tanker atingido no costado de boreste em Ormuz",
-          "summary": "O mestre relatou que o tanker foi atingido por projétil desconhecido no costado de boreste às 0911 UTC de 17 dez. Não foi informado impacto ambiental.",
-          "details": "Fonte: mestre. O aviso não informa condição da tripulação ou do navio além do relato e não atribui autoria; autoridades investigam.",
-          "action": "Transitar com cautela, atualizar CSO/threat assessment, manter prontidão de incêndio/avaria e reportar atividade suspeita ao UKMTO.",
-          "map": {
-            "x": 65.3,
-            "y": 44,
-            "label": "Ormuz · área oficial aproximada"
-          },
-          "source": {
-            "name": "UKMTO 254-26 · 17 dez.",
-            "url": "https://www.ukmto.org/-/media/ukmto/products/20261217-ukmto_warning_254_26.pdf"
-          }
         }
       ]
     },
@@ -11815,7 +11815,7 @@
       "title": "Navegação eletrônica e portos",
       "shortTitle": "Nav/Portos",
       "icon": "⌁",
-      "description": "Três registros NAVAREA V mais recentes da base pública consolidada permanecem 0759, 0758 e 0757 na consulta de 21 dez.; base com 1.399 registros recebida até 3 dez. 06:00 UTC. Origem, recebimento e verificação foram preservados; nenhuma consulta ao Gmail ou alteração de navarea.json foi realizada.",
+      "description": "Três registros NAVAREA V mais recentes da base pública consolidada permanecem 0759, 0758 e 0757 na consulta de 22 dez.; base com 1.399 registros recebida até 3 dez. 06:00 UTC. Origem, recebimento e verificação foram preservados; nenhuma consulta ao Gmail ou alteração de navarea.json foi realizada.",
       "items": [
         {
           "id": "navarea-v-0759-2026",
@@ -11893,9 +11893,9 @@
       "risk": "high",
       "trafficLabel": "Moderado",
       "trafficTrend": "Sem série recente confirmada; confirmar condições e controle local",
-      "trafficBasis": "Sem série pública consolidada e comparável de trânsitos mercantes na consulta pública de 21 dez. A autoridade publica regras operacionais, não um contador diário equivalente aos canais.",
+      "trafficBasis": "Sem série pública consolidada e comparável de trânsitos mercantes na consulta pública de 22 dez. A autoridade publica regras operacionais, não um contador diário equivalente aos canais.",
       "market": "Alternativa a Panamá e Cabo Horn para navios compatíveis; decisão depende de distância, combustível, calado, pilotagem e weather routing.",
-      "geopolitics": "Risco meteorológico e náutico predominante. A consulta pública de 21 dez. não localizou novo aviso específico consolidado para a passagem; obter previsão vigente da DIRECTEMAR e instruções da autoridade/pilotos antes do trânsito.",
+      "geopolitics": "Risco meteorológico e náutico predominante. A consulta pública de 22 dez. não localizou novo aviso específico consolidado para a passagem; obter previsão vigente da DIRECTEMAR e instruções da autoridade/pilotos antes do trânsito.",
       "authority": "DIRECTEMAR / Autoridade Marítima do Chile",
       "reporting": "CHILREP, pontos de controle e VTS; pilotagem conforme zona e características do navio.",
       "masterFocus": [
@@ -11905,7 +11905,7 @@
         "Consultar o boletim e os avisos DIRECTEMAR vigentes; não inferir intensidade, área ou validade além do texto oficial acessível."
       ],
       "source": {
-        "name": "DIRECTEMAR · consulta 18 dez. 2026",
+        "name": "DIRECTEMAR · consulta 22 dez. 2026",
         "url": "https://meteoarmada.directemar.cl/pronostico-canales"
       }
     },
@@ -11916,9 +11916,9 @@
       "risk": "high",
       "trafficLabel": "Baixo",
       "trafficTrend": "uso seletivo",
-      "trafficBasis": "Não há série pública consolidada de mercantes na consulta pública de 21 dez.; fluxo é muito inferior aos canais e ocorre principalmente quando porte, restrições ou estratégia de rota justificam.",
+      "trafficBasis": "Não há série pública consolidada de mercantes na consulta pública de 22 dez.; fluxo é muito inferior aos canais e ocorre principalmente quando porte, restrições ou estratégia de rota justificam.",
       "market": "Pode evitar canal/pilotagem, mas aumenta distância e exposição; combustível, ETA e risco de avaria devem ser tratados como custo total.",
-      "geopolitics": "Risco meteorológico e náutico predominante. A consulta pública de 21 dez. não localizou novo aviso específico consolidado para a passagem; obter previsão vigente da DIRECTEMAR e instruções da autoridade/pilotos antes do trânsito.",
+      "geopolitics": "Risco meteorológico e náutico predominante. A consulta pública de 22 dez. não localizou novo aviso específico consolidado para a passagem; obter previsão vigente da DIRECTEMAR e instruções da autoridade/pilotos antes do trânsito.",
       "authority": "DIRECTEMAR / MRCC Chile",
       "reporting": "CHILREP quando aplicável às águas chilenas; confirmar limites e plano SAR.",
       "masterFocus": [
@@ -11928,7 +11928,7 @@
         "Consultar o boletim e os avisos DIRECTEMAR vigentes; não inferir intensidade, área ou validade além do texto oficial acessível."
       ],
       "source": {
-        "name": "DIRECTEMAR · consulta 18 dez. 2026",
+        "name": "DIRECTEMAR · consulta 22 dez. 2026",
         "url": "https://meteoarmada.directemar.cl/pronostico-canales"
       }
     },
@@ -11939,7 +11939,7 @@
       "risk": "medium",
       "trafficLabel": "Moderado",
       "trafficTrend": "Sem série pública recente consolidada localizada",
-      "trafficBasis": "A consulta editorial não estabeleceu série pública consolidada de trânsitos para esta passagem. Rótulo de intensidade é contexto qualitativo, não medição AIS ou contagem oficial; a consulta pública de 21 dez. não localizou série posterior.",
+      "trafficBasis": "A consulta editorial não estabeleceu série pública consolidada de trânsitos para esta passagem. Rótulo de intensidade é contexto qualitativo, não medição AIS ou contagem oficial; a consulta pública de 22 dez. não localizou série posterior.",
       "market": "Alternativa para alguns fluxos entre Índico e Mar de Java; limitações de profundidade e rota reduzem a atratividade para grandes petroleiros.",
       "geopolitics": "Baixo risco de guerra; risco relevante de atividade vulcânica, sismos, tsunami e tráfego local.",
       "authority": "Direktorat Jenderal Perhubungan Laut / VTS Merak",
@@ -11960,7 +11960,7 @@
       "region": "Malásia / Indonésia · Índico ↔ Ásia",
       "risk": "high",
       "trafficLabel": "19,4 mi bpd · 3T26 · fluxo de petróleo EIA",
-      "trafficTrend": "ReCAAP semanal 8–14 dez.: um incidente em 9 dez. no Manila International Container Terminal; no SOMS, os registros públicos mais recentes permanecem CAT 4 em 7 dez. e CAT 3 em 3 dez.",
+      "trafficTrend": "ReCAAP 8–14 dez., ainda o semanal mais recente em 22 dez.: um incidente em 9 dez. no Manila International Container Terminal; no SOMS, os registros públicos mais recentes permanecem CAT 4 em 7 dez. e CAT 3 em 3 dez.",
       "trafficBasis": "A EIA informa fluxo de 19,4 milhões b/d de petróleo e outros líquidos no 3T26. É métrica oficial de energia, não contagem de navios nem gross tonnage.",
       "market": "Principal artéria energética da Ásia; o fluxo oficial de 19,4 mi bpd no 3T26 reforça a exposição de fretes, bunker, estoques e alternativas via Sunda/Lombok.",
       "geopolitics": "O semanal ReCAAP de 8–14 dez. acrescenta um incidente em Manila. No corredor SOMS, os eventos públicos mais recentes permanecem o CAT 4 de 7 dez., sem furto ou feridos, e o CAT 3 de 3 dez., com furto de sobressalentes; manter vigilância reforçada.",
@@ -11982,7 +11982,7 @@
       "region": "Singapura / Indonésia / Malásia",
       "risk": "high",
       "trafficLabel": "Extremo",
-      "trafficTrend": "ReCAAP semanal 8–14 dez.: um incidente em 9 dez. no Manila International Container Terminal; no SOMS, os registros públicos mais recentes permanecem CAT 4 em 7 dez. e CAT 3 em 3 dez.",
+      "trafficTrend": "ReCAAP 8–14 dez., ainda o semanal mais recente em 22 dez.: um incidente em 9 dez. no Manila International Container Terminal; no SOMS, os registros públicos mais recentes permanecem CAT 4 em 7 dez. e CAT 3 em 3 dez.",
       "trafficBasis": "Singapura recebe em média ~140 mil vessel calls/ano; em 2025 registrou 3,22 bilhões GT de chegadas (+3,5%). Port calls não equivalem a trânsitos do estreito.",
       "market": "Hub global de bunker, transbordo e refino; atrasos repercutem em fixtures, disponibilidade de combustível e cadeias Ásia–Europa.",
       "geopolitics": "O semanal ReCAAP de 8–14 dez. acrescenta um incidente em Manila. No corredor SOMS, os eventos públicos mais recentes permanecem o CAT 4 de 7 dez., sem furto ou feridos, e o CAT 3 de 3 dez., com furto de sobressalentes; manter vigilância reforçada.",
@@ -12009,14 +12009,14 @@
       "market": "A recuperação oficial de tráfego e o retorno atribuído de parte dos porta-contêineres favorecem conectividade Ásia–Europa, mas o ataque ao largo de Djibouti mantém war-risk e decisões de desvio dependentes da viagem.",
       "geopolitics": "Canal opera; risco regional permanece condicionado à segurança no Mar Vermelho/Bab-el-Mandeb.",
       "authority": "Suez Canal Authority; avisos de segurança regionais via UKMTO/JMIC.",
-      "reporting": "ETA/pre-arrival, inspeção, documentos e comboio conforme SCA/agente. Periodical 28/2026 mantém o incentivo do Periodical 1/2026 até 31 jan. 2027; sem mudança comprovada de formato ou frequência na consulta de 20 dez.",
+      "reporting": "ETA/pre-arrival, inspeção, documentos e comboio conforme SCA/agente. Periodical 28/2026 mantém o incentivo do Periodical 1/2026 até 31 jan. 2027; sem mudança comprovada de formato ou frequência na consulta de 22 dez.",
       "masterFocus": [
         "Separar estatística mensal SCA de contagem diária atribuída.",
         "Confirmar comboio, calado, documentos, rebocadores e sobretaxas com agente/SCA.",
         "Revalidar ameaça ao sul do Mar Vermelho e autorização da companhia."
       ],
       "source": {
-        "name": "SCA · novembro + Windward público · consulta 18 dez. 2026",
+        "name": "SCA · novembro + Windward público · consulta 22 dez. 2026",
         "url": "https://www.suezcanal.gov.eg/English/MediaCenter/News/Pages/Sca_3-12-2026.aspx"
       }
     },
@@ -12028,18 +12028,18 @@
       "trafficLabel": "20 saídas · 16 dark · 17–18 dez. · Windward atribuído",
       "trafficTrend": "Sem censo oficial diário consolidado localizado. Windward atribui ao recorte 17–18 dez. 20 saídas, das quais 16 dark identificadas por satélite; 14 das 16 eram tankers. É análise proprietária mínima e sujeita a revisão, não contagem oficial, gross tonnage ou fluxo de petróleo.",
       "trafficBasis": "EIA: 9,1 milhões b/d de petróleo e outros líquidos no 3T26. A métrica energética oficial não é contagem de navios. Os 16 dark exits de Windward usam janela 17–18 dez. e correspondência satelital automatizada; não substituir por censo AIS.",
-      "market": "Corredor crítico para crude, produtos e LNG. UKMTO #256/#255/#254 e os cruzamentos dark atribuídos pela Windward elevam war-risk e custo de prontidão; contagem de navios não equivale a volume de petróleo.",
-      "geopolitics": "Risco crítico: UKMTO 256 registra graneleiro atingido e em chamas em Ormuz; #255 registra tanker danificado ao sul de Al Faw; #254 preserva tanker atingido em Ormuz. Windward atribui concentração recente também aos fundeadouros externos; alegações não confirmadas por autoridade não foram incorporadas como fato.",
+      "market": "Corredor crítico para crude, produtos e LNG. UKMTO #258/#257/#256 amplia o arco de risco de Ormuz ao norte de Sohar; cruzamentos dark atribuídos pela Windward elevam war-risk e custo de prontidão, mas contagem de navios não equivale a volume de petróleo.",
+      "geopolitics": "Risco crítico: UKMTO 258 registra tanker atingido 8 MN ao norte de Sohar; #257 registra tanker atingido em Ormuz, com incêndio extinto; #256 registra graneleiro atingido e em chamas em Ormuz. Autoria não estabelecida; alegações sem confirmação de autoridade não foram incorporadas como fato.",
       "authority": "UKMTO/JMIC, autoridades costeiras e VTS; seguir avisos oficiais e instruções do CSO/companhia.",
-      "reporting": "Registrar-se e reportar ao UKMTO conforme VRS/BMP; initial ao entrar, daily às 0800 UTC e final ao sair/chegar, além de incident/after-action. Consulta oficial em 21 dez. não indicou mudança de formato ou frequência.",
+      "reporting": "Registrar-se e reportar ao UKMTO conforme VRS/BMP; initial ao entrar, daily às 0800 UTC e final ao sair/chegar, além de incident/after-action. Consulta oficial em 22 dez. não indicou mudança de formato ou frequência.",
       "masterFocus": [
         "Voyage-specific threat assessment e autorização da companhia antes do trânsito/fundeio.",
         "Prontidão de incêndio/avaria, vigia reforçada, citadel, SSAS e comunicações alternativas.",
         "Não usar AIS comercial, contagem proprietária ou alegações não confirmadas como substituto de aviso oficial."
       ],
       "source": {
-        "name": "UKMTO 256/255/254 + Windward público · consulta 21 dez. 2026",
-        "url": "https://www.ukmto.org/recent-incidents"
+        "name": "UKMTO 258/257/256 + Windward público · consulta 22 dez. 2026",
+        "url": "https://www.ukmto.org/ukmto-products"
       }
     },
     {
@@ -12049,7 +12049,7 @@
       "risk": "medium",
       "trafficLabel": "Muito intenso",
       "trafficTrend": "Sem série pública recente consolidada localizada",
-      "trafficBasis": "A consulta editorial não estabeleceu série pública consolidada de trânsitos para esta passagem. Rótulo de intensidade é contexto qualitativo, não medição AIS ou contagem oficial; a consulta pública de 21 dez. não localizou série posterior.",
+      "trafficBasis": "A consulta editorial não estabeleceu série pública consolidada de trânsitos para esta passagem. Rótulo de intensidade é contexto qualitativo, não medição AIS ou contagem oficial; a consulta pública de 22 dez. não localizou série posterior.",
       "market": "Corredor de crude/produtos, contêineres e bunker entre Atlântico, Med, Black Sea e Suez; Algeciras/Gibraltar são hubs operacionais.",
       "geopolitics": "Risco de guerra baixo no estreito; Mediterrâneo oriental e rotas ligadas ao Mar Negro exigem avaliação própria. A base pública recebeu NAVAREA II 0414 sobre levantamento científico no quadrilátero 35–36N / 5–6W, sem verificação oficial renovada; confirmar antes da passagem.",
       "authority": "Tarifa Traffic / Tangier Traffic e VTS costeiros",
@@ -12117,7 +12117,7 @@
       "region": "Mar Vermelho, Golfo de Áden, Mar Arábico, Índico e Golfo",
       "type": "voluntary",
       "appliesTo": "Mercantes de qualquer bandeira no VRA",
-      "when": "Initial ao entrar; daily às 0800 UTC; final ao sair/chegar; incident e after-action após ocorrência. Formato oficial reconfirmado em 21 dez.",
+      "when": "Initial ao entrar; daily às 0800 UTC; final ao sair/chegar; incident e after-action após ocorrência. Formato oficial reconfirmado em 22 dez.; avisos 258/257/256 não alteraram frequência ou campos.",
       "report": "Posição, rumo, velocidade, destino, contatos e situação de segurança",
       "authority": "UKMTO Operations Centre",
       "source": {
@@ -12173,7 +12173,7 @@
       "region": "Estreitos de Malaca e Singapura · setores 1–9",
       "type": "mandatory",
       "appliesTo": "300 GT ou mais; 50 m ou mais; reboque/empurra com 300 GT ou 50 m combinados; qualquer tonelagem com carga perigosa; passageiros com VHF; e emergência nas faixas/zonas",
-      "when": "Ao cruzar reporting points/entrar nos setores designados. Nos setores 1–6, a Malásia mantém teste de reporte eletrônico de 1º mai. a 31 dez. 2026: submissão até 24 h antes por portal/e-mail como alternativa ao manual; NTM 77(T)/2026 e formato oficial reconfirmados em 21 dez.",
+      "when": "Ao cruzar reporting points/entrar nos setores designados. Nos setores 1–6, a Malásia mantém teste de reporte eletrônico de 1º mai. a 31 dez. 2026: submissão até 24 h antes por portal/e-mail como alternativa ao manual; NTM 77(T)/2026 e formato oficial reconfirmados em 22 dez.",
       "report": "Formato STRAITREP A, C/D e P; Q/R quando aplicável; E/F quando solicitado. Comunicação VHF em inglês/SMCP. O teste malaio usa template padrão e detecção AIS, sem ampliar a cobertura aos setores 7–9.",
       "authority": "VTS Klang / Johor / Singapore VTIS",
       "source": {
@@ -12257,7 +12257,7 @@
       "region": "Águas orientais, ocidentais e Ártico canadense",
       "type": "mandatory",
       "appliesTo": "SOR/2025-275: navios prescritos de 300 GT ou mais; rebocadores/empurradores com 500 GT ou mais combinados; e navios com carga poluente ou perigosa",
-      "when": "SOR/2025-275 em vigor: participação obrigatória a partir de 300 GT; Sailing Plan no CVMS pelo menos 24 h antes de entrar do exterior; PAIR de segurança com 96 h quando aplicável; posição, desvio relevante e final conforme a zona. Limites e template VTS reconfirmados em 21 dez.",
+      "when": "SOR/2025-275 em vigor: participação obrigatória a partir de 300 GT; Sailing Plan no CVMS pelo menos 24 h antes de entrar do exterior; PAIR de segurança com 96 h quando aplicável; posição, desvio relevante e final conforme a zona. Limites e template VTS reconfirmados em 22 dez.",
       "report": "Formulário VTS/CVMS: viagem, posição, carga perigosa/poluente, defeitos, certificados e destino; PAIR é requisito distinto do Sailing Plan.",
       "authority": "Canadian Coast Guard MCTS",
       "source": {
@@ -12285,7 +12285,7 @@
       "region": "Canal do Panamá",
       "type": "mandatory",
       "appliesTo": "Todo navio solicitando booking/trânsito",
-      "when": "ETA e pre-arrival nos prazos ACP; atualizações, booking e reportes de chegada/trânsito. A-44 altera o calado máximo Neopanamax a partir de 27 dez., não o formato de reporte; consulta de 21 dez.",
+      "when": "ETA e pre-arrival nos prazos ACP; atualizações, booking e reportes de chegada/trânsito. A-44 altera o calado máximo Neopanamax a partir de 27 dez., não o formato de reporte; consulta de 22 dez.",
       "report": "Particulares, calado, carga perigosa, certificados, defeitos e booking. A-42 mantém 34 slots/dia anunciados; A-44 fixa máximo Neo de 14,94 m TFW a partir de 27 dez.; booking continua sendo a única garantia de data.",
       "authority": "Autoridad del Canal de Panamá via agente",
       "source": {
@@ -12322,7 +12322,7 @@
         "region": "Europa + Atlântico Norte",
         "status": "announced",
         "campaign": "CIC 2027 sobre entrada em espaços confinados confirmada em arranjo conjunto",
-        "window": "Arranjos confirmados; datas e questionário ainda não publicados na consulta de 21 dez.",
+        "window": "Arranjos confirmados; datas e questionário ainda não publicados na consulta de 22 dez.",
         "tankerFocus": "Preparar permissões, avaliação de risco, isolamento, medição atmosférica, comunicação, vigia, exercícios e equipamentos de entrada/resgate; aguardar questionário oficial.",
         "source": {
           "name": "Tokyo MoU · PSCC37",
@@ -12334,7 +12334,7 @@
         "region": "Ásia-Pacífico",
         "status": "announced",
         "campaign": "CIC 2027 sobre entrada em espaços confinados confirmada em arranjo conjunto",
-        "window": "Arranjos confirmados; datas e questionário ainda não publicados na consulta de 21 dez.",
+        "window": "Arranjos confirmados; datas e questionário ainda não publicados na consulta de 22 dez.",
         "tankerFocus": "Preparar permissões, avaliação de risco, isolamento, medição atmosférica, comunicação, vigia, exercícios e equipamentos de entrada/resgate; aguardar questionário oficial.",
         "source": {
           "name": "Tokyo MoU · PSCC37",
@@ -12346,7 +12346,7 @@
         "region": "América Latina",
         "status": "unconfirmed",
         "campaign": "Cargo Securing 2026 encerrada; próxima campanha não confirmada",
-        "window": "Encerrada em 30 nov. 2026; resultados ainda não publicados na consulta de 21 dez.",
+        "window": "Encerrada em 30 nov. 2026; resultados ainda não publicados na consulta de 22 dez.",
         "tankerFocus": "Confirmar implementação local no porto; coerência de registros, equipamentos e justificativas N/A.",
         "source": {
           "name": "Acuerdo de Viña del Mar",
@@ -12358,7 +12358,7 @@
         "region": "Mar Negro",
         "status": "unconfirmed",
         "campaign": "Cargo Securing 2026 encerrada; próxima campanha não confirmada",
-        "window": "Encerrada em 30 nov. 2026; resultados ainda não publicados na consulta de 21 dez.",
+        "window": "Encerrada em 30 nov. 2026; resultados ainda não publicados na consulta de 22 dez.",
         "tankerFocus": "Somar risco regional/war-risk à prontidão PSC; documentação e condição real devem permanecer acessíveis.",
         "source": {
           "name": "Black Sea MoU",
@@ -12406,7 +12406,7 @@
         "region": "Caribe",
         "status": "unconfirmed",
         "campaign": "Sem campanha 2026 publicada na página consultada",
-        "window": "Últimas campanhas oficiais públicas visíveis: 2025; consulta de 21 dez. 2026",
+        "window": "Últimas campanhas oficiais públicas visíveis: 2025; consulta de 22 dez. 2026",
         "tankerFocus": "Revisar MARPOL, sewage, stability, ISM, fire safety e requisitos do terminal/porto.",
         "source": {
           "name": "Caribbean MoU",
@@ -12756,36 +12756,36 @@
     {
       "port": "Singapore",
       "code": "SGSIN",
-      "vlsfo": 772,
-      "change": -4
+      "vlsfo": 775.5,
+      "change": 3.5
     },
     {
       "port": "Rotterdam",
       "code": "NLRTM",
-      "vlsfo": 623.5,
-      "change": -2
+      "vlsfo": 632,
+      "change": 8.5
     },
     {
       "port": "Fujairah",
       "code": "AEFJR",
-      "vlsfo": 780,
-      "change": -4.5
+      "vlsfo": 786,
+      "change": 6
     },
     {
       "port": "Houston",
       "code": "USHOU",
-      "vlsfo": 692,
-      "change": 2
+      "vlsfo": 709.5,
+      "change": 17.5
     }
   ],
   "briefing": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "readingTime": "Leitura sugerida: 90 segundos",
     "items": [
       {
         "category": "POSIÇÃO",
         "title": "SPOT é a fonte consolidada mais recente",
-        "summary": "Fonte priorizada: SPOT, pelo UTC original mais recente, com desempate por precisão e prioridade vigente. SPOT: 29°46.441′ S · 017°39.214′ W, observado em 2026-12-21T06:28:03+0000, idade 0 d 05 h 41 min, bateria GOOD. MarineTraffic: 29°35.990′ S · 018°52.380′ W, observado em 2026-12-21T01:09:00Z, idade 0 d 11 h 00 min. VesselAPI: 23°52.440′ S · 041°50.616′ W, observado em 2026-12-16T14:20:25.000Z, idade 4 d 21 h 49 min — dado com mais de 24 h. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
+        "summary": "Fonte priorizada: SPOT, pelo UTC original mais recente, com desempate por precisão e prioridade vigente. SPOT: 31°18.913′ S · 011°25.865′ W, observado em 2026-12-22T11:19:32+0000, idade 0 d 00 h 46 min, bateria GOOD. MarineTraffic: 30°44.240′ S · 013°35.750′ W, observado em 2026-12-22T01:09:00Z, idade 0 d 10 h 57 min. VesselAPI: 23°52.440′ S · 041°50.616′ W, observado em 2026-12-16T14:20:25.000Z, idade 5 d 21 h 46 min — dado com mais de 24 h. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
       },
       {
         "category": "ROTA",
@@ -12794,28 +12794,28 @@
       },
       {
         "category": "SEGURANÇA / PIRATARIA",
-        "title": "UKMTO 256/255/254 passam a liderar",
-        "summary": "UKMTO #256 registra graneleiro atingido e com incêndio em Ormuz; #255 registra tanker danificado 22,5 MN ao sul de Al Faw, sem vítimas reportadas; #254 preserva tanker atingido em Ormuz. ReCAAP 8–14 dez. permanece o semanal mais recente localizado; o relatório 15–21 dez. ainda não estava publicado."
+        "title": "UKMTO 258/257/256 passam a liderar",
+        "summary": "UKMTO #258 registra tanker atingido 8 MN ao norte de Sohar, com tripulação segura; #257 registra tanker atingido em Ormuz, incêndio extinto e sem vítimas/impacto ambiental reportados; #256 preserva graneleiro atingido e com incêndio. ReCAAP 8–14 dez. ainda é o semanal mais recente; 15–21 dez. não estava publicado."
       },
       {
         "category": "METEO",
-        "title": "NOAA renova boletins severos; CHM mantém 864/863/862",
-        "summary": "NOAA 21 dez. mantém força de furacão no Atlântico Norte, com 55–70 kt e mar previsto de até 18 m, e storms no Pacífico Norte com até 60 kt e 10 m. HSFAT2 não traz warning formal, mas mantém swell de até 5 m. CHM 864 prevê vento força 8 com rajadas 9; 862 segue até 22 dez. 00Z."
+        "title": "NOAA renova 22 dez.; CHM mantém 864/863/862",
+        "summary": "NOAA 22 dez. mantém 55–70 kt e mar até 14 m no Atlântico Norte, prevê 50–65 kt e até 10,5 m no Pacífico Norte e gale no Golfo da América. CHM 864 segue até 23 dez. 06Z; 863 e 862 foram preservados com vigências originais já encerradas."
       },
       {
         "category": "MERCADO",
-        "title": "Baltic W51 confirma recuo amplo; VLSFO fecha 18 dez.",
-        "summary": "Baltic W51 permanece o roundup oficial mais recente localizado: TD3C US$ 717.338/dia, TD20 cerca de US$ 165 mil/dia, TD7 abaixo de US$ 277.400/dia e TD19 US$ 205.941/dia. Proxies de 18 dez.: BDTI 4.351 (-1,00%) e BCTI 2.750 (-2,59%). VLSFO: Singapura US$ 772/t, Rotterdam US$ 623,50/t, Fujairah US$ 780/t e Houston US$ 692/t; indicações, não ofertas firmes."
+        "title": "Índices e VLSFO fecham 21 dez. em nova leitura",
+        "summary": "Proxies públicos de 21 dez.: BDTI 4.335 (-0,37%) e BCTI 2.694 (-2,04%). VLSFO: Singapura US$ 775,50/t, Rotterdam US$ 632/t, Fujairah US$ 786/t e Houston US$ 709,50/t; indicações, não ofertas firmes. Baltic W51 permanece o roundup oficial semanal mais recente."
       },
       {
         "category": "PASSAGENS / PSC / REPORTES",
-        "title": "Ormuz, Panamá e STRAITREP exigem atenção",
-        "summary": "Windward atribui 16 saídas dark em Ormuz no recorte 17–18 dez., 14 tankers; análise proprietária mínima, não censo oficial. UKMTO 256/255 reforçam risco crítico em Ormuz/Al Faw. ACP mantém 14,94 m TFW Neopanamax a partir de 27 dez. STRAITREP testa reporte eletrônico malaio nos setores 1–6 até 31 dez. PSC: 0 ativas, 3 announced para 2027."
+        "title": "Ormuz/Sohar em risco crítico; PSC sem campanha ativa",
+        "summary": "UKMTO 258/257/256 amplia o risco operacional de Ormuz ao norte de Sohar. Panamá mantém A-44, Suez mantém Periodical 41/2026 e STRAITREP mantém teste eletrônico malaio até 31 dez. PSC: 0 ativas, 3 announced para 2027, 6 unconfirmed e USCG national."
       },
       {
         "category": "PETROBRAS / TRANSPETRO",
-        "title": "PSV lançado; Búzios e Albacora seguem como dados produtivos mais recentes",
-        "summary": "Petrobras lançou à água o PSV Bram Manaus em 18 dez., com entrega prevista para maio de 2027; é marco construtivo, não frota disponível. Búzios 15 dez. e retomada de Albacora 14 dez. permanecem os dados produtivos mais recentes. Não foi localizada atualização operacional material posterior da Transpetro nas fontes abertas consultadas em 21 dez."
+        "title": "Sem nova mudança operacional material localizada",
+        "summary": "O PSV Bram Manaus de 18 dez., Búzios de 15 dez. e Albacora de 14 dez. permanecem os dados operacionais mais recentes da Petrobras. Não foi localizada atualização operacional material posterior da Transpetro nas fontes abertas consultadas em 22 dez.; campos consolidados foram preservados."
       }
     ],
     "caution": "Antes de agir: confirme dados críticos em fontes oficiais, sistemas de bordo, agentes, terminal, armador, afretador e autoridades competentes."
@@ -12848,19 +12848,19 @@
     {
       "name": "ReCAAP ISC",
       "url": "https://www.recaap.org/reports",
-      "scope": "Consulta de 20 dez.: Weekly Report 8–14 dez. permanece o semanal público mais recente; registros anteriores foram preservados com datas originais quando não houve três novos eventos comprovados.",
+      "scope": "Consulta de 22 dez.: Weekly Report 8–14 dez. permanece o semanal público mais recente; o relatório 15–21 dez. ainda não estava publicado. Registros anteriores foram preservados com datas originais.",
       "typeLabel": "Oficial"
     },
     {
       "name": "UKMTO / JMIC",
       "url": "https://www.ukmto.org/",
-      "scope": "Consulta pública de 20 dez.: avisos 254/252/253 permanecem os três mais recentes localizados; Weekly Overview de 18 dez. mantém risco substancial no sul do Mar Vermelho/Bab-el-Mandeb/Golfo de Áden.",
+      "scope": "Consulta pública de 22 dez.: avisos 258/257/256 são os três mais recentes — tanker atingido ao norte de Sohar, tanker atingido em Ormuz com incêndio extinto e graneleiro atingido/em chamas em Ormuz.",
       "typeLabel": "Oficial"
     },
     {
       "name": "CHM / Marinha do Brasil",
       "url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-      "scope": "Consulta de 20 dez.: avisos 864/863/862 são os três mais recentes localizados; 864 prevê força 8 com rajadas 9 a partir de 21 dez. 12Z.",
+      "scope": "Consulta de 22 dez.: avisos 864/863/862 permanecem os três mais recentes localizados; 864 vigora até 23 dez. 06Z, enquanto 863 e 862 expiraram.",
       "typeLabel": "Oficial"
     },
     {
@@ -12872,7 +12872,7 @@
     {
       "name": "NOAA Ocean Prediction Center",
       "url": "https://ocean.weather.gov/",
-      "scope": "Produtos HSFAT1/HSFEP1/HSFAT2 de 20 dez. consultados; avisos de força de furacão/storm e mar previsto de até 16 m; produtos substituídos a cada seis horas.",
+      "scope": "Produtos HSFAT1/HSFEP1/HSFAT2 de 22 dez. 1030Z consultados; força de furacão no Atlântico Norte, força de furacão prevista no Pacífico Norte e gale prevista no Golfo da América; substituídos a cada seis horas.",
       "typeLabel": "Oficial"
     },
     {
@@ -12884,7 +12884,7 @@
     {
       "name": "Baltic Exchange",
       "url": "https://www.balticexchange.com/en/data-services/market-information0/tanker-services.html",
-      "scope": "Tanker report W51, de 18 dez., é o roundup oficial mais recente; TCEs de VLCC, Suezmax e Aframax recuaram, mas permanecem elevados.",
+      "scope": "Tanker report W51, de 18 dez., permanece o roundup oficial semanal mais recente; proxies públicos de 21 dez. registram BDTI 4.335 e BCTI 2.694.",
       "typeLabel": "Oficial / mercado"
     },
     {
@@ -12914,7 +12914,7 @@
     {
       "name": "Ship & Bunker — VLSFO",
       "url": "https://shipandbunker.com/prices",
-      "scope": "Fechamento indicativo de 18 dez.: Singapura US$ 772/t, Rotterdam US$ 623,50/t, Fujairah US$ 780/t e Houston US$ 692/t. Estimativas, não ofertas firmes.",
+      "scope": "Fechamento indicativo de 21 dez.: Singapura US$ 775,50/t, Rotterdam US$ 632/t, Fujairah US$ 786/t e Houston US$ 709,50/t. Estimativas, não ofertas firmes.",
       "typeLabel": "Indústria / complementar"
     },
     {
@@ -12944,7 +12944,7 @@
     {
       "name": "Agência Petrobras",
       "url": "https://agencia.petrobras.com.br/",
-      "scope": "Consulta de 21 dez.: PSV Bram Manaus lançado em 18 dez., com entrega prevista para maio de 2027; Búzios 15 dez. e Albacora 14 dez. permanecem os dados produtivos mais recentes.",
+      "scope": "Consulta de 22 dez.: PSV Bram Manaus de 18 dez., Búzios de 15 dez. e Albacora de 14 dez. permanecem os dados operacionais mais recentes localizados.",
       "typeLabel": "Oficial"
     },
     {
@@ -12956,13 +12956,13 @@
     {
       "name": "Transpetro",
       "url": "https://transpetro.com.br/main.jsp?lumPageId=8A488BE568DC63FF0168DC74F3A70071",
-      "scope": "Consulta de 21 dez.: nenhuma atualização operacional material posterior à construção das 13 embarcações foi localizada; notícias posteriores eram institucionais/patrocínio.",
+      "scope": "Consulta de 22 dez.: nenhuma atualização operacional material posterior à construção das 13 embarcações foi localizada; notícias posteriores acessíveis não alteraram o quadro operacional.",
       "typeLabel": "Oficial"
     },
     {
       "name": "IMO — Port State Control",
       "url": "https://www.imo.org/en/ourwork/msas/pages/portstatecontrol.aspx",
-      "scope": "Pesquisa própria em 21 dez.: dez regimes preservados; nenhuma CIC ativa, Paris/Tokyo/Abuja 2027 announced, seis unconfirmed e USCG national.",
+      "scope": "Pesquisa própria em 22 dez.: dez regimes preservados; nenhuma CIC ativa, Paris/Tokyo/Abuja 2027 announced, seis unconfirmed e USCG national.",
       "typeLabel": "Oficial"
     },
     {
@@ -12974,25 +12974,25 @@
     {
       "name": "Suez Canal Authority",
       "url": "https://www.suezcanal.gov.eg/English/Navigation/Pages/default.aspx",
-      "scope": "Consulta de 21 dez.: 1.550 trânsitos e 94,4 milhões de net tonnes em nov.; Periodical 41/2026 permanece o mais recente listado. Contagem, net tonnage e fluxo de petróleo são métricas distintas.",
+      "scope": "Consulta de 22 dez.: 1.550 trânsitos e 94,4 milhões de net tonnes em nov.; Periodical 41/2026 permanece o mais recente listado. Contagem, net tonnage e fluxo de petróleo são métricas distintas.",
       "typeLabel": "Oficial"
     },
     {
       "name": "Panama Canal Authority",
       "url": "https://pancanal.com/en/maritime-services/advisory-to-shipping/",
-      "scope": "Consulta de 21 dez.: A-44 mantém 14,94 m TFW Neopanamax a partir de 27 dez.; ACP informou em 18 dez. a reinstalação imediata do Last-Minute Reservation Panamax.",
+      "scope": "Consulta de 22 dez.: A-44 mantém 14,94 m TFW Neopanamax a partir de 27 dez.; sem Advisory 2026 posterior listado.",
       "typeLabel": "Oficial"
     },
     {
       "name": "IMO Compendium — Reporting",
       "url": "https://imocompendium.imo.org/public/IMO-Compendium/Current/cd1.htm",
-      "scope": "13 sistemas preservados após consulta de 21 dez.; STRAITREP inclui teste eletrônico malaio nos setores 1–6 até 31 dez. Não cobre todo VTS/porto local mundial.",
+      "scope": "13 sistemas preservados após consulta de 22 dez.; STRAITREP inclui teste eletrônico malaio nos setores 1–6 até 31 dez. Não cobre todo VTS/porto local mundial.",
       "typeLabel": "Oficial"
     },
     {
       "name": "UKMTO / MSCIO",
       "url": "https://www.ukmto.org/reporting-formats",
-      "scope": "UKMTO VRS reconfirmado em 21 dez.: initial, diário às 0800 UTC, final, incident e after-action; avisos 256/255/254 incorporados.",
+      "scope": "UKMTO VRS reconfirmado em 22 dez.: initial, diário às 0800 UTC, final, incident e after-action; avisos 258/257/256 incorporados.",
       "typeLabel": "Oficial"
     },
     {
@@ -13010,13 +13010,13 @@
     {
       "name": "Windward — análise pública",
       "url": "https://insights.windward.ai/",
-      "scope": "Consulta pública de 21 dez.: análise de 18 dez. continua atribuindo 16 saídas dark em Ormuz no recorte 17–18 dez., 14 tankers; metodologia proprietária e contagem mínima, não censo oficial.",
+      "scope": "Consulta pública de 22 dez.: recortes proprietários recentes de Ormuz permanecem complementares; nenhum número foi tratado como censo oficial, gross tonnage ou fluxo de petróleo.",
       "typeLabel": "Indústria / complementar"
     },
     {
       "name": "Dryad Global — análise pública",
       "url": "https://channel16.dryadglobal.com/",
-      "scope": "Análises abertas consultadas em 21 dez.; nenhuma ocorrência nova legível substituiu os avisos primários UKMTO.",
+      "scope": "Análises abertas consultadas em 22 dez.; nenhuma ocorrência nova legível substituiu os avisos primários UKMTO.",
       "typeLabel": "Indústria / complementar"
     },
     {
@@ -13052,7 +13052,7 @@
     {
       "name": "StockQ / Baltic indices",
       "url": "https://en.stockq.org/m/index/BDTI.php",
-      "scope": "Proxies públicos de 18 dez.: BDTI 4.351 e BCTI 2.750. Não são a publicação oficial licenciada do fechamento Baltic.",
+      "scope": "Proxies públicos de 21 dez.: BDTI 4.335 e BCTI 2.694. Não são a publicação oficial licenciada do fechamento Baltic.",
       "typeLabel": "Mercado público / complementar"
     },
     {
@@ -13064,7 +13064,7 @@
     {
       "name": "NOAA / NHC / OPC",
       "url": "https://ocean.weather.gov/",
-      "scope": "Produtos oficiais de 21 dez. 1030Z consultados: HSFAT1, HSFEP1 e HSFAT2; substituídos a cada seis horas.",
+      "scope": "Produtos oficiais de 22 dez. 1030Z consultados: HSFAT1, HSFEP1 e HSFAT2; substituídos a cada seis horas.",
       "typeLabel": "Oficial / aberto"
     },
     {
@@ -13082,7 +13082,7 @@
     {
       "name": "Ship & Bunker — preços públicos",
       "url": "https://shipandbunker.com/prices",
-      "scope": "Indicações abertas de 18 dez. para quatro hubs; confirmar stem, especificação, disponibilidade, crédito e entrega.",
+      "scope": "Indicações abertas de 21 dez. para quatro hubs; confirmar stem, especificação, disponibilidade, crédito e entrega.",
       "typeLabel": "Indústria / mercado público"
     },
     {
