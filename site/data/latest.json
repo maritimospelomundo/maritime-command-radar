@@ -13,11 +13,11 @@
     "endpoint": "",
     "mapUrl": "https://maps.findmespot.com/s/VCV3",
     "lastKnown": {
-      "id": "2538767083",
-      "unixTime": 1797909755,
-      "dateTime": "2026-12-22T03:22:35+0000",
-      "latitude": -30.86855,
-      "longitude": -13.12558,
+      "id": "2538820133",
+      "unixTime": 1797938372,
+      "dateTime": "2026-12-22T11:19:32+0000",
+      "latitude": -31.31522,
+      "longitude": -11.43109,
       "messageType": "UNLIMITED-TRACK",
       "batteryState": "GOOD",
       "altitude": 14
@@ -6752,9 +6752,89 @@
         "messageType": "UNLIMITED-TRACK",
         "batteryState": "GOOD",
         "altitude": 14
+      },
+      {
+        "id": "2538773704",
+        "unixTime": 1797913322,
+        "dateTime": "2026-12-22T04:22:02+0000",
+        "latitude": -30.91707,
+        "longitude": -12.90927,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": -103
+      },
+      {
+        "id": "2538785813",
+        "unixTime": 1797916909,
+        "dateTime": "2026-12-22T05:21:49+0000",
+        "latitude": -30.97927,
+        "longitude": -12.69219,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 0
+      },
+      {
+        "id": "2538785797",
+        "unixTime": 1797920509,
+        "dateTime": "2026-12-22T06:21:49+0000",
+        "latitude": -31.03819,
+        "longitude": -12.48242,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 23
+      },
+      {
+        "id": "2538791219",
+        "unixTime": 1797924151,
+        "dateTime": "2026-12-22T07:22:31+0000",
+        "latitude": -31.08917,
+        "longitude": -12.2674,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 35
+      },
+      {
+        "id": "2538797229",
+        "unixTime": 1797927689,
+        "dateTime": "2026-12-22T08:21:29+0000",
+        "latitude": -31.14272,
+        "longitude": -12.06116,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 38
+      },
+      {
+        "id": "2538820148",
+        "unixTime": 1797931172,
+        "dateTime": "2026-12-22T09:19:32+0000",
+        "latitude": -31.20243,
+        "longitude": -11.85166,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 0
+      },
+      {
+        "id": "2538820147",
+        "unixTime": 1797934772,
+        "dateTime": "2026-12-22T10:19:32+0000",
+        "latitude": -31.26007,
+        "longitude": -11.64112,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 0
+      },
+      {
+        "id": "2538820133",
+        "unixTime": 1797938372,
+        "dateTime": "2026-12-22T11:19:32+0000",
+        "latitude": -31.31522,
+        "longitude": -11.43109,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 14
       }
     ],
-    "lastSyncAt": "2026-12-22T04:20:18.692Z"
+    "lastSyncAt": "2026-12-22T11:50:19.853Z"
   },
   "marineTrafficPosition": {
     "label": "MarineTraffic",
