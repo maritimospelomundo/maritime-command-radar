@@ -6973,30 +6973,18 @@
       "Any validated MarineTraffic notification with observed UTC time and position"
     ],
     "lastKnown": {
-      "dateTime": "2026-12-23T01:01:00Z",
-      "latitude": -32.010333333333335,
-      "longitude": -8.356,
-      "eventType": "Position Report",
+      "dateTime": "2026-12-23T12:06:00Z",
+      "latitude": -32.55916666666667,
+      "longitude": -5.799166666666666,
+      "eventType": "Noon Position Report",
       "sourceType": "satellite",
       "positionSource": "SAT-AIS",
-      "sog": 11.8,
-      "cog": 102,
-      "unixTime": 1797987660
+      "sog": 12.3,
+      "cog": 105,
+      "unixTime": 1798027560
     },
-    "checkedAt": "2026-12-23T01:20:41.078Z",
+    "checkedAt": "2026-12-23T12:27:05.265Z",
     "history": [
-      {
-        "dateTime": "2026-09-24T01:58:00Z",
-        "latitude": -8.466666666666667,
-        "longitude": -34.278,
-        "eventType": "Position Report",
-        "sourceType": "satellite",
-        "positionSource": "SAT-AIS",
-        "sog": 11.1,
-        "cog": 199,
-        "unixTime": 1790215080,
-        "importedAt": "2026-09-24T02:52:33.185918Z"
-      },
       {
         "dateTime": "2026-09-24T14:11:00Z",
         "unixTime": 1790259060,
@@ -9570,9 +9558,20 @@
         "sog": 11.8,
         "cog": 102,
         "unixTime": 1797987660
+      },
+      {
+        "dateTime": "2026-12-23T12:06:00Z",
+        "latitude": -32.55916666666667,
+        "longitude": -5.799166666666666,
+        "eventType": "Noon Position Report",
+        "sourceType": "satellite",
+        "positionSource": "SAT-AIS",
+        "sog": 12.3,
+        "cog": 105,
+        "unixTime": 1798027560
       }
     ],
-    "lastImportedAt": "2026-12-23T01:20:41.078Z"
+    "lastImportedAt": "2026-12-23T12:27:05.265Z"
   },
   "vesselApiPosition": {
     "label": "VesselAPI",
@@ -11460,7 +11459,7 @@
         "label": "AÇÃO AGORA",
         "level": "live",
         "value": "SPOT · 0 d 01 h 50 min",
-      "summary": "Fonte priorizada: SPOT, pelo UTC original mais recente, com desempate por precisão e prioridade vigente. SPOT: 32°27.359′ S · 006°14.615′ W, observado em 2026-12-23T10:16:18+0000, idade 0 d 01 h 50 min, bateria GOOD. MarineTraffic: 32°00.620′ S · 008°21.360′ W, observado em 2026-12-23T01:01:00Z, idade 0 d 11 h 05 min. VesselAPI: 23°52.441′ S · 041°50.616′ W, observado em 2026-12-16T14:20:25.000Z, idade 6 d 21 h 46 min — dado com mais de 24 h. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
+        "summary": "Fonte priorizada: SPOT, pelo UTC original mais recente, com desempate por precisão e prioridade vigente. SPOT: 32°27.359′ S · 006°14.615′ W, observado em 2026-12-23T10:16:18+0000, idade 0 d 01 h 50 min, bateria GOOD. MarineTraffic: 32°00.620′ S · 008°21.360′ W, observado em 2026-12-23T01:01:00Z, idade 0 d 11 h 05 min. VesselAPI: 23°52.441′ S · 041°50.616′ W, observado em 2026-12-16T14:20:25.000Z, idade 6 d 21 h 46 min — dado com mais de 24 h. Nenhuma posição foi estimada, projetada ou coletada nesta revisão; a seleção usa somente lastKnown/history consolidados válidos."
       },
       {
         "label": "PRÓXIMAS 72 H",
