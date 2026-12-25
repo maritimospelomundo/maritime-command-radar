@@ -800,12 +800,12 @@ async function loadRadar() {
     assertData(data);
     positionContext = await resolvePosition(data.spotPosition, data.marineTrafficPosition, data.vesselApiPosition);
     const oceanPanel = document.getElementById('passage-ocean');
-    if(oceanPanel) Promise.all([import('./ocean.mjs'),import('./ocean-panel.mjs')]).then(([ocean,ui])=>{
-      const ctx=positionContext;
-      const history=Object.values(ctx?.sourceStates||{}).flatMap(s=>s.points||[]);
-      const points=ctx?.current?ocean.fromFix(ctx.current,history):[];
-      ui.mount(oceanPanel,points,'Projeção por rumo e velocidade',true);
-    }).catch(()=>{oceanPanel.textContent='Correntes indisponíveis'});
+    if(oceanPanel&&!oceanPanel.dataset.connected){
+      oceanPanel.dataset.connected='1';
+      import('./ocean-panel.mjs?v=central1').then(ui=>{
+        ui.mount(oceanPanel,'https://abdias-corredor.gps-seafarer.chatgpt.site/api/passage');
+      }).catch(()=>{delete oceanPanel.dataset.connected;oceanPanel.textContent='Correntes indisponíveis'});
+    }
     renderPositionPriority(data);
     render(data);
     window.maritimeCommandSummary = window.buildCommandSummary(data, positionContext?.current);

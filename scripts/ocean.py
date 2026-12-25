@@ -1,55 +1,72 @@
-"""Publish only CMEMS ocean fields around an extrapolation from already public fixes."""
-import base64, json, math, os
-from datetime import datetime, timezone
+"""Crop Copernicus Marine fields to the active JRC passage. No waypoint files in Git."""
+import base64, json, os, time, urllib.request, sys
 from pathlib import Path
+
+URL = 'https://abdias-corredor.gps-seafarer.chatgpt.site/api/passage?mode=coverage'
+def get(url):
+    with urllib.request.urlopen(url,timeout=55) as r:
+        return json.load(r)
+
+def check():
+    plan = get(URL)
+    now=int(time.time())
+    if abs(now-plan['asOf']/1000)>900:
+        raise ValueError('Expired voyage response')
+    if plan['status']!='active' or not plan.get('boxes'):
+        print('No active passage. Keeping previous fields.')
+        return
+    if os.getenv("GITHUB_EVENT_NAME")=="schedule":
+        try:
+            meta=get("https://raw.githubusercontent.com/maritimospelomundo/maritime-command-radar/ocean-fields/state.json")
+            # Most recent 13:40 UTC refresh boundary.
+            boundary=(now-49200)//86400*86400+49200
+            if meta['revision']==plan['revision'] and meta['created']/1000>=boundary:
+                print('Active revision already collected')
+                return
+        except (KeyError,ValueError,OSError):
+            pass
+    Path('coverage.json').write_text(json.dumps(plan))
+    print('Active revision',plan['revision'],'collection windows',len(plan['boxes']))
+    if os.getenv('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'],'a') as stream:
+            print('collect=yes',file=stream)
+
+if __name__=='__main__' and '--check' in sys.argv:
+    check()
+    sys.exit(0)
+
 import numpy as np
 import copernicusmarine as cm
-
-def track():
-    data = json.loads(Path("site/data/latest.json").read_text())
-    points = {}
-    for key in ("spotPosition","marineTrafficPosition","vesselApiPosition"):
-        group = data.get(key) or {}
-        for p in (group.get("history") or []) + [group.get("lastKnown")]:
-            if not p or p.get("suspected_glitch") or not p.get("dateTime"): continue
-            t = datetime.fromisoformat(p["dateTime"]).timestamp()
-            if t <= now: points[t] = (float(p["latitude"]),float(p["longitude"]))
-    t = max(points)
-    if now-t > 43200: raise ValueError("Fix older than 12 hours")
-    lat,lon = points[t]
-    prev = max(k for k in points if 3600 <= t-k <= 43200)
-    y,x = points[prev]
-    dy,dx = (lat-y)*3600/(t-prev), ((lon-x+180)%360-180)*3600/(t-prev)
-    if math.hypot(dy,dx*math.cos(math.radians(lat)))*60 > 30: raise ValueError("Check positions")
-    def pos(h):
-        elapsed = (now-t)/3600+h
-        return lat+dy*elapsed, (lon+dx*elapsed+180)%360-180
-    return pos
-
-now = int(datetime.now(timezone.utc).timestamp())
-position = track()
+plan=json.loads(Path('coverage.json').read_text())
+now=int(plan['asOf']/1000)
+if len(plan['boxes'])>27 or abs(time.time()-now)>1800:
+    raise ValueError('Invalid or expired collection windows')
 dataset = "cmems_mod_glo_phy_anfc_0.083deg_PT1H-m"
 ds = cm.open_dataset(dataset_id=dataset, variables=["uo","vo"],
                      username=os.environ["COPERNICUSMARINE_SERVICE_USERNAME"],
                      password=os.environ["COPERNICUSMARINE_SERVICE_PASSWORD"])
 if "depth" in ds.dims: ds = ds.isel(depth=0)
 tiles = []
-for h in range(0,156,6):
-    lat,lon = position(h+3)
-    if abs(lat)>80: break
-    # 50 NM plus travel to the end of this six-hour block and a grid margin.
-    a = 1.05+abs(position(h)[0]-lat)
-    b = 1.05/math.cos(math.radians(abs(lat)+a))+abs((position(h)[1]-lon+180)%360-180)
+for h,south,north,west,east in plan['boxes']:
+    if not (0<=h<=156 and h%6==0 and -90<=south<north<=90 and north-south<=12 and 0<east-west<=42):
+        raise ValueError('Invalid grid request')
     start = np.datetime64(now+h*3600-3600,'s')
     end = np.datetime64(now+(h+7)*3600,'s')
-    for center in (lon,lon-360,lon+360):
-        if center+b < -180 or center-b > 180: continue
-        part = ds.sel(latitude=slice(lat-a,lat+a),longitude=slice(center-b,center+b),time=slice(start,end))
+    for shift in (0,-360,360):
+        if east+shift < -180 or west+shift > 180: continue
+        part=ds.sel(latitude=slice(south,north),longitude=slice(west+shift,east+shift),time=slice(start,end))
         if any(part.sizes[k]<2 for k in ("latitude","longitude","time")): continue
-        v = part[["uo","vo"]].to_array().transpose("time","latitude","longitude","variable").values
+        v = part[["uo","vo"]].to_dataarray().transpose("time","latitude","longitude","variable").values
         buf = np.where(np.isfinite(v)&(abs(v)<12),np.rint(v*1000),-32768).astype("<i2")
         tiles.append(dict(x=float(part.longitude[0]),y=float(part.latitude[0]),w=v.shape[2],h=v.shape[1],
                      t=part.time.values.astype("datetime64[ms]").astype(int).tolist(),uv=base64.b64encode(buf.tobytes()).decode()))
 if not tiles: raise ValueError("No fields")
-Path("out").mkdir(exist_ok=True)
-Path("out/currents.json").write_text(json.dumps(dict(source=dataset,created=now*1000,tiles=tiles),separators=(",",":")))
+latest=get(URL)
+if latest.get('revision')!=plan['revision'] or latest.get('status')!='active':
+    raise ValueError('Passage changed during download. Retain previous fields.')
+out=Path('out')
+out.mkdir(exist_ok=True)
+state=dict(source=dataset,created=int(time.time())*1000,revision=plan['revision'])
+(out/'state.json').write_text(json.dumps(state))
+(out/'currents.json').write_text(json.dumps(dict(**state,tiles=tiles),separators=(",",":")))
+print('Ready to publish revision',state['revision'],'tiles',len(tiles))

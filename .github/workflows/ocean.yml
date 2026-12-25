@@ -1,7 +1,7 @@
 name: Copernicus surface currents
 on:
   schedule:
-    - cron: '40 13 * * *'
+    - cron: '10,40 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -18,22 +18,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check passage revision
+        id: plan
+        run: python scripts/ocean.py --check
       - name: Check account
+        if: steps.plan.outputs.collect == 'yes'
         env:
           USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
           PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
         run: test -n "$USERNAME" && test -n "$PASSWORD" || { echo "::error::Configure Copernicus Marine secrets"; exit 1; }
-      - run: pip install 'copernicusmarine>=2.2,<3'
-      - run: python scripts/ocean.py
+      - if: steps.plan.outputs.collect == 'yes'
+        run: pip install 'copernicusmarine>=2.2,<3'
+      - if: steps.plan.outputs.collect == 'yes'
+        run: python scripts/ocean.py
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
       - name: Publish derived ocean fields
+        if: steps.plan.outputs.collect == 'yes'
         run: |
           git config user.name github-actions
           git config user.email github-actions[bot]@users.noreply.github.com
           blob=$(git hash-object -w out/currents.json)
-          tree=$(printf '100644 blob %s\tcurrents.json\n' "$blob" | git mktree)
+          meta=$(git hash-object -w out/state.json)
+          tree=$(printf '100644 blob %s\tcurrents.json\n100644 blob %s\tstate.json\n' "$blob" "$meta" | git mktree)
           parents=()
           if git ls-remote --exit-code origin refs/heads/ocean-fields; then
             git fetch --depth=1 origin refs/heads/ocean-fields
