@@ -799,6 +799,13 @@ async function loadRadar() {
     const data = await response.json();
     assertData(data);
     positionContext = await resolvePosition(data.spotPosition, data.marineTrafficPosition, data.vesselApiPosition);
+    const oceanPanel = document.getElementById('passage-ocean');
+    if(oceanPanel) Promise.all([import('./ocean.mjs'),import('./ocean-panel.mjs')]).then(([ocean,ui])=>{
+      const ctx=positionContext;
+      const history=Object.values(ctx?.sourceStates||{}).flatMap(s=>s.points||[]);
+      const points=ctx?.current?ocean.fromFix(ctx.current,history):[];
+      ui.mount(oceanPanel,points,'Projeção por rumo e velocidade',true);
+    }).catch(()=>{oceanPanel.textContent='Correntes indisponíveis'});
     renderPositionPriority(data);
     render(data);
     window.maritimeCommandSummary = window.buildCommandSummary(data, positionContext?.current);
