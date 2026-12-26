@@ -13,14 +13,14 @@
     "endpoint": "",
     "mapUrl": "https://shiptrail.io/vessel/710032990-abdias-nascimento",
     "lastKnown": {
-      "id": "2539698960",
-      "unixTime": 1798295407,
-      "dateTime": "2026-12-26T14:30:07+0000",
-      "latitude": -33.23793,
-      "longitude": 12.88662,
+      "id": "2539785381",
+      "unixTime": 1798322876,
+      "dateTime": "2026-12-26T22:07:56+0000",
+      "latitude": -33.12871,
+      "longitude": 14.83028,
       "messageType": "UNLIMITED-TRACK",
       "batteryState": "GOOD",
-      "altitude": 14
+      "altitude": 8
     },
     "excludedTestMessageIds": [
       "2493309049",
@@ -7492,9 +7492,39 @@
         "messageType": "UNLIMITED-TRACK",
         "batteryState": "GOOD",
         "altitude": 14
+      },
+      {
+        "id": "2539764388",
+        "unixTime": 1798315727,
+        "dateTime": "2026-12-26T20:08:47+0000",
+        "latitude": -33.15773,
+        "longitude": 14.34154,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 8
+      },
+      {
+        "id": "2539774679",
+        "unixTime": 1798319311,
+        "dateTime": "2026-12-26T21:08:31+0000",
+        "latitude": -33.1427,
+        "longitude": 14.58373,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": -103
+      },
+      {
+        "id": "2539785381",
+        "unixTime": 1798322876,
+        "dateTime": "2026-12-26T22:07:56+0000",
+        "latitude": -33.12871,
+        "longitude": 14.83028,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 8
       }
     ],
-    "lastSyncAt": "2026-12-26T18:40:18.540Z"
+    "lastSyncAt": "2026-12-26T22:25:19.274Z"
   },
   "marineTrafficPosition": {
     "label": "MarineTraffic",
