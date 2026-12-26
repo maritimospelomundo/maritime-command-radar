@@ -459,3 +459,10 @@ body.command-mode .context-freshness {display:none;}
 .navarea-panel .navarea-more>.navarea-item{margin:6px 0}
 .navarea-panel .navarea-status{margin:6px 0;color:var(--yellow)}
 @media(max-width:760px){.navarea-priority-grid{grid-template-columns:1fr}.navarea-panel .navarea-item>summary{padding:7px 8px}.navarea-panel .navarea-header h2{font-size:13px}}
+
+#st-board{font-size:.87rem;line-height:1.5;overflow-wrap:anywhere}
+#st-board>div,#st-board>details{border-bottom:1px solid #7593a638;padding:.65rem .9rem}
+#st-board summary{cursor:pointer;font-weight:650}
+#st-board p{margin:.4rem 0}
+#st-board a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+#st-board button{padding:.45rem .75rem;margin:.4rem 0;border-radius:6px;cursor:pointer}
