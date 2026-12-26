@@ -62,3 +62,18 @@ test('invalid, future, wrong-vessel and null coordinates never become a position
  const p={latitude:-52.5,longitude:-69,timestamp:'2026-10-29T18:45:00Z'};
  for(const v of [{...p,latitude:null},{...p,imo:123},{...p,timestamp:'2026-10-30T18:45:00Z'},{...p,suspected_glitch:true}])assert.throws(()=>observation(v,now));
 });
+test('a legacy block stays until rotation and preserves reservations',async()=>{
+ const {baseline}=await import('./ais-collector.mjs');
+ const env=setup({authBlocked:true,error:'provider_authentication'});let calls=0;
+ const fetcher=()=>{calls++;return noData()};
+ await baseline(env);
+ await collectAis(env,[inside],async()=>{},fetcher,now);
+ assert.equal(calls,0);
+ env.VESSELAPI_API_KEY='rotated-test-only';
+ await collectAis(env,[inside],async()=>{},fetcher,now+HOUR);
+ assert.equal(calls,1);
+ const state=await collectorState(env);
+ assert.equal(state.health.authBlocked,false);
+ assert.equal(state.ledger.entries.length,1);
+ assert.ok(!JSON.stringify(state).includes('rotated-test-only'));
+});

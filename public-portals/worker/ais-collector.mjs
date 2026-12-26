@@ -10,6 +10,18 @@ export async function collectorState(env){
  const row=await env.DB.prepare('SELECT version,data FROM ais_collector WHERE id=1').first();
  return row?{version:row.version,...JSON.parse(row.data)}:null;
 }
+async function keyId(env){
+ const fingerprint=env.VESSELAPI_API_KEY?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(env.VESSELAPI_API_KEY)))).join('-'):null;
+ return fingerprint;
+}
+// Capture the pre-migration credential without spending a provider credit.
+export async function baseline(env){
+ const state=await collectorState(env);
+ if(!state?.health?.authBlocked||state.keyId||!env.VESSELAPI_API_KEY)return;
+ const {version,...data}=state;
+ data.keyId=await keyId(env);
+ await env.DB.prepare('UPDATE ais_collector SET data=?,version=version+1 WHERE id=1 AND version=?').bind(JSON.stringify(data),version).run();
+}
 function contextFor(points){
  return Object.fromEntries([['SPOT','spotPosition'],['MarineTraffic','marineTrafficPosition'],['VesselAPI','vesselApiPosition']].map(([source,key])=>[key,{history:points.filter(p=>p.source===source)}]));
 }
@@ -35,7 +47,7 @@ export async function collectAis(env,points,save,fetcher=fetch,now=Date.now()){
  const state=await collectorState(env);
  if(Date.parse(state.inFlightUntil)>now)return {reason:'in_flight'};
  // Only a changed credential may clear a persistent authentication failure.
- const fingerprint=env.VESSELAPI_API_KEY?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(env.VESSELAPI_API_KEY)))).join('-'):null;
+ const fingerprint=await keyId(env);
  if(fingerprint&&state.keyId&&state.keyId!==fingerprint&&state.health.authBlocked)state.health={...state.health,authBlocked:false,nextAttemptAt:null,status:'pending',error:null};
  if(fingerprint)state.keyId=fingerprint;
  const {next,area,reason}=decision(state.ledger,state.health,points,now);
