@@ -1,3 +1,5 @@
+import {read,write,allowed as allowedFix,visible,collectSpot,changeMode,modeOf} from './spot-mode.mjs';
+import {sample,report} from './shiptrail.mjs';
 import {collectAis,collectorState} from './ais-collector.mjs';
 import {radarPositions} from './radar-sources.mjs';
 import {syncMembers,trackingLogin,trackingSession,trackingStats} from './tracking-access';
@@ -21,7 +23,7 @@ async function shortcutTarget(data:any,env:any){
  return 'https://maritimospelomundo.github.io/maritime-command-radar/abdias/'+data.portal+'/#'+(data.portal==='tracking'?'chave':'acesso')+'='+encodeURIComponent(data.key);
 }
 async function save(env:any,points:any[]){
- const accepted=consolidate(points);const statements=accepted.map((p:any)=>env.DB.prepare('INSERT INTO vessel_positions(id,data,recorded_ms) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data').bind([p.source,p.dateTime,p.latitude,p.longitude].join('|'),JSON.stringify(p),Date.parse(p.dateTime)));
+ const control=await spotControl(env);const accepted=consolidate(points).filter(p=>allowedFix(control,p));const statements=accepted.map((p:any)=>env.DB.prepare('INSERT INTO vessel_positions(id,data,recorded_ms) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data').bind([p.source,p.dateTime,p.latitude,p.longitude].join('|'),JSON.stringify(p),Date.parse(p.dateTime)));
  for(let i=0;i<statements.length;i+=50)await env.DB.batch(statements.slice(i,i+50));
  await env.DB.prepare('DELETE FROM vessel_positions WHERE recorded_ms < ?').bind(Date.now()-90*86400000).run();
  return accepted.length;
@@ -39,14 +41,15 @@ async function sync(env:any){
  return sources.map((s,i)=>({source:i===0?'radar':'spot',ok:s.status==='fulfilled',...(s.status==='rejected'?{error:String(s.reason?.message||'unavailable')}:{points:s.value.length})}));
 }
 export default {
- async scheduled(event:any,env:any,ctx:any){ctx.waitUntil((async()=>{if(event.cron!=='21,51 * * * *'&&(await spotControl(env)).enabled!==false){try{await env.SPOT_COLLECTOR.collect()}catch{console.error('SPOT collector RPC unavailable')}}await sync(env);if(event.cron==='21,51 * * * *')await collectAis(env,await positions(env),save);await env.DB.batch([env.DB.prepare('DELETE FROM tracking_visits WHERE visited_ms<?').bind(Date.now()-90*86400000),env.DB.prepare('DELETE FROM tracking_sessions WHERE expires_ms<?').bind(Date.now()),env.DB.prepare('DELETE FROM tracking_attempts WHERE expires_ms<?').bind(Date.now())]);})())},
+ async scheduled(event:any,env:any,ctx:any){ctx.waitUntil((async()=>{if(event.cron!=='21,51 * * * *'){try{await collectSpot(env,await spotControl(env))}catch{console.error('SPOT collector RPC unavailable')}}await sync(env);if(event.cron!=='21,51 * * * *')try{await sample(env,await positions(env))}catch{console.error('Shiptrail unavailable')}if(event.cron==='21,51 * * * *')await collectAis(env,await positions(env),save);await env.DB.batch([env.DB.prepare('DELETE FROM tracking_visits WHERE visited_ms<?').bind(Date.now()-90*86400000),env.DB.prepare('DELETE FROM tracking_sessions WHERE expires_ms<?').bind(Date.now()),env.DB.prepare('DELETE FROM tracking_attempts WHERE expires_ms<?').bind(Date.now())]);})())},
  async fetch(request:Request,env:any){
  const path=new URL(request.url).pathname;
  // Anonymous read-only data already published by the Radar. Never collects on GET.
- if(path==='/api/ais'&&['GET','OPTIONS'].includes(request.method)){
+ if(['/api/ais','/api/shiptrail'].includes(path)&&['GET','OPTIONS'].includes(request.method)){
   const headers={'Access-Control-Allow-Origin':'*','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'};
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
-  try{const state=await collectorState(env);const points=(await positions(env)).filter((p:any)=>p.source==='VesselAPI');
+  try{if(path==='/api/shiptrail')return Response.json(await report(env),{headers});
+   const state=await collectorState(env);const points=(await positions(env)).filter((p:any)=>p.source==='VesselAPI');
    return Response.json({collector:'cloudflare-cron',schedule:'21,51 * * * *',health:state?.health||null,lastDecision:state?.lastDecision||null,points}, {headers});
   }catch{return Response.json({error:'Collector status unavailable'}, {status:503,headers});}
  }
@@ -70,7 +73,19 @@ export default {
  }
  const scope=['/api/tracking','/api/tracking/login','/api/position'].includes(path)?'TRACK_HASH':path==='/api/tracking/stats'?'SYNC_HASH':path==='/api/shore'?'SHORE_HASH':path==='/api/import'?'SYNC_HASH':null;
  if(!scope)return json({error:'Não encontrado.'},404);
- if(!await authorized(request,env[scope]))return json({error:'Link inválido ou incompleto.'},401);
+ if(!await authorized(request,env[scope])){
+  if(path==='/api/position'&&request.method==='GET'&&env.DB&&request.headers.get('Authorization')?.startsWith('Bearer wnd_')){
+   const c=await spotControl(env);
+   if(await authorized(request,c.windyHash)){
+    if(modeOf(c)==='personal'){
+     const d=await read(env,'windy-only'),history=d?.session===c.updatedAt?d.history:[];
+     return json({history,position:history.at(-1)||null,personal:true,checkedAt:new Date().toISOString()});
+    }
+    const history=await positions(env);return json({history,position:history.at(-1)||null,personal:false});
+   }
+  }
+  return json({error:'Link inválido ou incompleto.'},401);
+ }
  try{
  if(path==='/api/tracking/login')return await trackingLogin(request,env,json);
  if(path==='/api/tracking/stats'){if(request.method!=='GET')return json({error:'Método não permitido.'},405);return json(await trackingStats(env));}
@@ -80,10 +95,15 @@ export default {
   const raw=await request.text();if(raw.length>3500000)return json({error:'Limite excedido.'},413);
   const data=JSON.parse(raw);
   if(data.spotControl){
-   if(typeof data.spotControl.enabled!=='boolean')return json({error:'Estado SPOT inválido.'},400);
-   const control={enabled:data.spotControl.enabled,updatedAt:new Date().toISOString()};
-   await env.DB.prepare('INSERT INTO publications(id,data,captured_at) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data,captured_at=excluded.captured_at').bind('spot-control',JSON.stringify(control),control.updatedAt).run();
-   return json({ok:true,spotControl:control});
+   const {mode,windyHash,enabled}=data.spotControl;
+   if(!['ship','off','personal'].includes(mode)||enabled!==(mode==='ship')||(windyHash!==undefined&&!/^[a-f0-9]{64}$/.test(windyHash)))return json({error:'Estado SPOT inválido.'},400);
+   const old=await spotControl(env);
+   if(data.spotControl.previous!==old.updatedAt)return json({error:'Atualize o controle.'},409);
+   if(mode==='personal'&&!windyHash&&!old.windyHash)return json({error:'Configure o Windy.'},400);
+   const control=changeMode(old,mode,windyHash);
+   await write(env,'spot-control',control);
+   await write(env,'windy-only',{history:[],session:control.updatedAt});
+   return json({ok:true,spotControl:visible(control)});
   }
   if(data.shortcut){
    const entry=data.shortcut;
@@ -107,7 +127,7 @@ export default {
  const mapConfig=path==='/api/tracking'||path==='/api/shore'?await env.DB.prepare("SELECT data FROM publications WHERE id='map-config'").first():null;
  const mapboxToken=mapConfig?JSON.parse(mapConfig.data).token:null;
  if(path==='/api/tracking'){const pub=await env.DB.prepare("SELECT data FROM publications WHERE id='shore'").first();const schedule=pub?JSON.parse(pub.data).schedule:null;return json({mapboxToken,history,position,sources:['VesselAPI','MarineTraffic','SPOT'].map(s=>[...history].filter(p=>p.source===s).sort(prefer)[0]).filter(Boolean),schedule:schedule?{port:schedule.port,eta:schedule.eta,nextPort:schedule.nextPort}:null,unavailable,storageUnavailable:false,checkedAt:new Date().toISOString()});}
- if(path==='/api/position')return json({spotControl:await spotControl(env),history,position,sources:['VesselAPI','MarineTraffic','SPOT'].map(s=>[...history].filter(p=>p.source===s).sort(prefer)[0]).filter(Boolean),retentionDays:90,unavailable,storageUnavailable:false,lastSyncAt:state?.checked_at||null,checkedAt:new Date().toISOString()});
+ if(path==='/api/position')return json({spotControl:visible(await spotControl(env)),history,position,sources:['VesselAPI','MarineTraffic','SPOT'].map(s=>[...history].filter(p=>p.source===s).sort(prefer)[0]).filter(Boolean),retentionDays:90,unavailable,storageUnavailable:false,lastSyncAt:state?.checked_at||null,checkedAt:new Date().toISOString()});
  const pub=await env.DB.prepare("SELECT data FROM publications WHERE id='shore'").first();
  if(!pub)return json({error:'Aguardando a primeira publicação do Comandante.'},503);
  return json({mapboxToken,data:JSON.parse(pub.data),positions:history.filter(p=>Date.parse(p.dateTime)>=Date.now()-15*86400000),position,positionUnavailable:unavailable,checkedAt:new Date().toISOString()});

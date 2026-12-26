@@ -34,6 +34,10 @@ export async function collectAis(env,points,save,fetcher=fetch,now=Date.now()){
  await env.DB.prepare('INSERT OR IGNORE INTO ais_collector(id,version,data) VALUES(1,0,?)').bind(JSON.stringify({ledger:seedLedger,health:seedHealth})).run();
  const state=await collectorState(env);
  if(Date.parse(state.inFlightUntil)>now)return {reason:'in_flight'};
+ // Only a changed credential may clear a persistent authentication failure.
+ const fingerprint=env.VESSELAPI_API_KEY?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(env.VESSELAPI_API_KEY)))).join('-'):null;
+ if(fingerprint&&state.keyId&&state.keyId!==fingerprint&&state.health.authBlocked)state.health={...state.health,authBlocked:false,nextAttemptAt:null,status:'pending',error:null};
+ if(fingerprint)state.keyId=fingerprint;
  const {next,area,reason}=decision(state.ledger,state.health,points,now);
  const draft={...state};delete draft.version;
  draft.lastDecision={at:iso(now),reason,area};
