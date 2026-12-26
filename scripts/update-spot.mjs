@@ -8,7 +8,7 @@ export function updateSpot(data,feed,now=Date.now()) {
  if(old.lastKnown&&Date.parse(last.dateTime)<Date.parse(old.lastKnown.dateTime))throw Error('Refusing older position');
  const same=(a,b)=>a&&b&&Date.parse(a.dateTime)===Date.parse(b.dateTime)&&Math.abs(a.latitude-b.latitude)<=1e-7&&Math.abs(a.longitude-b.longitude)<=1e-7;
  if((old.history||[]).length===points.length&&points.every(p=>old.history.some(q=>same(p,q)))&&same(last,old.lastKnown))return false;
- data.spotPosition={...old,history:points,lastKnown:last,lastSyncAt:feed.lastSyncAt,mapUrl:'https://maps.findmespot.com/s/VCV3'};return true;
+ data.spotPosition={...old,history:points,lastKnown:last,lastSyncAt:feed.lastSyncAt,mapUrl:'https://shiptrail.io/vessel/710032990-abdias-nascimento'};return true;
 }
 if(process.argv[1]?.endsWith('/update-spot.mjs')){
  const r=await fetch('https://spot-vessel-position.maritimospelomundo.workers.dev/api/positions?days=90&limit=2000',{signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('SPOT snapshot HTTP '+r.status);

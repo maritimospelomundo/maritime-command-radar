@@ -746,7 +746,7 @@ function renderPositionPriority(data) {
   warning.textContent = stale ? 'Posição com mais de 24 h. Prioridades calculadas a partir do último ponto disponível.' : '';
   setText('position-source-summary', `Fonte ativa: ${current.sourceLabel} · ${positionAgeLabel(current.dateTime)}`);
   const mapLink = byId('spot-map-link');
-  mapLink.href = safeUrl(sourceStates[current.sourceKey]?.mapUrl || data.spotPosition?.mapUrl || mapLink.href);
+  mapLink.href = safeUrl('https://shiptrail.io/vessel/710032990-abdias-nascimento');
   mapLink.textContent = current.sourceKey === 'spot' ? 'Abrir SPOT ↗' : current.sourceKey === 'vesselApi' ? 'Abrir VesselAPI ↗' : 'Abrir MarineTraffic ↗';
   setText('local-priority-note', `Base: ${current.sourceLabel} · faixa de distância → gravidade → atualidade. Distâncias aproximadas às áreas dos eventos.`);
 
