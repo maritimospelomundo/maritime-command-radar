@@ -13,14 +13,14 @@
     "endpoint": "",
     "mapUrl": "https://shiptrail.io/vessel/710032990-abdias-nascimento",
     "lastKnown": {
-      "id": "2539646423",
-      "unixTime": 1798272769,
-      "dateTime": "2026-12-26T08:12:49+0000",
-      "latitude": -33.33455,
-      "longitude": 11.27931,
+      "id": "2539687626",
+      "unixTime": 1798291831,
+      "dateTime": "2026-12-26T13:30:31+0000",
+      "latitude": -33.24609,
+      "longitude": 12.63393,
       "messageType": "UNLIMITED-TRACK",
       "batteryState": "GOOD",
-      "altitude": -1
+      "altitude": 26
     },
     "excludedTestMessageIds": [
       "2493309049",
@@ -7432,9 +7432,59 @@
         "messageType": "UNLIMITED-TRACK",
         "batteryState": "GOOD",
         "altitude": -1
+      },
+      {
+        "id": "2539665024",
+        "unixTime": 1798276314,
+        "dateTime": "2026-12-26T09:11:54+0000",
+        "latitude": -33.31781,
+        "longitude": 11.53025,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 0
+      },
+      {
+        "id": "2539665022",
+        "unixTime": 1798279914,
+        "dateTime": "2026-12-26T10:11:54+0000",
+        "latitude": -33.30412,
+        "longitude": 11.78491,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 0
+      },
+      {
+        "id": "2539665003",
+        "unixTime": 1798283514,
+        "dateTime": "2026-12-26T11:11:54+0000",
+        "latitude": -33.27438,
+        "longitude": 12.01288,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 194
+      },
+      {
+        "id": "2539673872",
+        "unixTime": 1798287079,
+        "dateTime": "2026-12-26T12:11:19+0000",
+        "latitude": -33.26402,
+        "longitude": 12.2996,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 23
+      },
+      {
+        "id": "2539687626",
+        "unixTime": 1798291831,
+        "dateTime": "2026-12-26T13:30:31+0000",
+        "latitude": -33.24609,
+        "longitude": 12.63393,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 26
       }
     ],
-    "lastSyncAt": "2026-12-26T10:50:18.643Z"
+    "lastSyncAt": "2026-12-26T14:05:18.958Z"
   },
   "marineTrafficPosition": {
     "label": "MarineTraffic",
