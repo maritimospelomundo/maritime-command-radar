@@ -15,6 +15,19 @@ export function mount(el,url){
    if(!Array.isArray(d.rows)||Math.abs(Date.now()-d.asOf)>900000)throw Error()
    const expanded=el.querySelector('details')?.open,scroll=el.querySelector('details div')?.scrollTop||0
    el.replaceChildren()
+   const op=d.operation
+   if(op)add(el,'strong',op.label+' · '+op.source+(op.source==='Posições'&&!op.confirmed?' · estimativa':'')+(op.confirmed?' · confirmado pelo SOF':'')+(op.stale?' · posição antiga':''))
+   if(['anchored','moored','maneuver'].includes(d.status)){
+    add(el,'div','Previsão local · derrota preservada')
+    if(!d.rows.length){add(el,'p','Sem posição recente para a previsão.');return}
+    const local=r=>utc(r.time)+' UTC · '+(Number.isFinite(r.speed)?r.speed.toFixed(1)+' kn '+(Number.isFinite(r.set)?'para '+Math.round(r.set)+'° V':'')+' · '+r.source:'Sem dados')
+    add(el,'div',local(d.rows[0]))
+    const block=add(el,'details','');add(block,'summary','Ver horários no local')
+    for(const r of d.rows)add(block,'div',local(r))
+    block.open=!!expanded
+    return
+   }
+   if(op)add(el,'br','')
    add(el,'strong','Corrente na passagem · '+(d.name||'Derrota ativa')+' · rev. '+d.revision)
    if(d.status!=='active'||!d.rows.length){add(el,'div',messages[d.status]||'Previsão indisponível');return}
    const rows=d.rows,n=rows.filter(r=>r.label&&r.source.startsWith('Copernicus')).length,m=rows.filter(r=>r.label&&r.source.startsWith('Open-Meteo')).length

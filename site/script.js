@@ -802,7 +802,7 @@ async function loadRadar() {
     const oceanPanel = document.getElementById('passage-ocean');
     if(oceanPanel&&!oceanPanel.dataset.connected){
       oceanPanel.dataset.connected='1';
-      import('./ocean-panel.mjs?v=central1').then(ui=>{
+      import('./ocean-panel.mjs?v=operation2').then(ui=>{
         ui.mount(oceanPanel,'https://abdias-corredor.gps-seafarer.chatgpt.site/api/passage');
       }).catch(()=>{delete oceanPanel.dataset.connected;oceanPanel.textContent='Correntes indisponíveis'});
     }
