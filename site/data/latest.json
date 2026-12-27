@@ -10158,33 +10158,9 @@
   "vesselApiPosition": {
     "label": "VesselAPI",
     "provider": "VesselAPI terrestrial AIS",
-    "checkedAt": "2026-12-26T16:44:42.802Z",
+    "checkedAt": "2026-12-27T00:17:11.083Z",
     "refreshIntervalMinutes": 360,
     "history": [
-      {
-        "dateTime": "2026-09-27T16:55:38.000Z",
-        "unixTime": 1790528138,
-        "latitude": -23.29145,
-        "longitude": -42.1684,
-        "eventType": "Position Report",
-        "sourceType": "terrestrial",
-        "importedAt": "2026-09-27T18:04:00.233Z",
-        "sog": 12.4,
-        "cog": 268.9,
-        "heading": 270
-      },
-      {
-        "dateTime": "2026-09-27T21:11:47.443Z",
-        "unixTime": 1790543507,
-        "latitude": -23.31164,
-        "longitude": -43.12718,
-        "eventType": "Position Report",
-        "sourceType": "terrestrial",
-        "importedAt": "2026-09-27T21:28:16.480Z",
-        "sog": 11.9,
-        "cog": 271.1,
-        "heading": 273
-      },
       {
         "dateTime": "2026-09-28T01:13:02.000Z",
         "unixTime": 1790557982,
@@ -12044,19 +12020,31 @@
         "sog": 13.3,
         "cog": 87.3,
         "heading": 88
+      },
+      {
+        "dateTime": "2026-12-26T21:49:55.000Z",
+        "unixTime": 1798321795,
+        "latitude": -33.13542,
+        "longitude": 14.7571,
+        "eventType": "Position Report",
+        "sourceType": "terrestrial",
+        "importedAt": "2026-12-27T00:17:11.083Z",
+        "sog": 12.5,
+        "cog": 88.7,
+        "heading": 90
       }
     ],
     "lastKnown": {
-      "dateTime": "2026-12-26T15:16:55.000Z",
-      "unixTime": 1798298215,
-      "latitude": -33.2278,
-      "longitude": 13.0896,
+      "dateTime": "2026-12-26T21:49:55.000Z",
+      "unixTime": 1798321795,
+      "latitude": -33.13542,
+      "longitude": 14.7571,
       "eventType": "Position Report",
       "sourceType": "terrestrial",
-      "importedAt": "2026-12-26T16:44:42.802Z",
-      "sog": 13.3,
-      "cog": 87.3,
-      "heading": 88
+      "importedAt": "2026-12-27T00:17:11.083Z",
+      "sog": 12.5,
+      "cog": 88.7,
+      "heading": 90
     }
   },
   "dailyWatch": {
