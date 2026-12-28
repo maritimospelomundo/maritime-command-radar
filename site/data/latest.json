@@ -13,14 +13,14 @@
     "endpoint": "",
     "mapUrl": "https://shiptrail.io/vessel/710032990-abdias-nascimento",
     "lastKnown": {
-      "id": "2540030411",
-      "unixTime": 1798419400,
-      "dateTime": "2026-12-28T00:56:40+0000",
-      "latitude": -33.19931,
-      "longitude": 17.6676,
+      "id": "2540064173",
+      "unixTime": 1798437350,
+      "dateTime": "2026-12-28T05:55:50+0000",
+      "latitude": -33.16074,
+      "longitude": 17.73116,
       "messageType": "UNLIMITED-TRACK",
       "batteryState": "GOOD",
-      "altitude": 8
+      "altitude": -103
     },
     "excludedTestMessageIds": [
       "2493309049",
@@ -7602,9 +7602,29 @@
         "messageType": "UNLIMITED-TRACK",
         "batteryState": "GOOD",
         "altitude": 8
+      },
+      {
+        "id": "2540058796",
+        "unixTime": 1798433755,
+        "dateTime": "2026-12-28T04:55:55+0000",
+        "latitude": -33.16353,
+        "longitude": 17.73481,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 5
+      },
+      {
+        "id": "2540064173",
+        "unixTime": 1798437350,
+        "dateTime": "2026-12-28T05:55:50+0000",
+        "latitude": -33.16074,
+        "longitude": 17.73116,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": -103
       }
     ],
-    "lastSyncAt": "2026-12-28T02:40:18.835Z"
+    "lastSyncAt": "2026-12-28T06:30:18.497Z"
   },
   "marineTrafficPosition": {
     "label": "MarineTraffic",
