@@ -1,6 +1,6 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-12-27T12:00:58.563Z",
+  "generatedAt": "2026-12-28T12:08:43.414Z",
   "timezone": "UTC",
   "status": {
     "code": "operational",
@@ -12164,20 +12164,20 @@
       {
         "label": "AÇÃO AGORA",
         "level": "live",
-        "value": "SPOT · 0d 6h 37min",
-        "summary": "Meu navio · SPOT tem o UTC original mais recente entre os pontos válidos consolidados. SPOT: 33°00,257′ S · 016°37,646′ E, 2026-12-27T05:23:02+0000, idade 0d 6h 37min, bateria GOOD; MarineTraffic: 33°06,370′ S · 015°05,940′ E, 2026-12-26T23:12:00Z, idade 0d 12h 48min; VesselAPI: 33°04,294′ S · 016°07,636′ E, 2026-12-27T03:19:54.000Z, idade 0d 8h 41min. Idades no snapshot editorial; sem estimativa ou coleta adicional."
+        "value": "VesselAPI · 0d 2h 52min",
+        "summary": "Meu navio · VesselAPI tem o UTC original mais recente entre os pontos válidos consolidados. SPOT: 33°09,644′ S · 017°43,870′ E, 2026-12-28T05:55:50+0000, idade 0d 6h 12min, bateria GOOD; MarineTraffic: 33°13,160′ S · 017°39,860′ E, 2026-12-27T23:11:00Z, idade 0d 12h 57min; VesselAPI: 33°09,700′ S · 017°44,650′ E, 2026-12-28T09:16:25.000Z, idade 0d 2h 52min. Idades no snapshot editorial; sem estimativa ou coleta adicional."
       },
       {
         "label": "PRÓXIMAS 72 H",
         "level": "critical",
-        "value": "NOAA / CHM / SAWS · 27 dez.",
-        "summary": "NOAA 27 dez. 1030Z: Atlântico Norte até 50 kt e 9 m nos setores indicados; no Pacífico Norte até 55 kt previstos no setor de Hecate; Atlântico tropical até 45 kt na análise. CHM: 869 vale a partir de 27 dez. 0600 UTC segundo o texto, 868 começa em 28 dez. 0000 UTC e 866 tem término indicado em 28 dez. 0000 UTC. O cabeçalho recuperado indica ausência de avisos, mas o corpo publica as janelas UTC abaixo. Confirmar vigência e eventual cancelamento no boletim oficial; o cabeçalho isolado não demonstra cancelamento. SAWS METAREA VII, emissão 27 dez. 0830 UTC, válida 27 dez. 1000 a 28 dez. 1000 UTC: Cape West tem 35–45 kt no sudoeste, avançando para o centro, e mar de 5–6 m no setor central. Cape East indica até 45–50 kt no sudeste ao fim do período. É previsão oceânica, não de berço; confirmar avisos costeiros e o sucessor."
+        "value": "NOAA / CHM / SAWS · 28 dez.",
+        "summary": "CHM 870: entre Rio Grande e Laguna, até 200 MN da costa, NE/N força 7 com rajadas força 8, de 28 dez. 1800 a 29 dez. 1200 UTC. CHM 868: ondas de 4–4,5 m no Sul Oceânico até 29 dez. 0000 UTC. O 869 encerrou sua janela em 28 dez. 1200 UTC. SAWS METAREA VII, emissão 28 dez. 0830 UTC, válida de 28 dez. 1000 a 29 dez. 1000 UTC: Cape West prevê 35–40 kt no centro-sul, avançando ao sudeste, e ondas de 5–6 m nesses setores. Cape East prevê 35–45 kt inicialmente no sudeste e ondas de até 5,5 m nos setores indicados. É previsão oceânica, não de berço. NOAA 28 dez. 1030Z: Atlântico Norte, até 50 kt ao largo do nordeste dos EUA e 55 kt no setor ao sul da Groenlândia em 24 h, com mar de até 8,5 m; Pacífico Norte, até 55 kt na análise no setor leste e até 11 m previstos em setores ao oeste; Atlântico tropical, 30–40 kt e 4–5,5 m no setor delimitado."
       },
       {
         "label": "PREPARAR",
         "level": "critical",
-        "value": "Golfo / Ormuz · UKMTO 271/272/270",
-        "summary": "Dois avisos publicados em 27 dez.: UKMTO 271, impacto na praça de máquinas com incêndio no convés superior a 69 MN a NE de Jubail (26 dez., 2245 UTC); UKMTO 272, impacto em petroleiro que entrava em Ormuz (25 dez., 1918 UTC, relato tardio). Tripulações seguras, sem relato de impacto ambiental nos dois avisos. O 270, de 25 dez., é ocorrência distinta perto de Jubail. Sem atribuição de autoria."
+        "value": "Golfo / Ormuz · UKMTO 273/271/274",
+        "summary": "UKMTO 273: petroleiro atingido na entrada de Ormuz em 27 dez. 1902 UTC, a 18 MN a NE de Khasab. UKMTO 274: petroleiro atingido na saída em 26 dez. 0600 UTC; relatório tardio publicado em 28 dez. Tripulações seguras e sem relato de impacto ambiental na publicação. O 271 (26 dez. 2245 UTC, ao largo de Jubail) é distinto. Sem atribuição de autoria."
       }
     ],
     "modules": [
@@ -12211,21 +12211,21 @@
         "label": "GNSS",
         "value": "Interferência persistente",
         "status": "high",
-        "summary": "JMIC mantém cautela regional. Windward atribuiu padrões de interferência entre 1º e 30 nov. no Golfo, Mar Vermelho, Mar Negro e Báltico; análise proprietária, não aviso oficial, a confirmar por meios independentes.",
+        "summary": "JMIC 126 (27 dez.) relata interferência de navegação persistente em Ormuz e sinais variáveis no Golfo de Omã. Confirmar fixos por meios independentes; não inferir causa de lacunas AIS.",
         "source": {
-          "name": "JMIC / UKMTO",
-          "url": "https://www.ukmto.org/-/media/ukmto/products/update-096-jmic-advisory-note-13-september.pdf?rev=9a32516ecb2f40ce83594fc4166a66be"
+          "name": "JMIC 126 / UKMTO · 27 dez.",
+          "url": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_126_27-dec.pdf?rev=5306461a53e047c4ab6ec97d4acd34ef"
         }
       },
       {
         "id": "ocean",
         "icon": "◒",
         "label": "OCEAN / WAVES",
-        "value": "METAREA VII · SAWS · 27 dez. 0830Z",
+        "value": "METAREA VII · SAWS · 28 dez. 0830Z",
         "status": "live",
-        "summary": "SAWS METAREA VII, emissão 27 dez. 0830 UTC, válida 27 dez. 1000 a 28 dez. 1000 UTC: Cape West tem 35–45 kt no sudoeste, avançando para o centro, e mar de 5–6 m no setor central. Cape East indica até 45–50 kt no sudeste ao fim do período. É previsão oceânica, não de berço; confirmar avisos costeiros e o sucessor.",
+        "summary": "SAWS METAREA VII, emissão 28 dez. 0830 UTC, válida de 28 dez. 1000 a 29 dez. 1000 UTC: Cape West prevê 35–40 kt no centro-sul, avançando ao sudeste, e ondas de 5–6 m nesses setores. Cape East prevê 35–45 kt inicialmente no sudeste e ondas de até 5,5 m nos setores indicados. É previsão oceânica, não de berço.",
         "source": {
-          "name": "SAWS via WMO/IMO WWMIWS · 27 dez. 0830Z",
+          "name": "SAWS via WMO/IMO WWMIWS · 28 dez. 0830Z",
           "url": "https://wwmiws.wmo.int/index.php/metareas/bulletinset/7/html"
         }
       },
@@ -12233,12 +12233,12 @@
         "id": "chokepoints",
         "icon": "▲",
         "label": "CHOKEPOINTS",
-        "value": "Golfo / Ormuz · UKMTO 271/272/270",
+        "value": "Golfo / Ormuz · UKMTO 273/271/274",
         "status": "high",
-        "summary": "Dois avisos publicados em 27 dez.: UKMTO 271, impacto na praça de máquinas com incêndio no convés superior a 69 MN a NE de Jubail (26 dez., 2245 UTC); UKMTO 272, impacto em petroleiro que entrava em Ormuz (25 dez., 1918 UTC, relato tardio). Tripulações seguras, sem relato de impacto ambiental nos dois avisos. O 270, de 25 dez., é ocorrência distinta perto de Jubail. Sem atribuição de autoria.",
+        "summary": "UKMTO 273: petroleiro atingido na entrada de Ormuz em 27 dez. 1902 UTC, a 18 MN a NE de Khasab. UKMTO 274: petroleiro atingido na saída em 26 dez. 0600 UTC; relatório tardio publicado em 28 dez. Tripulações seguras e sem relato de impacto ambiental na publicação. O 271 (26 dez. 2245 UTC, ao largo de Jubail) é distinto. Sem atribuição de autoria.",
         "source": {
-          "name": "UKMTO 271-26 · publicação de 27 dez.",
-          "url": "https://www.ukmto.org/-/media/ukmto/products/20261227-ukmto_warning_271-26.pdf?rev=e8ead6ae8ebd415f97d4d57612ca4173"
+          "name": "UKMTO 273-26 · publicação de 27 dez.",
+          "url": "https://www.ukmto.org/-/media/ukmto/products/20261227-ukmto_warning_273-26.pdf?rev=158d85e291c647c7bd4182dc493081cb"
         }
       },
       {
@@ -12387,7 +12387,7 @@
       "title": "Pirataria e roubo armado",
       "shortTitle": "Pirataria",
       "icon": "☠",
-      "description": "As fontes públicas consultadas em 27 dez. não confirmaram novos registros para substituir IMB 068-26, Luanda (11 dez.), e ReCAAP Manila (9 dez.) e SOMS (7 dez.). O boletim ReCAAP de 15–21 dez. não registrou ocorrências na Ásia; não representa a cobertura mundial do IMB.",
+      "description": "As fontes públicas consultadas em 28 dez. não confirmaram novos registros para substituir IMB 068-26, Luanda (11 dez.), e ReCAAP Manila (9 dez.) e SOMS (7 dez.). O boletim ReCAAP de 15–21 dez. não registrou ocorrências na Ásia; não representa a cobertura mundial do IMB.",
       "items": [
         {
           "id": "imb-luanda-068-2026",
@@ -12461,62 +12461,62 @@
       "title": "Condições meteorológicas extremas",
       "shortTitle": "Meteo",
       "icon": "◒",
-      "description": "Produtos NOAA de 27 dez. 1030Z. Os setores são distintos; a posição de mapa é apenas referência regional.",
+      "description": "Três produtos NOAA de 28 dez. 1030Z; setores distintos. O mapa é apenas referência regional.",
       "items": [
         {
-          "id": "noaa-hsfat1-2026-12-27",
-          "date": "2026-12-27",
+          "id": "noaa-hsfat1-2026-12-28",
+          "date": "2026-12-28",
           "region": "Atlântico Norte · METAREA IV",
           "level": "high",
-          "headline": "NOAA: tempestade com 40–50 kt e mar de até 9 m no Atlântico Norte",
-          "summary": "HSFAT1: análise de 0600 UTC indica 40–50 kt e mar de 5–9 m no setor indicado a leste da Groenlândia. Em 18 h, outro setor tem 40–50 kt e 6–8 m.",
-          "details": "Edição de 27 dez. 1030Z; prazos desde 0600 UTC. Alturas significativas, não máximas individuais. Consultar a edição sucessora e o setor aplicável.",
+          "headline": "NOAA: tempestades no Atlântico Norte; até 55 kt em 24 h",
+          "summary": "Análise: 30–45 kt e mar de 2,5–4,5 m no setor a leste da costa dos EUA. Em 24 h, 35–50 kt ao largo do nordeste dos EUA e 40–55 kt em outro setor, ao sul da Groenlândia; mar de até 8,5 m nos dois setores.",
+          "details": "Edição de 28 dez. 1030Z; prazos a partir de 0600 UTC. Alturas significativas, não máximas individuais. Consultar o sucessor.",
           "action": "Obter o sucessor, reavaliar weather routing, esforços e restrições de convés e confirmar gelo/visibilidade na derrota.",
           "map": {
-            "x": 38.2,
-            "y": 25.5,
-            "label": "Atlântico Norte · área regional do boletim"
+            "x": 30.8,
+            "y": 26.7,
+            "label": "Atlântico Norte · setor ocidental de referência"
           },
           "source": {
-            "name": "NOAA/OPC · HSFAT1 · 27 dez. 1030Z",
+            "name": "NOAA/OPC · HSFAT1 · 28 dez. 1030Z",
             "url": "https://ocean.weather.gov/shtml/NFDHSFAT1.php"
           }
         },
         {
-          "id": "noaa-hsfep1-2026-12-27",
-          "date": "2026-12-27",
+          "id": "noaa-hsfep1-2026-12-28",
+          "date": "2026-12-28",
           "region": "Pacífico Norte",
           "level": "high",
-          "headline": "NOAA: tempestade no Pacífico Norte; 40–55 kt previstos para setor de Hecate",
-          "summary": "HSFEP1: em 24 h, setor que inclui o Estreito de Hecate com 40–55 kt e mar significativo de 6–10,5 m. Em outro setor, no Pacífico noroeste, previsão de até 11 m.",
-          "details": "Edição de 27 dez. 1030Z; prazos desde 0600 UTC. Alturas significativas, não máximas individuais. Consultar a edição sucessora e o setor aplicável.",
+          "headline": "NOAA: tempestades no Pacífico Norte; mar de até 11 m previsto",
+          "summary": "Análise: 40–55 kt e mar de 5–10 m no setor leste ao largo da Colúmbia Britânica. Outro setor, no Pacífico noroeste, tem mar previsto de até 11 m em 6 e 24 h.",
+          "details": "Edição de 28 dez. 1030Z; prazos a partir de 0600 UTC. Alturas significativas, não máximas individuais. Consultar o sucessor.",
           "action": "Reavaliar rota, velocidade, esforços e amarrações; restringir convés e obter o produto sucessor.",
           "map": {
-            "x": 9.4,
-            "y": 31,
-            "label": "Pacífico Norte · áreas regionais do boletim"
+            "x": 13.6,
+            "y": 21.7,
+            "label": "Pacífico Norte · setor oriental de referência"
           },
           "source": {
-            "name": "NOAA/OPC · HSFEP1 · 27 dez. 1030Z",
+            "name": "NOAA/OPC · HSFEP1 · 28 dez. 1030Z",
             "url": "https://ocean.weather.gov/shtml/NFDHSFEP1.php"
           }
         },
         {
-          "id": "noaa-hsfat2-2026-12-27",
-          "date": "2026-12-27",
+          "id": "noaa-hsfat2-2026-12-28",
+          "date": "2026-12-28",
           "region": "Atlântico tropical",
           "level": "high",
-          "headline": "NOAA: gale no Atlântico tropical; mar de até 8,5 m",
-          "summary": "HSFAT2: análise perto da baixa em 27°N 42°W com 30–45 kt e 6–8,5 m no setor delimitado. Ao largo de Veracruz, 30–35 kt previstos no setor indicado em 12 h.",
-          "details": "Edição de 27 dez. 1030Z; prazos desde 0600 UTC. Alturas significativas, não máximas individuais. Consultar a edição sucessora e o setor aplicável.",
+          "headline": "NOAA: gale no Atlântico tropical, com ondas de até 5,5 m",
+          "summary": "Análise: baixa perto de 25°N 43°W, com vento de SE de 30–40 kt e mar de 4–5,5 m no setor delimitado mais a leste. Em 24 h, previsão de 25–35 kt com 4–5,5 m no setor publicado.",
+          "details": "Edição de 28 dez. 1030Z; prazos a partir de 0600 UTC. Alturas significativas, não máximas individuais. Consultar o sucessor.",
           "action": "Confirmar o produto sucessor, previsões costeiras e janela do terminal; revisar amarrações e trabalho no convés.",
           "map": {
-            "x": 36.9,
-            "y": 34.5,
-            "label": "Atlântico tropical · referência regional da tempestade prevista"
+            "x": 39.6,
+            "y": 35,
+            "label": "Atlântico tropical · referência do setor de vento forte"
           },
           "source": {
-            "name": "NOAA/NHC · HSFAT2 · 27 dez. 1030Z",
+            "name": "NOAA/NHC · HSFAT2 · 28 dez. 1030Z",
             "url": "https://ocean.weather.gov/shtml/MIAHSFAT2.php"
           }
         }
@@ -12527,24 +12527,24 @@
       "title": "Costa do Brasil",
       "shortTitle": "Costa BR",
       "icon": "◆",
-      "description": "CHM 869 e 868, emitidos simultaneamente (ordem pelo número); 866 mantido por ter janela textual até 28 dez. 0000 UTC. O 867 apresentou término em 27 dez. 0300 UTC e saiu do grupo. O cabeçalho recuperado indica ausência de avisos, mas o corpo publica as janelas UTC abaixo. Confirmar vigência e eventual cancelamento no boletim oficial; o cabeçalho isolado não demonstra cancelamento.",
+      "description": "CHM 870: entre Rio Grande e Laguna, até 200 MN da costa, NE/N força 7 com rajadas força 8, de 28 dez. 1800 a 29 dez. 1200 UTC. CHM 868: ondas de 4–4,5 m no Sul Oceânico até 29 dez. 0000 UTC. O 869 encerrou sua janela em 28 dez. 1200 UTC. 868 e 869 foram emitidos à mesma hora; mantidos com as datas originais.",
       "items": [
         {
-          "id": "chm-869-2026",
-          "date": "2026-12-26",
-          "region": "METAREA V · Sul Oceânica",
+          "id": "chm-870-2026",
+          "date": "2026-12-27",
+          "region": "METAREA V · Área Alfa · Rio Grande–Laguna",
           "level": "high",
-          "headline": "CHM 869: força 8 com rajadas no Sul Oceânico",
-          "summary": "Vento N/NW rondando para W/SW no polígono 31°S 030°W, 36°S 030°W, 36°S 020°W e 31°S 020°W.",
-          "details": "Emitido em 26 dez. 1300 UTC. Janela textual de 27 dez. 0600 a 28 dez. 1200 UTC. O cabeçalho recuperado indica ausência de avisos, mas o corpo publica as janelas UTC abaixo. Confirmar vigência e eventual cancelamento no boletim oficial; o cabeçalho isolado não demonstra cancelamento.",
-          "action": "Conferir o boletim oficial de bordo e eventual cancelamento; plotar o polígono e ajustar a derrota se aplicável.",
+          "headline": "CHM 870: rajadas força 8 entre Rio Grande e Laguna",
+          "summary": "Vento NE/N força 7 com rajadas força 8, até 200 MN da costa entre Rio Grande (RS) e Laguna (SC).",
+          "details": "Emitido em 27 dez. 1200 UTC. Válido de 28 dez. 1800 a 29 dez. 1200 UTC.",
+          "action": "Verificar o sucessor e os limites de praticagem, rebocadores e operações de convés se a janela se aplicar.",
           "map": {
-            "x": 43.1,
-            "y": 68.6,
-            "label": "CHM 869 · centro aproximado do polígono"
+            "x": 36,
+            "y": 67.2,
+            "label": "Rio Grande–Laguna · referência aproximada de área"
           },
           "source": {
-            "name": "CHM · Aviso 869/2026 · 26 dez. 1300Z",
+            "name": "CHM · Aviso 870/2026 · 27 dez. 1200Z",
             "url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
           }
         },
@@ -12555,7 +12555,7 @@
           "level": "medium",
           "headline": "CHM 868: ondas de 4–4,5 m previstas a partir de 28 dez.",
           "summary": "Ondas de SW/SE no polígono 33°S 030°W, 33°S 020°W, 36°S 020°W e 36°S 030°W.",
-          "details": "Emitido em 26 dez. 1300 UTC. Janela textual de 28 dez. 0000 a 29 dez. 0000 UTC. O cabeçalho recuperado indica ausência de avisos, mas o corpo publica as janelas UTC abaixo. Confirmar vigência e eventual cancelamento no boletim oficial; o cabeçalho isolado não demonstra cancelamento.",
+          "details": "Emitido em 26 dez. 1300 UTC, válido de 28 dez. 0000 a 29 dez. 0000 UTC. Confirmar boletim sucessor e eventual cancelamento.",
           "action": "Conferir o boletim oficial de bordo e eventual cancelamento; plotar o polígono e ajustar a derrota se aplicável.",
           "map": {
             "x": 43.1,
@@ -12568,21 +12568,21 @@
           }
         },
         {
-          "id": "chm-866-2026",
-          "date": "2026-12-25",
+          "id": "chm-869-2026",
+          "date": "2026-12-26",
           "region": "METAREA V · Sul Oceânica",
-          "level": "high",
-          "headline": "CHM 866: vento NE/N força 8 no Sul Oceânico",
-          "summary": "Polígono 32°S 044°W, 36°S 048°W, 36°S 030°W e 32°S 030°W.",
-          "details": "Emitido em 25 dez. 1100 UTC. Janela textual: 26 dez. 1200 a 28 dez. 0000 UTC. O indicador do topo da página diverge do texto; confirmar a situação mais recente.",
-          "action": "Conferir boletim oficial e eventual cancelamento; plotar o polígono e reavaliar a derrota se a janela se aplicar.",
+          "level": "low",
+          "headline": "Histórico · CHM 869: força 8 com rajadas no Sul Oceânico",
+          "summary": "Vento N/NW rondando para W/SW no polígono 31°S 030°W, 36°S 030°W, 36°S 020°W e 31°S 020°W.",
+          "details": "Emitido em 26 dez. 1300 UTC. Janela encerrada em 28 dez. 1200 UTC. Mantido apenas como um dos três avisos mais recentes localizados.",
+          "action": "Não tratar como vigente; obter o boletim sucessor para a derrota.",
           "map": {
-            "x": 39.4,
-            "y": 68.9,
-            "label": "CHM 866 · referência aproximada do polígono"
+            "x": 43.1,
+            "y": 68.6,
+            "label": "CHM 869 · centro aproximado do polígono"
           },
           "source": {
-            "name": "CHM · Aviso 866/2026 · 25 dez. 1100Z",
+            "name": "CHM · Aviso 869/2026 · 26 dez. 1300Z",
             "url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
           }
         }
@@ -12593,8 +12593,27 @@
       "title": "Conflito e segurança de rota",
       "shortTitle": "Segurança",
       "icon": "▲",
-      "description": "Três ocorrências distintas mais recentes verificadas: 271 (26 dez. 2245 UTC), 272 (25 dez. 1918 UTC, publicado em 27 dez.) e 270 (25 dez. 1230 UTC). Ordem por UTC da ocorrência, não pelo número do aviso. Relatos do MSCIO sobre os mesmos eventos não viram novos registros.",
+      "description": "Ordenado pelo UTC do evento, não pelo número do aviso: 273 (27 dez. 1902 UTC), 271 (26 dez. 2245 UTC), 274 (26 dez. 0600 UTC; publicado em 28 dez.). Não duplicar informes do MSCIO sobre o mesmo evento.",
       "items": [
+        {
+          "id": "ukmto-273-2026",
+          "date": "2026-12-27",
+          "region": "Ormuz · a 18 MN a NE de Khasab, Omã",
+          "level": "high",
+          "headline": "UKMTO 273: petroleiro atingido na entrada de Ormuz",
+          "summary": "Em 27 dez. às 1902 UTC, o comandante reportou impacto de projétil desconhecido durante o trânsito de entrada. Tripulação em segurança.",
+          "details": "Aviso publicado em 27 dez. Sem relato de impacto ambiental. Local de mapa é referência aproximada da área, não um ponto oficial.",
+          "action": "Reavaliar a exposição com o CSO, conferir a prontidão para incêndio e avaria e reportar atividade suspeita ao UKMTO.",
+          "map": {
+            "x": 65.7,
+            "y": 35.3,
+            "label": "NE de Khasab · referência aproximada de área"
+          },
+          "source": {
+            "name": "UKMTO 273-26 · publicação de 27 dez.",
+            "url": "https://www.ukmto.org/-/media/ukmto/products/20261227-ukmto_warning_273-26.pdf?rev=158d85e291c647c7bd4182dc493081cb"
+          }
+        },
         {
           "id": "ukmto-271-2026",
           "date": "2026-12-26",
@@ -12615,41 +12634,22 @@
           }
         },
         {
-          "id": "ukmto-272-2026",
-          "date": "2026-12-25",
-          "region": "Estreito de Ormuz · trânsito de entrada",
+          "id": "ukmto-274-2026",
+          "date": "2026-12-26",
+          "region": "Estreito de Ormuz",
           "level": "high",
-          "headline": "UKMTO 272: petroleiro atingido na entrada de Ormuz",
-          "summary": "Comandante reportou impacto por projétil desconhecido às 1918 UTC de 25 dez.; tripulação segura e navio pôde prosseguir.",
-          "details": "Aviso tardio publicado em 27 dez.; sem relato de impacto ambiental. A localização é regional, sem ponto exato publicado. Autoria não confirmada.",
-          "action": "Reavaliar exposição com o CSO, rever prontidão de incêndio e avaria e reportar atividade suspeita ao UKMTO.",
+          "headline": "UKMTO 274: relato tardio de impacto em petroleiro na saída de Ormuz",
+          "summary": "Em 26 dez. às 0600 UTC, uma fonte verificada reportou impacto de projétil desconhecido durante trânsito de saída. Tripulação segura e navio pôde prosseguir.",
+          "details": "Aviso publicado em 28 dez.; sem relato de impacto ambiental. O aviso não divulga coordenadas nem atribui autoria.",
+          "action": "Conferir instruções do CSO e avisos vigentes; reavaliar a exposição e reportar atividade suspeita ao UKMTO.",
           "map": {
             "x": 65.6,
-            "y": 35.5,
-            "label": "Ormuz / Khasab · referência regional"
+            "y": 35.2,
+            "label": "Ormuz · referência regional, não posição do incidente"
           },
           "source": {
-            "name": "UKMTO 272-26 · publicação de 27 dez.",
-            "url": "https://www.ukmto.org/-/media/ukmto/products/20261227-ukmto_warning_272-26.pdf?rev=ea16887981e74005969d0c0de77c7991"
-          }
-        },
-        {
-          "id": "ukmto-270-2026",
-          "date": "2026-12-25",
-          "region": "Golfo Pérsico · 66 MN a NE de Al Jubail",
-          "level": "high",
-          "headline": "UKMTO 270: petroleiro atingido perto de Al Jubail; incêndio extinto",
-          "summary": "O UKMTO recebeu relato de terceiro de impacto por projétil desconhecido às 1230 UTC. O incêndio foi extinto e a tripulação está em segurança, segundo o relato.",
-          "details": "Não houve relato de impacto ambiental. Autoria não atribuída; investigação em curso. Posição não publicada como coordenada exata.",
-          "action": "Reavaliar exposição com o CSO, prontidão de incêndio e avaria, e reportar atividade suspeita ao UKMTO.",
-          "map": {
-            "x": 64.4,
-            "y": 35,
-            "label": "A NE de Al Jubail · referência regional aproximada"
-          },
-          "source": {
-            "name": "UKMTO 270-26 · aviso reproduzido pelo IFC",
-            "url": "https://pbs.twimg.com/media/HaZOQ06bsAEy5av.jpg"
+            "name": "UKMTO 274-26 · publicação de 28 dez.",
+            "url": "https://www.ukmto.org/-/media/ukmto/products/20261228-ukmto_warning_274-26.pdf?rev=e61f9cb7ae6741998ec5640bf7297080"
           }
         }
       ]
@@ -12659,7 +12659,7 @@
       "title": "Navegação eletrônica e portos",
       "shortTitle": "Nav/Portos",
       "icon": "⌁",
-      "description": "Base pública reconferida em 27 dez.: 1.399 registros; último recebimento em 3 dez. 06:00 UTC e última verificação oficial em 24 nov. 09:37 UTC. V 0759/0758/0757 têm períodos operacionais encerrados e não foram confirmados oficialmente nessa base. Datas e origem preservadas.",
+      "description": "Base pública reconferida em 28 dez.: 1.399 registros; último recebimento em 3 dez. 06:00 UTC e última verificação oficial em 24 nov. 09:37 UTC. V 0759/0758/0757 têm períodos operacionais encerrados e não foram confirmados oficialmente nessa base. Datas e origem preservadas.",
       "items": [
         {
           "id": "navarea-v-0759-2026",
@@ -12851,7 +12851,7 @@
       "trafficTrend": "SCA: novembro registrou 1.550 trânsitos e 94,4 milhões de net tonnes. Windward atribui a contêineres 50% das travessias combinadas Suez/Cabo nas duas semanas até 6 dez.; série proprietária, não censo oficial de todo tráfego.",
       "trafficBasis": "SCA separa contagem de navios e net tonnage; EIA mede fluxo energético. Windward mede participações de travessias de porta-contêineres Suez/Cabo, não gross tonnage nem petróleo.",
       "market": "A recuperação oficial de tráfego e o retorno atribuído de parte dos porta-contêineres favorecem conectividade Ásia–Europa, mas o ataque ao largo de Djibouti mantém war-risk e decisões de desvio dependentes da viagem.",
-      "geopolitics": "Canal opera; risco regional permanece condicionado à segurança no Mar Vermelho/Bab-el-Mandeb.",
+      "geopolitics": "JMIC 126 (27 dez.) mantém risco MODERATE no norte do Mar Vermelho e em Suez, com operação normal do canal, sem estender essa avaliação ao sul do Mar Vermelho.",
       "authority": "Suez Canal Authority; avisos de segurança regionais via UKMTO/JMIC.",
       "reporting": "ETA/pre-arrival, inspeção, documentos e comboio conforme SCA/agente. Periodical 41/2026 segue o mais recente no índice consultado; incentivos não alteram por si só os campos de reporte.",
       "masterFocus": [
@@ -12869,11 +12869,11 @@
       "name": "Estreito de Ormuz",
       "region": "Omã / Irã · Golfo Pérsico",
       "risk": "critical",
-      "trafficLabel": "11 inbound / 1 outbound · 21 dez. · Windward atribuído",
-      "trafficTrend": "Windward atribuiu ao recorte de 21 dez. 11 entradas e 1 saída; 9 das 11 entradas teriam operado dark. É análise proprietária, não censo oficial, gross tonnage ou fluxo de petróleo. Em seu informe de 23 dez., a Windward também atribuiu ausência de sinal AIS a dois gaseiros em eventos de 20–23 dez.; isso não distingue desligamento, interferência ou falta de recepção nem confirma os impactos por satélite.",
-      "trafficBasis": "EIA: petróleo bruto e outros líquidos de 5,1 milhões b/d no 2T26 para 9,1 no 3T26. É estimativa de fluxo energético da EIA, não contagem ou tonelagem bruta de navios. O recorte AIS Windward de 21 dez. é atribuído e não é censo.",
+      "trafficLabel": "105 trânsitos facilitados pelos EUA · 24–26 dez. · NCAGS via JMIC",
+      "trafficTrend": "JMIC 126 informa 105 trânsitos facilitados pelos EUA de 24 a 26 dez. É uma contagem parcial de NCAGS, não a contagem de todos os trânsitos. A série S&P/SeaVision para tráfego não facilitado usa outro recorte; não somar como censo.",
+      "trafficBasis": "NCAGS: número de trânsitos facilitados. Não é tonelagem bruta nem volume. EIA: estimativa de petróleo bruto e outros líquidos de 5,1 milhões b/d no 2T26 para 9,1 no 3T26, série distinta.",
       "market": "Risco crítico tanto em trânsito quanto nas aproximações e escalas do Golfo; reavaliar aceitação e war risk. Contagem de navios e fluxo em b/d medem coisas distintas.",
-      "geopolitics": "Dois avisos publicados em 27 dez.: UKMTO 271, impacto na praça de máquinas com incêndio no convés superior a 69 MN a NE de Jubail (26 dez., 2245 UTC); UKMTO 272, impacto em petroleiro que entrava em Ormuz (25 dez., 1918 UTC, relato tardio). Tripulações seguras, sem relato de impacto ambiental nos dois avisos. O 270, de 25 dez., é ocorrência distinta perto de Jubail. Sem atribuição de autoria.",
+      "geopolitics": "JMIC 126 classifica Ormuz como SEVERE e os golfos Pérsico e de Omã como SUBSTANTIAL; não é a escala editorial do Radar. UKMTO 273: petroleiro atingido na entrada de Ormuz em 27 dez. 1902 UTC, a 18 MN a NE de Khasab. UKMTO 274: petroleiro atingido na saída em 26 dez. 0600 UTC; relatório tardio publicado em 28 dez. Tripulações seguras e sem relato de impacto ambiental na publicação. O 271 (26 dez. 2245 UTC, ao largo de Jubail) é distinto. Sem atribuição de autoria.",
       "authority": "UKMTO/JMIC, autoridades costeiras e VTS; seguir avisos oficiais e instruções do CSO/companhia.",
       "reporting": "UKMTO VRS: initial na entrada, daily às 0800 UTC, final na chegada/saída e incident/after-action quando aplicável. Confirmar instruções costeiras e da companhia.",
       "masterFocus": [
@@ -12882,8 +12882,8 @@
         "Não usar AIS comercial, contagem proprietária ou alegações não confirmadas como substituto de aviso oficial."
       ],
       "source": {
-        "name": "UKMTO 272 · ataque em trânsito de entrada",
-        "url": "https://www.ukmto.org/-/media/ukmto/products/20261227-ukmto_warning_272-26.pdf?rev=ea16887981e74005969d0c0de77c7991"
+        "name": "JMIC 126 · avaliação e tráfego · 27 dez.",
+        "url": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_126_27-dec.pdf?rev=5306461a53e047c4ab6ec97d4acd34ef"
       }
     },
     {
@@ -12914,11 +12914,11 @@
       "name": "Bab-el-Mandeb / Chifre da África",
       "region": "Iêmen / Djibuti / Eritreia",
       "risk": "critical",
-      "trafficLabel": "26 inbound / 30 outbound · 16 dez. · Windward atribuído",
-      "trafficTrend": "O último recorte Windward acessível permanece 26 inbound e 30 outbound nas 24 h encerradas em 16 dez. 18Z; não foi renovado como série oficial. UKMTO Update 001 do #250 corrige o estado do tanker atacado.",
-      "trafficBasis": "EIA: fluxo estimado de petróleo bruto e outros líquidos de 8,1 milhões b/d no 2T26 e 6,3 no 3T26. O recorte Windward de embarcações é AIS proprietário e não mede volume, tonelagem bruta ou o total oficial de trânsitos.",
-      "market": "Para novos trânsitos, revalidar war-risk e ameaça por viagem com a companhia. O Update 001 do UKMTO 250 é histórico, não atualização de salvamento em 26 dez.",
-      "geopolitics": "O UKMTO Update 001 do 250 corrigiu o incidente de 16 dez., 33 MN a NE de Djibuti: naquele informe o petroleiro permanecia à tona e em chamas; quatro tripulantes estavam desaparecidos. Estado posterior não verificado nesta edição.",
+      "trafficLabel": "72 trânsitos · 24–26 dez. · S&P citado pelo JMIC",
+      "trafficTrend": "JMIC 126 cita cerca de 24 trânsitos/dia em 24–26 dez., ante cerca de 29/dia em 20–23 dez., na mesma série comercial parcial. Não é contagem oficial de todos os trânsitos.",
+      "trafficBasis": "S&P Maritime, citado pelo JMIC: trânsitos de carga acima de 1.000 dwt; dwt é porte bruto de referência, não gross tonnage nem volume. EIA: petróleo bruto e outros líquidos, 8,1 milhões b/d no 2T26 e 6,3 no 3T26, estimativa independente.",
+      "market": "Revalidar war risk e ameaça específica da viagem. Para Djibuti, o estado posterior ao Update 001 do UKMTO 250 não foi reconfirmado.",
+      "geopolitics": "JMIC 126: passagem aberta; risco SUBSTANTIAL em Bab-el-Mandeb/Mar Vermelho meridional e no Golfo de Aden. JMIC não atribui autoria ao ataque de 16 dez. ao largo de Djibuti. Escala JMIC distinta do risco editorial.",
       "authority": "UKMTO/JMIC, MSCIO e autoridades/forças navais relevantes; seguir avisos oficiais.",
       "reporting": "UKMTO VRS e registro MSCIO recomendados na VRA; consulta oficial em 20 dez. não indicou mudança de formato ou frequência.",
       "masterFocus": [
@@ -12927,8 +12927,8 @@
         "Manter vigilância reforçada e reportar atividade suspeita."
       ],
       "source": {
-        "name": "UKMTO 250 Update 001 + Windward público · consulta 18 dez. 2026",
-        "url": "https://www.ukmto.org/-/media/ukmto/products/20261216-ukmto_warning_250_26-update-001.pdf"
+        "name": "JMIC 126 · avaliação regional e recorte de tráfego · 27 dez.",
+        "url": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_126_27-dec.pdf?rev=5306461a53e047c4ab6ec97d4acd34ef"
       }
     },
     {
@@ -12937,7 +12937,7 @@
       "region": "Panamá · Atlântico ↔ Pacífico",
       "risk": "medium",
       "trafficLabel": "34 slots/dia de reserva · Neo 14,94 m TFW vigente desde 27 dez.",
-      "trafficTrend": "Em 27 dez. entra em vigor o máximo Neopanamax de 14,94 m TFW, conforme A-44. Os 34 slots/dia do A-42 representam capacidade de reserva, não trânsitos realizados.",
+      "trafficTrend": "Máximo Neopanamax de 14,94 m TFW em vigor desde 27 dez., conforme A-44. Os 34 slots/dia do A-42 são capacidade de reserva, não trânsitos realizados.",
       "trafficBasis": "ACP: 34 slots de reserva/dia desde 12 nov. (10 Neopanamax, 19 Supers e 5 Regulares). A-44 fixa 14,94 m TFW a partir de 27 dez.; capacidade, calado e trânsito realizado são métricas distintas.",
       "market": "Capacidade de reservas não assegura slot: confirme booking e calado aplicável com o agente. A ACP mantém 14,94 m TFW para Neopanamax a partir de 27 dez.",
       "geopolitics": "Baixo risco de conflito; risco operacional concentrado em disponibilidade hídrica, calado, regras de reserva e competição por slots.",
@@ -13017,7 +13017,7 @@
       "region": "Estreitos de Malaca e Singapura · setores 1–9",
       "type": "mandatory",
       "appliesTo": "300 GT ou mais; 50 m ou mais; reboque/empurra com 300 GT ou 50 m combinados; qualquer tonelagem com carga perigosa; passageiros com VHF; e emergência nas faixas/zonas",
-      "when": "Ao cruzar reporting points/entrar nos setores designados. Nos setores 1–6, a Malásia mantém teste de reporte eletrônico de 1º mai. a 31 dez. 2026: submissão até 24 h antes por portal/e-mail como alternativa ao manual; NTM 77(T)/2026 e formato oficial reconfirmados no aviso oficial; confirmar aviso sucessor antes de qualquer entrada a partir de 1º jan. de 2027.",
+      "when": "Ao cruzar reporting points/entrar nos setores designados. Nos setores 1–6, a Malásia mantém teste de reporte eletrônico de 1º mai. a 31 dez. 2026: submissão até 24 h antes por portal/e-mail como alternativa ao manual; NTM 77(T)/2026 e formato oficial reconfirmados no aviso oficial; confirmar aviso sucessor antes de qualquer entrada a partir de 1º jan. de 2027. Na revisão de 28 dez., não foi localizado aviso oficial sucessor.",
       "report": "Formato STRAITREP A, C/D e P; Q/R quando aplicável; E/F quando solicitado. Comunicação VHF em inglês/SMCP. O teste malaio usa template padrão e detecção AIS, sem ampliar a cobertura aos setores 7–9.",
       "authority": "VTS Klang / Johor / Singapore VTIS",
       "source": {
@@ -13129,7 +13129,7 @@
       "region": "Canal do Panamá",
       "type": "mandatory",
       "appliesTo": "Todo navio solicitando booking/trânsito",
-      "when": "ETA e pre-arrival nos prazos ACP; atualizações, booking e chegada/trânsito. O limite de 14,94 m TFW entra em vigor em 27 dez. para Neopanamax. Não foi confirmada mudança de formato de reporte.",
+      "when": "ETA e pre-arrival nos prazos ACP, com atualizações, booking e chegada/trânsito. Para Neopanamax, máximo de 14,94 m TFW em vigor desde 27 dez.; A-44 não modifica o formato de reporte.",
       "report": "Particulares, calado, carga perigosa, certificados, defeitos e booking. A-42 mantém 34 slots/dia anunciados; A-44 fixa máximo Neo de 14,94 m TFW a partir de 27 dez.; booking continua sendo a única garantia de data.",
       "authority": "Autoridad del Canal de Panamá via agente",
       "source": {
@@ -13653,28 +13653,28 @@
     }
   ],
   "briefing": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "readingTime": "Leitura sugerida: 90 segundos",
     "items": [
       {
         "category": "POSIÇÃO",
-        "title": "SPOT tem a observação consolidada mais recente",
-        "summary": "Meu navio · SPOT tem o UTC original mais recente entre os pontos válidos consolidados. SPOT: 33°00,257′ S · 016°37,646′ E, 2026-12-27T05:23:02+0000, idade 0d 6h 37min, bateria GOOD; MarineTraffic: 33°06,370′ S · 015°05,940′ E, 2026-12-26T23:12:00Z, idade 0d 12h 48min; VesselAPI: 33°04,294′ S · 016°07,636′ E, 2026-12-27T03:19:54.000Z, idade 0d 8h 41min. Idades no snapshot editorial; sem estimativa ou coleta adicional."
+        "title": "VesselAPI tem a observação consolidada mais recente",
+        "summary": "Meu navio · VesselAPI tem o UTC original mais recente entre os pontos válidos consolidados. SPOT: 33°09,644′ S · 017°43,870′ E, 2026-12-28T05:55:50+0000, idade 0d 6h 12min, bateria GOOD; MarineTraffic: 33°13,160′ S · 017°39,860′ E, 2026-12-27T23:11:00Z, idade 0d 12h 57min; VesselAPI: 33°09,700′ S · 017°44,650′ E, 2026-12-28T09:16:25.000Z, idade 0d 2h 52min. Idades no snapshot editorial; sem estimativa ou coleta adicional."
       },
       {
         "category": "ROTA",
         "title": "NAVAREA V: mantida a base consolidada",
-        "summary": "Base pública reconferida em 27 dez.: 1.399 registros; último recebimento em 3 dez. 06:00 UTC e última verificação oficial em 24 nov. 09:37 UTC. V 0759/0758/0757 têm períodos operacionais encerrados e não foram confirmados oficialmente nessa base. Datas e origem preservadas."
+        "summary": "Base pública reconferida em 28 dez.: 1.399 registros; último recebimento em 3 dez. 06:00 UTC e última verificação oficial em 24 nov. 09:37 UTC. V 0759/0758/0757 têm períodos operacionais encerrados e não foram confirmados oficialmente nessa base. Datas e origem preservadas."
       },
       {
         "category": "SEGURANÇA / PIRATARIA",
-        "title": "Dois avisos novos para petroleiros no Golfo e em Ormuz",
-        "summary": "Dois avisos publicados em 27 dez.: UKMTO 271, impacto na praça de máquinas com incêndio no convés superior a 69 MN a NE de Jubail (26 dez., 2245 UTC); UKMTO 272, impacto em petroleiro que entrava em Ormuz (25 dez., 1918 UTC, relato tardio). Tripulações seguras, sem relato de impacto ambiental nos dois avisos. O 270, de 25 dez., é ocorrência distinta perto de Jubail. Sem atribuição de autoria."
+        "title": "Dois novos avisos do UKMTO em Ormuz",
+        "summary": "UKMTO 273: petroleiro atingido na entrada de Ormuz em 27 dez. 1902 UTC, a 18 MN a NE de Khasab. UKMTO 274: petroleiro atingido na saída em 26 dez. 0600 UTC; relatório tardio publicado em 28 dez. Tripulações seguras e sem relato de impacto ambiental na publicação. O 271 (26 dez. 2245 UTC, ao largo de Jubail) é distinto. Sem atribuição de autoria. ReCAAP e IMB: sem substituição confirmada para os registros de pirataria mantidos."
       },
       {
         "category": "METEO",
-        "title": "Novos avisos CHM e gale em setores de Cape West/East",
-        "summary": "NOAA 27 dez. 1030Z: Atlântico Norte até 50 kt e 9 m nos setores indicados; no Pacífico Norte até 55 kt previstos no setor de Hecate; Atlântico tropical até 45 kt na análise. CHM: 869 vale a partir de 27 dez. 0600 UTC segundo o texto, 868 começa em 28 dez. 0000 UTC e 866 tem término indicado em 28 dez. 0000 UTC. O cabeçalho recuperado indica ausência de avisos, mas o corpo publica as janelas UTC abaixo. Confirmar vigência e eventual cancelamento no boletim oficial; o cabeçalho isolado não demonstra cancelamento. SAWS METAREA VII, emissão 27 dez. 0830 UTC, válida 27 dez. 1000 a 28 dez. 1000 UTC: Cape West tem 35–45 kt no sudoeste, avançando para o centro, e mar de 5–6 m no setor central. Cape East indica até 45–50 kt no sudeste ao fim do período. É previsão oceânica, não de berço; confirmar avisos costeiros e o sucessor."
+        "title": "Área Alfa: rajadas força 8; gale em Cape West e Cape East",
+        "summary": "CHM 870: entre Rio Grande e Laguna, até 200 MN da costa, NE/N força 7 com rajadas força 8, de 28 dez. 1800 a 29 dez. 1200 UTC. CHM 868: ondas de 4–4,5 m no Sul Oceânico até 29 dez. 0000 UTC. O 869 encerrou sua janela em 28 dez. 1200 UTC. SAWS METAREA VII, emissão 28 dez. 0830 UTC, válida de 28 dez. 1000 a 29 dez. 1000 UTC: Cape West prevê 35–40 kt no centro-sul, avançando ao sudeste, e ondas de 5–6 m nesses setores. Cape East prevê 35–45 kt inicialmente no sudeste e ondas de até 5,5 m nos setores indicados. É previsão oceânica, não de berço. NOAA 28 dez. 1030Z: Atlântico Norte, até 50 kt ao largo do nordeste dos EUA e 55 kt no setor ao sul da Groenlândia em 24 h, com mar de até 8,5 m; Pacífico Norte, até 55 kt na análise no setor leste e até 11 m previstos em setores ao oeste; Atlântico tropical, 30–40 kt e 4–5,5 m no setor delimitado."
       },
       {
         "category": "MERCADO",
@@ -13683,8 +13683,8 @@
       },
       {
         "category": "PASSAGENS / PSC / REPORTES",
-        "title": "Calado Neopanamax de 14,94 m TFW em vigor",
-        "summary": "Limite ACP desde 27 dez. Sem mudança de formato de reporte confirmada. O teste eletrônico malaio do STRAITREP está previsto até 31 dez.; consultar sucessor. Nenhuma campanha regional ativa nova confirmada; mantidas 3 anunciadas para 2027 (Paris, Tokyo e Abuja), 6 sem confirmação atual e USCG nacional. A evidência auxiliar de 31 out. está vencida; limitações de acesso direto não foram tomadas como ausência de campanha."
+        "title": "Ormuz e Bab-el-Mandeb revistos; STRAITREP em fim de teste",
+        "summary": "JMIC 126 traz recortes de tráfego com coberturas diferentes em Ormuz e Bab-el-Mandeb. Panamá: 14,94 m TFW para Neopanamax desde 27 dez.; não é mudança de reporte. Teste malaio STRAITREP (setores 1–6) vai até 31 dez.; confirmar sucessor. PSC: nenhuma campanha regional ativa comprovada; 3 anunciadas (Paris, Tokyo, Abuja), 6 sem confirmação vigente e USCG nacional. Evidência auxiliar de 31 out. vencida; acesso parcial a páginas oficiais não prova ausência de campanha."
       },
       {
         "category": "PETROBRAS / TRANSPETRO",
@@ -13728,13 +13728,13 @@
     {
       "name": "UKMTO / JMIC",
       "url": "https://www.ukmto.org/maritime-security-alerts",
-      "scope": "Dois avisos publicados em 27 dez.: UKMTO 271, impacto na praça de máquinas com incêndio no convés superior a 69 MN a NE de Jubail (26 dez., 2245 UTC); UKMTO 272, impacto em petroleiro que entrava em Ormuz (25 dez., 1918 UTC, relato tardio). Tripulações seguras, sem relato de impacto ambiental nos dois avisos. O 270, de 25 dez., é ocorrência distinta perto de Jubail. Sem atribuição de autoria.",
+      "scope": "UKMTO 273: petroleiro atingido na entrada de Ormuz em 27 dez. 1902 UTC, a 18 MN a NE de Khasab. UKMTO 274: petroleiro atingido na saída em 26 dez. 0600 UTC; relatório tardio publicado em 28 dez. Tripulações seguras e sem relato de impacto ambiental na publicação. O 271 (26 dez. 2245 UTC, ao largo de Jubail) é distinto. Sem atribuição de autoria. Nota JMIC 126, de 27 dez., atualiza classificação e recortes de tráfego.",
       "typeLabel": "Oficial"
     },
     {
       "name": "CHM / Marinha do Brasil",
       "url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-      "scope": "CHM 869 e 868, emitidos simultaneamente (ordem pelo número); 866 mantido por ter janela textual até 28 dez. 0000 UTC. O 867 apresentou término em 27 dez. 0300 UTC e saiu do grupo. O cabeçalho recuperado indica ausência de avisos, mas o corpo publica as janelas UTC abaixo. Confirmar vigência e eventual cancelamento no boletim oficial; o cabeçalho isolado não demonstra cancelamento.",
+      "scope": "CHM 870: entre Rio Grande e Laguna, até 200 MN da costa, NE/N força 7 com rajadas força 8, de 28 dez. 1800 a 29 dez. 1200 UTC. CHM 868: ondas de 4–4,5 m no Sul Oceânico até 29 dez. 0000 UTC. O 869 encerrou sua janela em 28 dez. 1200 UTC.",
       "typeLabel": "Oficial"
     },
     {
@@ -13746,7 +13746,7 @@
     {
       "name": "NOAA Ocean Prediction Center",
       "url": "https://ocean.weather.gov/",
-      "scope": "NOAA 27 dez. 1030Z: Atlântico Norte até 50 kt e 9 m nos setores indicados; no Pacífico Norte até 55 kt previstos no setor de Hecate; Atlântico tropical até 45 kt na análise. CHM: 869 vale a partir de 27 dez. 0600 UTC segundo o texto, 868 começa em 28 dez. 0000 UTC e 866 tem término indicado em 28 dez. 0000 UTC. O cabeçalho recuperado indica ausência de avisos, mas o corpo publica as janelas UTC abaixo. Confirmar vigência e eventual cancelamento no boletim oficial; o cabeçalho isolado não demonstra cancelamento.",
+      "scope": "NOAA 28 dez. 1030Z: Atlântico Norte, até 50 kt ao largo do nordeste dos EUA e 55 kt no setor ao sul da Groenlândia em 24 h, com mar de até 8,5 m; Pacífico Norte, até 55 kt na análise no setor leste e até 11 m previstos em setores ao oeste; Atlântico tropical, 30–40 kt e 4–5,5 m no setor delimitado.",
       "typeLabel": "Oficial"
     },
     {
@@ -13934,7 +13934,7 @@
     {
       "name": "NOAA / NHC / OPC",
       "url": "https://ocean.weather.gov/",
-      "scope": "NOAA 27 dez. 1030Z: Atlântico Norte até 50 kt e 9 m nos setores indicados; no Pacífico Norte até 55 kt previstos no setor de Hecate; Atlântico tropical até 45 kt na análise. CHM: 869 vale a partir de 27 dez. 0600 UTC segundo o texto, 868 começa em 28 dez. 0000 UTC e 866 tem término indicado em 28 dez. 0000 UTC. O cabeçalho recuperado indica ausência de avisos, mas o corpo publica as janelas UTC abaixo. Confirmar vigência e eventual cancelamento no boletim oficial; o cabeçalho isolado não demonstra cancelamento.",
+      "scope": "NOAA 28 dez. 1030Z: Atlântico Norte, até 50 kt ao largo do nordeste dos EUA e 55 kt no setor ao sul da Groenlândia em 24 h, com mar de até 8,5 m; Pacífico Norte, até 55 kt na análise no setor leste e até 11 m previstos em setores ao oeste; Atlântico tropical, 30–40 kt e 4–5,5 m no setor delimitado.",
       "typeLabel": "Oficial / aberto"
     },
     {
@@ -13958,7 +13958,7 @@
     {
       "name": "Malaysia Marine Department — STRAITREP",
       "url": "https://www.marine.gov.my/wp-content/uploads/2026/04/PENINSULAR-NTM-77T-2026-TRIAL-PHASE-IMPLEMENTATION-OF-THE-AUTOMATIC-ELECTRONIC-SHIP-REPORTING-SYSTEM.pdf",
-      "scope": "Consulta de 21 dez. ao NTM 77(T)/2026: teste de reporte eletrônico alternativo nos setores 1–6 até 31 dez. 2026, com submissão até 24 h antes do reporting point.",
+      "scope": "NTM 77(T)/2026: o teste eletrônico nos setores 1–6 vai até 31 dez.; não houve sucessor oficial localizado nesta revisão. Confirmar VTS.",
       "typeLabel": "Oficial"
     }
   ],
