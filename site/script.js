@@ -155,17 +155,18 @@ async function resolveSourcePosition(config, sourceKey, sourceLabel) {
 }
 
 async function resolvePosition(spotConfig, marineTrafficConfig, vesselApiConfig) {
-  const [vesselApi, marineTraffic, spot] = await Promise.all([
+  const [vesselApi, marineTraffic, spot, shiptrail] = await Promise.all([
     resolveSourcePosition(vesselApiConfig, 'vesselApi', 'VesselAPI'),
     resolveSourcePosition(marineTrafficConfig, 'marineTraffic', 'MarineTraffic'),
-    resolveSourcePosition(spotConfig, 'spot', 'SPOT')
+    resolveSourcePosition(spotConfig, 'spot', 'SPOT'),
+    resolveSourcePosition({endpoint:'https://abdias-public-portals.maritimospelomundo.workers.dev/api/shiptrail-fixes',lastKnown:positionContext?.sourceStates?.shiptrail?.current}, 'shiptrail','Shiptrail')
   ]);
-  const sourceRank = {spot: 1, marineTraffic: 2, vesselApi: 3};
+  const sourceRank = {shiptrail:0,spot: 1, marineTraffic: 2, vesselApi: 3};
   const accuracyRank = point => {
     const value = Number(point.accuracyMeters ?? point.accuracy);
     return Number.isFinite(value) && value >= 0 ? 1000000 - value : 0;
   };
-  const points = [...vesselApi.points, ...marineTraffic.points, ...spot.points]
+  const points = [...vesselApi.points, ...marineTraffic.points, ...spot.points,...shiptrail.points]
     .sort((a, b) => pointTimestamp(a) - pointTimestamp(b) || accuracyRank(a) - accuracyRank(b) || sourceRank[a.sourceKey] - sourceRank[b.sourceKey])
     .filter((point, index, list) => index === 0 || pointTimestamp(point) !== pointTimestamp(list[index - 1]) || point.latitude !== list[index - 1].latitude || point.longitude !== list[index - 1].longitude || point.sourceKey !== list[index - 1].sourceKey);
   if (!points.length) return null;
@@ -175,7 +176,7 @@ async function resolvePosition(spotConfig, marineTrafficConfig, vesselApiConfig)
   let speed = null;
   let projected = null;
 
-  return { current, previous, course, speed, projected, sourceStates: { vesselApi, marineTraffic, spot } };
+  return { current, previous, course, speed, projected, sourceStates: { vesselApi, marineTraffic, spot, shiptrail } };
 }
 
 function assertData(data) {
@@ -747,11 +748,11 @@ function renderPositionPriority(data) {
   setText('position-source-summary', `Fonte ativa: ${current.sourceLabel} · ${positionAgeLabel(current.dateTime)}`);
   const mapLink = byId('spot-map-link');
   mapLink.href = safeUrl('https://shiptrail.io/vessel/710032990-abdias-nascimento');
-  mapLink.textContent = current.sourceKey === 'spot' ? 'Abrir SPOT ↗' : current.sourceKey === 'vesselApi' ? 'Abrir VesselAPI ↗' : 'Abrir MarineTraffic ↗';
+  mapLink.textContent = 'Abrir Shiptrail ↗';
   setText('local-priority-note', `Base: ${current.sourceLabel} · faixa de distância → gravidade → atualidade. Distâncias aproximadas às áreas dos eventos.`);
 
   const renderSource = (key, state) => {
-    const prefix = key === 'spot' ? 'spot' : key === 'vesselApi' ? 'vesselapi' : 'marine';
+    const prefix = key === 'shiptrail' ? 'shiptrail' : key === 'spot' ? 'spot' : key === 'vesselApi' ? 'vesselapi' : 'marine';
     const card = byId(`${prefix}-source-card`);
     const isCurrent = current.sourceKey === key;
     card?.classList.toggle('is-current', isCurrent);
@@ -759,6 +760,7 @@ function renderPositionPriority(data) {
     setText(`${prefix}-source-coordinates`, state.current ? coordinatesLabel(state.current) : 'Nenhuma posição recebida');
     setText(`${prefix}-source-time`, state.current ? `${dateTime.format(new Date(pointTimestamp(state.current)))} UTC · ${positionAgeLabel(state.current.dateTime)}` : 'Aguardando o primeiro registro válido');
   };
+  renderSource('shiptrail', sourceStates.shiptrail);
   renderSource('vesselApi', sourceStates.vesselApi);
   renderSource('marineTraffic', sourceStates.marineTraffic);
   renderSource('spot', sourceStates.spot);

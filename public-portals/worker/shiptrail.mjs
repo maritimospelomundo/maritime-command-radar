@@ -19,7 +19,7 @@ function nm(a,b){
  return 6880.13*Math.asin(Math.sqrt(Math.min(1,Math.sin((a.latitude-b.latitude)*r/2)**2+Math.cos(a.latitude*r)*Math.cos(b.latitude*r)*Math.sin((a.longitude-b.longitude)*r/2)**2)));
 }
 export function fix(p,now){
- const q=normalize({latitude:p?.lat,longitude:p?.lon,dateTime:p?.at,sog:p?.speedKn,cog:p?.courseDeg,heading:p?.headingDeg},'MarineTraffic',now);
+ const q=normalize({latitude:p?.lat,longitude:p?.lon,dateTime:p?.at,sog:p?.speedKn,cog:p?.courseDeg,heading:p?.headingDeg,navStatus:p?.status},'Shiptrail',now);
  return q&&Date.parse(q.dateTime)<=now?{...q,source:'Shiptrail'}:null;
 }
 function plausible(a,b){return nm(a,b)<=1+30*Math.abs(Date.parse(a.dateTime)-Date.parse(b.dateTime))/H}
@@ -41,7 +41,7 @@ export async function sample(env,history,now=Date.now()){
  if(d.enabled===false||now-d.last<240000)return;
  if(!d.start)Object.assign(d,{start:now,end:now+360*H,stats:{},fleet:[],gaps:[]});
  const trial=now<d.end;
- if(!trial&&now-d.last<30*60000)return;
+
  d.last=now;d.status=trial?'parallel':'finished';
  const query=async(name,args)=>{
   if(d.retry>now)throw Error('cooldown');
@@ -61,6 +61,13 @@ export async function sample(env,history,now=Date.now()){
   if(p){d.ship=shipView(s);d.point=p;d.locode=s.voyage?.boundFor?.locode||null}
  }catch{}
  d.available=!!p;
+ // The trial uses the original independent feeds, never the merged track.
+ const stream=await read(env,'shiptrail-fixes')||{points:[]};
+ if(p&&admissible(p,stream.points,history,now)){
+  const points=compact([...stream.points,p],now);
+  await write(env,'shiptrail-fixes',{points});
+  d.acceptedAt=p.dateTime;
+ }
  if(trial){
   d.samples=(d.samples||0)+1;
   for(const name of ['Shiptrail','MarineTraffic','VesselAPI','SPOT']){
@@ -113,4 +120,21 @@ export async function sample(env,history,now=Date.now()){
   }catch{}
  }
  await write(env,'st-report',d);
+}
+
+export function admissible(p,prior,history,now){
+ const t=Date.parse(p.dateTime);
+ if(!normalize(p,'Shiptrail',now)||now-t>=H||prior.length&&Date.parse(prior.at(-1).dateTime)>=t)return false;
+ const refs=[...prior.slice(-2),...history.filter(x=>x.source!=='Shiptrail'&&Date.parse(x.dateTime)<=now).slice(-4)];
+ return refs.every(q=>nm(q,p)<=.6+23*Math.abs(t-Date.parse(q.dateTime))/H);
+}
+export function compact(points,now){
+ const bins=new Map();
+ for(const p of points){
+  const t=Date.parse(p.dateTime),age=now-t;
+  if(age<0||age>90*24*H)continue;
+  const interval=age<24*H?0:age<7*24*H?H:6*H;
+  bins.set(interval?interval+'-'+Math.floor(t/interval):p.dateTime,p);
+ }
+ return [...bins.values()];
 }

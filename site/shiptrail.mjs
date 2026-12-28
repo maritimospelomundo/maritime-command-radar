@@ -31,7 +31,7 @@ function show(d){
  for(const [name,t] of Object.entries(d.stats)){
   line(g,name+' · '+t.updates+' registros distintos · '+Math.round(100*t.fresh/d.samples)+'% das leituras até 30 min · idade média '+(t.observed?Math.round(t.ageMin/t.observed)+' min':'—')+(t.pairs?' · diferença média '+(t.miles/t.pairs).toFixed(2)+' MN em '+t.pairs+' pares':''));
  }
- line(g,'Comparação com o Shiptrail em horários separados por até 5 minutos. Nenhuma troca automática da fonte principal.');
+ line(g,'Comparação com o Shiptrail em horários separados por até 5 minutos. A posição válida mais recente tem prioridade. A comparação mantém cada fonte separada.');
  line(g,'Derrota · '+(d.trackCount??'—')+' posições na consulta de 7 dias · '+d.gaps.length+' pontos recuperados em lacunas acima de 6 h · '+time(d.trackAt));
  if(d.gaps.length){
   const b=add(g,'button','Baixar posições recuperadas (CSV)');
