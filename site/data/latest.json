@@ -7633,17 +7633,17 @@
       "Any validated MarineTraffic notification with observed UTC time and position"
     ],
     "lastKnown": {
-      "dateTime": "2026-12-27T23:11:00Z",
-      "latitude": -33.21933333333333,
-      "longitude": 17.66433333333333,
-      "eventType": "Position Report",
+      "dateTime": "2026-12-28T12:46:00Z",
+      "latitude": -33.0325,
+      "longitude": 17.9835,
+      "eventType": "Navigational Status Changed",
       "sourceType": "terrestrial",
       "positionSource": "TERR-AIS",
-      "sog": 0.5,
-      "cog": 356,
-      "unixTime": 1798413060
+      "sog": 0,
+      "cog": 16,
+      "unixTime": 1798461960
     },
-    "checkedAt": "2026-12-27T23:23:21.395Z",
+    "checkedAt": "2026-12-28T12:53:42.118Z",
     "history": [
       {
         "dateTime": "2026-10-02T03:09:00Z",
@@ -10251,9 +10251,42 @@
         "sog": 0.5,
         "cog": 356,
         "unixTime": 1798413060
+      },
+      {
+        "dateTime": "2026-12-28T11:13:00Z",
+        "latitude": -33.05533333333333,
+        "longitude": 17.960166666666666,
+        "eventType": "Noon Position Report",
+        "sourceType": "terrestrial",
+        "positionSource": "TERR-AIS",
+        "sog": 3.4,
+        "cog": 67,
+        "unixTime": 1798456380
+      },
+      {
+        "dateTime": "2026-12-28T11:27:00Z",
+        "latitude": -33.0485,
+        "longitude": 17.974833333333333,
+        "eventType": "Port Arrival",
+        "sourceType": "terrestrial",
+        "positionSource": "TERR-AIS",
+        "sog": 3.2,
+        "cog": 43,
+        "unixTime": 1798457220
+      },
+      {
+        "dateTime": "2026-12-28T12:46:00Z",
+        "latitude": -33.0325,
+        "longitude": 17.9835,
+        "eventType": "Navigational Status Changed",
+        "sourceType": "terrestrial",
+        "positionSource": "TERR-AIS",
+        "sog": 0,
+        "cog": 16,
+        "unixTime": 1798461960
       }
     ],
-    "lastImportedAt": "2026-12-27T23:23:21.395Z"
+    "lastImportedAt": "2026-12-28T12:53:42.118Z"
   },
   "vesselApiPosition": {
     "label": "VesselAPI",
