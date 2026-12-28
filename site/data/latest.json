@@ -13,14 +13,14 @@
     "endpoint": "",
     "mapUrl": "https://shiptrail.io/vessel/710032990-abdias-nascimento",
     "lastKnown": {
-      "id": "2539852472",
-      "unixTime": 1798359723,
-      "dateTime": "2026-12-27T08:22:03+0000",
-      "latitude": -32.94238,
-      "longitude": 17.35645,
+      "id": "2540030411",
+      "unixTime": 1798419400,
+      "dateTime": "2026-12-28T00:56:40+0000",
+      "latitude": -33.19931,
+      "longitude": 17.6676,
       "messageType": "UNLIMITED-TRACK",
       "batteryState": "GOOD",
-      "altitude": 23
+      "altitude": 8
     },
     "excludedTestMessageIds": [
       "2493309049",
@@ -7592,9 +7592,19 @@
         "messageType": "UNLIMITED-TRACK",
         "batteryState": "GOOD",
         "altitude": 23
+      },
+      {
+        "id": "2540030411",
+        "unixTime": 1798419400,
+        "dateTime": "2026-12-28T00:56:40+0000",
+        "latitude": -33.19931,
+        "longitude": 17.6676,
+        "messageType": "UNLIMITED-TRACK",
+        "batteryState": "GOOD",
+        "altitude": 8
       }
     ],
-    "lastSyncAt": "2026-12-27T14:45:18.614Z"
+    "lastSyncAt": "2026-12-28T02:40:18.835Z"
   },
   "marineTrafficPosition": {
     "label": "MarineTraffic",
