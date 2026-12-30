@@ -5,7 +5,7 @@ import {radarPositions} from './radar-sources.mjs';
 import {syncMembers,trackingLogin,trackingSession,trackingStats} from './tracking-access';
 import {shoreSchema} from './shore-schema';
 import {normalize,consolidate,prefer} from './position-policy.mjs';
-import {ANDROID,assessAndroid,selectConsumerHistory} from './android-policy.mjs';
+import {ANDROID,assessAndroid,selectConsumerHistory,androidControlAllows,controlledAndroidState} from './android-policy.mjs';
 const ANDROID_HASH='39392f8a2718f273b95831e4469bd163fd93ef15a496a313d96779e301ee0725';
 const SPOT='https://spot-vessel-position.maritimospelomundo.workers.dev/api/positions?days=90&limit=2000';
 async function authorized(request:Request,expected:string){
@@ -35,9 +35,30 @@ async function trailPoints(env:any){
 }
 async function positions(env:any,includeTrail=true){const rows=await env.DB.prepare('SELECT data FROM vessel_positions WHERE recorded_ms >= ? ORDER BY recorded_ms ASC').bind(Date.now()-90*86400000).all();const base=rows.results.map((r:any)=>JSON.parse(r.data));return consolidate(includeTrail?base.concat(await trailPoints(env)):base.filter(p=>p.source!==ANDROID));}
 async function androidState(env:any){try{return await read(env,'android-gps-state')}catch{return null}}
+async function androidControl(env:any){
+ const stored=await read(env,'android-control');
+ return stored?{enabled:stored.enabled===true,updatedAt:typeof stored.updatedAt==='string'?stored.updatedAt:null}:{enabled:true,updatedAt:null};
+}
+function androidReport(control:any,state:any,usable:boolean){
+ const fresh=!!state&&Number.isFinite(state.observedMs)&&Date.now()-state.observedMs<=180000&&state.observedMs<=Date.now()+15000;
+ const approved=control.enabled&&usable&&androidControlAllows(control,state?.observedMs);
+ const status=!control.enabled?'desativado':state&&!androidControlAllows(control,state.observedMs)?'aguardando':approved?'validado':!fresh&&state?'desatualizado_ou_divergente':state?.status==='validado'?'desatualizado_ou_divergente':state?.status||'aguardando';
+ return {status,reason:!control.enabled?'Uso do Android desativado pelo Comandante':status==='aguardando'?'Aguardando nova medição após ativação':approved?null:state?.reason||'Aguardando GPS atual e coerente',receivedAt:state?.receivedAt||null,reference:approved?state?.reference:null,accuracyMeters:approved?state.position.accuracyMeters:null,measuredAt:approved?state.position.dateTime:null,control,diagnostic:{measuredAt:Number.isFinite(state?.observedMs)?new Date(state.observedMs).toISOString():null,receivedAt:state?.receivedAt||null,accuracyMeters:Number.isFinite(state?.observedAccuracyMeters)?state.observedAccuracyMeters:null,sampleCount:state?.sampleCount??null,sog:Number.isFinite(state?.observedSog)?state.observedSog:null,cog:Number.isFinite(state?.observedCog)?state.observedCog:null,fresh},position:approved?state.position:null};
+}
 async function consumerPositions(env:any){
- const history=await positions(env),state=await androidState(env),result=selectConsumerHistory(history,state);
- return {history:consolidate(result.rows),android:{status:result.usable?'validado':state?.status==='validado'?'desatualizado_ou_divergente':state?.status||'aguardando',reason:result.usable?null:state?.reason||'Aguardando GPS atual e coerente',receivedAt:state?.receivedAt||null,reference:result.usable?state?.reference:null,accuracyMeters:result.usable?state.position.accuracyMeters:null,measuredAt:result.usable?state.position.dateTime:null}};
+ const [history,state,control]=await Promise.all([positions(env),androidState(env),androidControl(env)]);
+ const result=selectConsumerHistory(history,controlledAndroidState(state,control));
+ return {history:consolidate(result.rows),android:androidReport(control,state,result.usable)};
+}
+async function changeAndroidControl(env:any,data:any){
+ if(typeof data?.enabled!=='boolean'||!(data.previous===null||typeof data.previous==='string'))return {ok:false,status:400,error:'Controle Android inválido'};
+ const old=await androidControl(env);
+ if(data.previous!==old.updatedAt)return {ok:false,status:409,error:'Estado alterado. Atualize antes de repetir.'};
+ if(data.enabled===old.enabled)return {ok:true,control:old};
+ const next={enabled:data.enabled,updatedAt:new Date(Math.max(Date.now(),old.updatedAt?Date.parse(old.updatedAt)+1:0)).toISOString()};
+ const result=old.updatedAt===null?await env.DB.prepare("INSERT OR IGNORE INTO publications(id,data,captured_at) VALUES('android-control',?,?)").bind(JSON.stringify(next),next.updatedAt).run():await env.DB.prepare("UPDATE publications SET data=?,captured_at=? WHERE id='android-control' AND captured_at=?").bind(JSON.stringify(next),next.updatedAt,old.updatedAt).run();
+ if(result.meta?.changes!==1)return {ok:false,status:409,error:'Estado alterado. Atualize antes de repetir.'};
+ return {ok:true,control:next};
 }
 async function receiveAndroid(request:Request,env:any){
  const json=(x:any,status=200)=>Response.json(x,{status,headers:{'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow'}});
@@ -47,14 +68,15 @@ async function receiveAndroid(request:Request,env:any){
  let data:any;try{data=JSON.parse(raw)}catch{return json({error:'Dados inválidos'},400)}
  const latest=Array.isArray(data.fixes)?data.fixes.at(-1):null,stamp=Date.parse(latest?.dateTime||''),now=Date.now();
  if(!Number.isFinite(stamp)||stamp>now+15000||stamp<now-7*86400000)return json({error:'Horário inválido'},400);
- const old=await androidState(env);
- if(old&&stamp<=Number(old.observedMs||0))return json({ok:true,accepted:stamp===old.observedMs&&old.status==='validado',reason:stamp===old.observedMs?old.reason||null:'Lote antigo',reference:stamp===old.observedMs?old.reference:null});
+ const [old,androidUsage]=await Promise.all([androidState(env),androidControl(env)]);
+ const allowedUsage=androidControlAllows(androidUsage,stamp);
+ if(old&&stamp<=Number(old.observedMs||0))return json({ok:true,accepted:allowedUsage&&stamp===old.observedMs&&old.status==='validado',reason:!allowedUsage?'Uso do Android desativado ou leitura anterior à ativação':stamp===old.observedMs?old.reason||null:'Lote antigo',reference:allowedUsage&&stamp===old.observedMs?old.reference:null});
  if(now-stamp>180000)return json({ok:true,accepted:false,reason:'Registro histórico; não é posição atual'});
  const query=await env.DB.prepare('SELECT data FROM vessel_positions WHERE recorded_ms >= ? ORDER BY recorded_ms DESC LIMIT 2400').bind(now-6*3600000).all();
  const refs=[...query.results.map((r:any)=>JSON.parse(r.data)),...await trailPoints(env)].filter(p=>p.source!==ANDROID);
  const control=await spotControl(env);
- const result=assessAndroid(data.fixes,refs.filter(p=>allowedFix(control,p)),old,now);
- const state={status:result.ok?'validado':'rejeitado',reason:result.ok?null:result.reason,observedMs:stamp,receivedAt:new Date(now).toISOString(),position:result.ok?result.position:old?.position||null,reference:result.ok?result.reference:null,reference_at:result.ok?result.reference_at:null,archivedMs:old?.archivedMs||0};
+ const result=allowedUsage?assessAndroid(data.fixes,refs.filter(p=>allowedFix(control,p)),controlledAndroidState(old,androidUsage),now):{ok:false,reason:androidUsage.enabled?'Leitura anterior à ativação':'Uso do Android desativado pelo Comandante',position:null,reference:null,reference_at:null};
+ const state={status:result.ok?'validado':androidUsage.enabled?'rejeitado':'desativado',reason:result.ok?null:result.reason,observedMs:stamp,observedAccuracyMeters:Number.isFinite(latest?.accuracyMeters)&&latest.accuracyMeters>=0&&latest.accuracyMeters<=100000?latest.accuracyMeters:null,observedSog:Number.isFinite(latest?.sog)&&latest.sog>=0&&latest.sog<=1000?latest.sog:null,observedCog:Number.isFinite(latest?.cog)&&latest.cog>=0&&latest.cog<360?latest.cog:null,sampleCount:Array.isArray(data.fixes)?Math.min(8,data.fixes.length):null,receivedAt:new Date(now).toISOString(),position:result.ok?result.position:old?.position||null,reference:result.ok?result.reference:null,reference_at:result.ok?result.reference_at:null,archivedMs:old?.archivedMs||0};
  if(result.ok&&stamp-state.archivedMs>=300000){
   const point=result.position;
   await env.DB.prepare('INSERT INTO vessel_positions(id,data,recorded_ms) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data').bind([point.source,point.dateTime,point.latitude,point.longitude].join('|'),JSON.stringify(point),stamp).run();
@@ -78,6 +100,7 @@ export default {
  async scheduled(event:any,env:any,ctx:any){ctx.waitUntil((async()=>{if(event.cron!=='21,51 * * * *'){try{await collectSpot(env,await spotControl(env))}catch{console.error('SPOT collector RPC unavailable')}}await sync(env);if(event.cron!=='21,51 * * * *')try{await baseline(env);await sample(env,await positions(env,false))}catch{console.error('Shiptrail unavailable')}if(event.cron==='21,51 * * * *')await collectAis(env,await positions(env,false),save);await env.DB.batch([env.DB.prepare('DELETE FROM tracking_visits WHERE visited_ms<?').bind(Date.now()-90*86400000),env.DB.prepare('DELETE FROM tracking_sessions WHERE expires_ms<?').bind(Date.now()),env.DB.prepare('DELETE FROM tracking_attempts WHERE expires_ms<?').bind(Date.now())]);})())},
  async fetch(request:Request,env:any){
  const path=new URL(request.url).pathname;
+ if(path==='/api/android-control'){try{if(request.method!=='GET'||!await authorized(request,ANDROID_HASH))return Response.json({error:'Não autorizado'},{status:401});return Response.json(await androidControl(env),{headers:{'Cache-Control':'private, no-store'}})}catch{return Response.json({error:'Controle indisponível'},{status:503})}}
  if(path==='/api/android-ingest'){try{return await receiveAndroid(request,env)}catch{return Response.json({error:'Central temporariamente indisponível'},{status:503})}}
  // Anonymous read-only data already published by the Radar. Never collects on GET.
  if(['/api/ais','/api/shiptrail','/api/shiptrail-fixes'].includes(path)&&['GET','OPTIONS'].includes(request.method)){
@@ -107,7 +130,7 @@ export default {
    return new Response(null,{status:302,headers:{...headers,Location:target}});
   }catch{return json({error:'Atalho temporariamente indisponível.'},503)}
  }
- const scope=['/api/tracking','/api/tracking/login','/api/position'].includes(path)?'TRACK_HASH':path==='/api/tracking/stats'?'SYNC_HASH':path==='/api/shore'?'SHORE_HASH':path==='/api/import'?'SYNC_HASH':null;
+ const scope=['/api/tracking','/api/tracking/login','/api/position','/api/android-status'].includes(path)?'TRACK_HASH':path==='/api/tracking/stats'?'SYNC_HASH':path==='/api/shore'?'SHORE_HASH':path==='/api/import'?'SYNC_HASH':null;
  if(!scope)return json({error:'Não encontrado.'},404);
  if(!await authorized(request,env[scope])){
   if(path==='/api/position'&&request.method==='GET'&&env.DB&&request.headers.get('Authorization')?.startsWith('Bearer wnd_')){
@@ -123,6 +146,7 @@ export default {
   return json({error:'Link inválido ou incompleto.'},401);
  }
  try{
+ if(path==='/api/android-status'){if(request.method!=='GET')return json({error:'Método não permitido'},405);const {android}=await consumerPositions(env);return json(android);}
  if(path==='/api/tracking/login')return await trackingLogin(request,env,json);
  if(path==='/api/tracking/stats'){if(request.method!=='GET')return json({error:'Método não permitido.'},405);return json(await trackingStats(env));}
  if(path==='/api/tracking'&&!await trackingSession(request,env))return json({error:'Informe sua matrícula para acessar.'},403);
@@ -130,6 +154,7 @@ export default {
   if(request.method!=='POST')return json({error:'Método não permitido.'},405);
   const raw=await request.text();if(raw.length>3500000)return json({error:'Limite excedido.'},413);
   const data=JSON.parse(raw);
+  if(data.androidControl!==undefined){const result=await changeAndroidControl(env,data.androidControl);return result.ok?json({ok:true,androidControl:result.control}):json({error:result.error},result.status);}
   if(data.spotControl){
    const {mode,windyHash,enabled}=data.spotControl;
    if(!['ship','off','personal'].includes(mode)||enabled!==(mode==='ship')||(windyHash!==undefined&&!/^[a-f0-9]{64}$/.test(windyHash)))return json({error:'Estado SPOT inválido.'},400);

@@ -41,3 +41,7 @@ export function selectConsumerHistory(history,state,now=Date.now()){
  if(ok)rows.push(state.position);
  return {rows,usable:ok};
 }
+
+// Authorization is independent of measurement quality. Missing configuration preserves the existing active station.
+export function androidControlAllows(control,stamp){return control?.enabled===true&&Number.isFinite(stamp)&&(!control.updatedAt||stamp>=Date.parse(control.updatedAt));}
+export function controlledAndroidState(state,control){if(!state)return null;if(!androidControlAllows(control,Number(state.observedMs)))return {...state,status:control?.enabled===true?'aguardando':'desativado'};return state;}
