@@ -65,6 +65,11 @@ test('Android control persists, requires sync authorization, and excludes the di
  globalThis.fetch=async()=>Response.json({control:m,candidate:{eligible:true,quality:'boa',measurementMs:now},stale:false});
  try{
  const accept=await worker.fetch(req('/api/import',{androidApproval:{sensor:'roll',measurementMs:now,previous:m.updatedAt}}),env);assert.equal(accept.status,200);const approved=(await accept.json()).androidControl;assert.equal(approved.approvedRollMs,now);assert.equal(approved.approvedGpsMs,null);assert.equal(approved.modeSince,m.modeSince);
+ const invalid=await worker.fetch(req('/api/import',{androidControl:{mode:'manual',previous:approved.updatedAt,policy:{gpsManualAccuracyM:500}}}),env);assert.equal(invalid.status,400);
+ const save=await worker.fetch(req('/api/import',{androidControl:{mode:'manual',previous:approved.updatedAt,policy:{...approved.policy,gpsMaxAgeSec:90}}}),env);assert.equal(save.status,200);const changed=(await save.json()).androidControl;assert.equal(changed.policy.gpsMaxAgeSec,90);assert.equal(changed.approvedRollMs,null);assert.equal(changed.modeSince,m.modeSince);
+ const read=await(await worker.fetch(req('/api/android-status'),env)).json();assert.equal(read.control.policy.gpsMaxAgeSec,90);
+
  const stale=await worker.fetch(req('/api/import',{androidApproval:{sensor:'roll',measurementMs:now,previous:m.updatedAt}}),env);assert.equal(stale.status,409);
  }finally{globalThis.fetch=oldFetch}
 });
+

@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {assessAndroid,usableAndroid,selectConsumerHistory,androidControlAllows,controlledAndroidState,androidApproved} from './android-policy.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {assessAndroid,usableAndroid,selectConsumerHistory,androidControlAllows,controlledAndroidState,androidApproved,checkedPolicy,DEFAULT_POLICY,bridgeMatches} from './android-policy.mjs';
 const now=Date.parse('2026-12-30T12:00:00Z'),base={latitude:-33,longitude:18,accuracyMeters:10,sog:1,cog:90},fix=(dt,delta=0)=>({...base,longitude:18+delta,dateTime:new Date(now+dt).toISOString()});
 const refs=[{...fix(-60000),source:'Shiptrail'}],samples=[fix(-22000),fix(-11000,.00001),fix(0,.00002)];
 test('valid independently corroborated fix and expiry',()=>{let r=assessAndroid(samples,refs,null,now);assert.equal(r.ok,true);const s={status:'validado',position:r.position};assert.equal(usableAndroid(s,refs,now),true);assert.equal(usableAndroid(s,refs,now+181000),false);assert.equal(selectConsumerHistory([...refs,r.position],s,now+181000).rows.length,1);});
@@ -12,3 +12,20 @@ test('manual approval gates exact measurement and never bypasses quality or vali
 test('moderate precision requires recent external match and three recent good fixes; automatic versus manual',()=>{const a=samples.map(x=>({...x,accuracyMeters:200}));assert.equal(assessAndroid(a,refs,null,now,100).ok,false);assert.equal(assessAndroid(a,refs,null,now,250).ok,true);assert.equal(assessAndroid(a,[{...refs[0],dateTime:new Date(now-600000).toISOString()}],null,now,250).ok,false);assert.equal(assessAndroid([{...a[0],accuracyMeters:500},...a],refs,null,now,250).ok,true);const r=assessAndroid(a,refs,null,now,250);const entry={status:'validado',observedMs:now,position:r.position,autoEligible:false};assert.equal(selectConsumerHistory(refs,controlledAndroidState(entry,{mode:'automatico',enabled:true}),now).usable,false);const approved={mode:'manual',enabled:true,modeSince:null,approvedGpsMs:now,approvedGpsRecord:{measurementMs:now,position:r.position,reference:r.reference}};assert.equal(selectConsumerHistory(refs,controlledAndroidState({...entry,observedMs:now+1000},approved),now+1000).usable,true);assert.equal(selectConsumerHistory(refs,controlledAndroidState(entry,approved),now+181000).usable,false);});
 
 test('old bad jump is quarantined without poisoning a later corroborated run',()=>{const a=samples.map(x=>({...x,accuracyMeters:200}));assert.equal(assessAndroid([{...fix(-35000,2),accuracyMeters:200},...a],refs,null,now,250).ok,true);assert.equal(assessAndroid([a[0],{...a[1],longitude:20},a[2]],refs,null,now,250).ok,false);});
+
+
+test('configurable policy and manual independent bridge reference are bounded and expire',()=>{
+ const a=samples.map(x=>({...x,accuracyMeters:200}));
+ const policy=checkedPolicy({...DEFAULT_POLICY,gpsMaxAgeSec:60,gpsManualAccuracyM:220,gpsMinSpanSec:20});
+ assert.ok(policy);assert.equal(checkedPolicy({...policy,gpsManualAccuracyM:300}),null);assert.equal(checkedPolicy({...policy,rollMinPeriodSec:30,rollMaxPeriodSec:10}),null);
+ const r=assessAndroid(a,[],null,now,policy.gpsManualAccuracyM,policy);
+ assert.equal(r.ok,false);assert.ok(r.localCandidate);
+ const reference={latitude:-33,longitude:18,measuredMs:now};
+ assert.equal(bridgeMatches(r.localCandidate,reference,now,policy),true);
+ assert.equal(usableAndroid({status:'validado',position:r.localCandidate},[],now,policy),false);
+ const c={mode:'manual',enabled:true,policy,approvedGpsMs:now,approvedGpsRecord:{measurementMs:now,position:r.localCandidate,manualReference:reference}};
+ assert.equal(selectConsumerHistory([],controlledAndroidState(null,c),now,policy).usable,true);
+ assert.equal(selectConsumerHistory([],controlledAndroidState(null,c),now+61000,policy).usable,false);
+ assert.equal(bridgeMatches(r.localCandidate,{...reference,longitude:19},now,policy),false);
+ assert.equal(assessAndroid(a,refs,null,now,policy.gpsManualAccuracyM,{...policy,gpsMinFixes:4}).ok,false);
+});
