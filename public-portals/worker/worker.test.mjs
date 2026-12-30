@@ -70,6 +70,19 @@ test('Android control persists, requires sync authorization, and excludes the di
  const read=await(await worker.fetch(req('/api/android-status'),env)).json();assert.equal(read.control.policy.gpsMaxAgeSec,90);
 
  const stale=await worker.fetch(req('/api/import',{androidApproval:{sensor:'roll',measurementMs:now,previous:m.updatedAt}}),env);assert.equal(stale.status,409);
+ // Upgrade legacy restrictive settings once; preserve explicit disabled mode
+ // and never reset a new manual selection after migration.
+ let legacy={mode:'manual',enabled:true,updatedAt:changed.updatedAt,modeSince:m.modeSince,policy:{...changed.policy,gpsMinSpanSec:90}};
+ row={data:JSON.stringify(legacy),captured_at:legacy.updatedAt};
+ const migration=(await(await worker.fetch(req('/api/android-status'),env)).json()).control;
+ assert.equal(migration.policyVersion,2);assert.equal(migration.mode,'automatico');assert.equal(migration.policy.gpsMinSpanSec,5);assert.equal(migration.policy.gpsAutoAccuracyM,250);
+ const manualAgain=await worker.fetch(req('/api/import',{androidControl:{mode:'manual',previous:migration.updatedAt}}),env);assert.equal(manualAgain.status,200);
+ assert.equal((await(await worker.fetch(req('/api/android-status'),env)).json()).control.mode,'manual');
+ const oldDisabled={mode:'desativado',enabled:false,updatedAt:new Date(Date.now()+100).toISOString(),modeSince:m.modeSince};
+ row={data:JSON.stringify(oldDisabled),captured_at:oldDisabled.updatedAt};
+ assert.equal((await(await worker.fetch(req('/api/android-status'),env)).json()).control.mode,'desativado');
+
  }finally{globalThis.fetch=oldFetch}
 });
+
 
