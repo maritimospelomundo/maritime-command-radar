@@ -7633,17 +7633,17 @@
       "Any validated MarineTraffic notification with observed UTC time and position"
     ],
     "lastKnown": {
-      "dateTime": "2026-12-30T11:13:00Z",
-      "latitude": -33.163333333333334,
-      "longitude": 17.729,
-      "eventType": "Noon Position Report",
+      "dateTime": "2026-12-30T23:11:00Z",
+      "latitude": -33.164,
+      "longitude": 17.661,
+      "eventType": "Position Report",
       "sourceType": "terrestrial",
       "positionSource": "TERR-AIS",
-      "sog": 1.1,
-      "cog": 62,
-      "unixTime": 1798629180
+      "sog": 1.7,
+      "cog": 243,
+      "unixTime": 1798672260
     },
-    "checkedAt": "2026-12-30T11:24:55.000Z",
+    "checkedAt": "2026-12-30T23:27:12.000Z",
     "history": [
       {
         "dateTime": "2026-10-02T03:09:00Z",
@@ -10361,9 +10361,20 @@
         "sog": 1.1,
         "cog": 62,
         "unixTime": 1798629180
+      },
+      {
+        "dateTime": "2026-12-30T23:11:00Z",
+        "latitude": -33.164,
+        "longitude": 17.661,
+        "eventType": "Position Report",
+        "sourceType": "terrestrial",
+        "positionSource": "TERR-AIS",
+        "sog": 1.7,
+        "cog": 243,
+        "unixTime": 1798672260
       }
     ],
-    "lastImportedAt": "2026-12-30T11:24:55.000Z"
+    "lastImportedAt": "2026-12-30T23:27:12.000Z"
   },
   "vesselApiPosition": {
     "label": "VesselAPI",
