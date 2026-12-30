@@ -20,10 +20,10 @@ export function assessAndroid(raw,refs,prior,now=Date.now(),maxAccuracy=50){
  if(!Array.isArray(raw)||raw.length<3||raw.length>8)return {ok:false,reason:'Aguardando três leituras GPS consecutivas'};
  const mapped=raw.map(x=>fix(x,maxAccuracy));if(!mapped.at(-1))return {ok:false,reason:'Precisão GPS acima de '+maxAccuracy+' m ou dados inválidos'};const lastBad=mapped.lastIndexOf(null),samples=mapped.slice(lastBad+1);if(samples.length<3)return {ok:false,reason:'Aguardando três leituras recentes consecutivas com precisão até '+maxAccuracy+' m'};
  const p=samples.at(-1),t=stamp(p);if(t>now+15000||now-t>FRESH)return {ok:false,reason:'GPS antigo ou relógio incorreto'};
- if(samples.some(q=>stamp(q)>t||t-stamp(q)>180000))return {ok:false,reason:'Janela GPS inválida'};
- if(t-stamp(samples[0])<10000)return {ok:false,reason:'Aguardando continuidade da medição GPS'};
- for(let i=1;i<samples.length;i++){const a=samples[i-1],b=samples[i],dt=stamp(b)-stamp(a),margin=(a.accuracyMeters+b.accuracyMeters)/1852+.03;
-  if(dt<=0||dt>120000||!plausible(a,b,margin))return {ok:false,reason:'Salto GPS ou velocidade incompatível com o navio'};}
+ let runStart=0;
+ for(let i=0;i<samples.length;i++){const q=samples[i];if(stamp(q)>t||t-stamp(q)>180000){runStart=i+1;continue;}if(i>runStart){const a=samples[i-1],dt=stamp(q)-stamp(a),margin=(a.accuracyMeters+q.accuracyMeters)/1852+.03;if(dt<=0||dt>120000||!plausible(a,q,margin))runStart=i;}}
+ const run=samples.slice(runStart);
+ if(run.length<3||t-stamp(run[0])<10000)return {ok:false,reason:runStart>0?'Salto GPS ou intervalo inválido; aguardando três novas posições consecutivas coerentes':'Aguardando três posições consecutivas e ao menos 10 s de continuidade'};
  const previous=prior?.position;const continuous=!!previous&&stamp(p)>stamp(previous)&&stamp(p)-stamp(previous)<=300000;
  if(continuous&&!plausible(p,previous,.10+(p.accuracyMeters+previous.accuracyMeters)/1852))return {ok:false,reason:'Salto em relação ao último GPS aceito'};
  const ref=corroborated(p,refs,now,continuous);if(!ref.ok)return ref;
