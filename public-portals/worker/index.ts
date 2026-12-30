@@ -5,7 +5,7 @@ import {radarPositions} from './radar-sources.mjs';
 import {syncMembers,trackingLogin,trackingSession,trackingStats} from './tracking-access';
 import {shoreSchema} from './shore-schema';
 import {normalize,consolidate,prefer} from './position-policy.mjs';
-import {ANDROID,assessAndroid,selectConsumerHistory,androidControlAllows,controlledAndroidState} from './android-policy.mjs';
+import {ANDROID,assessAndroid,selectConsumerHistory,androidControlAllows,controlledAndroidState,androidMode,androidApproved,usableAndroid} from './android-policy.mjs';
 const ANDROID_HASH='39392f8a2718f273b95831e4469bd163fd93ef15a496a313d96779e301ee0725';
 const SPOT='https://spot-vessel-position.maritimospelomundo.workers.dev/api/positions?days=90&limit=2000';
 async function authorized(request:Request,expected:string){
@@ -37,27 +37,64 @@ async function positions(env:any,includeTrail=true){const rows=await env.DB.prep
 async function androidState(env:any){try{return await read(env,'android-gps-state')}catch{return null}}
 async function androidControl(env:any){
  const stored=await read(env,'android-control');
- return stored?{enabled:stored.enabled===true,updatedAt:typeof stored.updatedAt==='string'?stored.updatedAt:null}:{enabled:true,updatedAt:null};
+ const mode=stored?androidMode(stored):'automatico',updatedAt=typeof stored?.updatedAt==='string'?stored.updatedAt:null;
+ return {mode,enabled:mode!=='desativado',updatedAt,modeSince:stored?.modeSince===undefined?updatedAt:stored.modeSince,approvedGpsMs:mode==='manual'&&Number.isSafeInteger(stored?.approvedGpsMs)?stored.approvedGpsMs:null,approvedRollMs:mode==='manual'&&Number.isSafeInteger(stored?.approvedRollMs)?stored.approvedRollMs:null};
 }
-function androidReport(control:any,state:any,usable:boolean){
+function androidReport(control:any,state:any,usable:boolean,technical:boolean,privateDetails=false){
  const fresh=!!state&&Number.isFinite(state.observedMs)&&Date.now()-state.observedMs<=180000&&state.observedMs<=Date.now()+15000;
- const approved=control.enabled&&usable&&androidControlAllows(control,state?.observedMs);
- const status=!control.enabled?'desativado':state&&!androidControlAllows(control,state.observedMs)?'aguardando':approved?'validado':!fresh&&state?'desatualizado_ou_divergente':state?.status==='validado'?'desatualizado_ou_divergente':state?.status||'aguardando';
- return {status,reason:!control.enabled?'Uso do Android desativado pelo Comandante':status==='aguardando'?'Aguardando nova medição após ativação':approved?null:state?.reason||'Aguardando GPS atual e coerente',receivedAt:state?.receivedAt||null,reference:approved?state?.reference:null,accuracyMeters:approved?state.position.accuracyMeters:null,measuredAt:approved?state.position.dateTime:null,control,diagnostic:{measuredAt:Number.isFinite(state?.observedMs)?new Date(state.observedMs).toISOString():null,receivedAt:state?.receivedAt||null,accuracyMeters:Number.isFinite(state?.observedAccuracyMeters)?state.observedAccuracyMeters:null,sampleCount:state?.sampleCount??null,sog:Number.isFinite(state?.observedSog)?state.observedSog:null,cog:Number.isFinite(state?.observedCog)?state.observedCog:null,fresh},position:approved?state.position:null};
+ const approved=control.enabled&&usable&&androidApproved(control,'gps',state?.observedMs);
+ const candidate=technical&&fresh&&androidControlAllows(control,state?.observedMs);
+ const status=!control.enabled?'desativado':state&&!androidControlAllows(control,state.observedMs)?'aguardando':approved?'validado':candidate&&control.mode==='manual'?'aguardando_aprovacao':!fresh&&state?'desatualizado_ou_divergente':state?.status==='validado'?'desatualizado_ou_divergente':state?.status||'aguardando';
+ return {status,reason:!control.enabled?'Uso do Android desativado pelo Comandante':status==='aguardando'?'Aguardando nova medição após ativação':status==='aguardando_aprovacao'?'GPS tecnicamente válido; aguardando aprovação do Comandante':approved?null:state?.reason||'Aguardando GPS atual e coerente',receivedAt:state?.receivedAt||null,reference:approved?state?.reference:null,accuracyMeters:approved?state.position.accuracyMeters:null,measuredAt:approved?state.position.dateTime:null,control,candidate:candidate?{measurementMs:state.observedMs,measuredAt:state.position.dateTime,accuracyMeters:state.position.accuracyMeters,reference:state.reference,eligible:true,...(privateDetails?{position:state.position}:{})}:null,diagnostic:{measuredAt:Number.isFinite(state?.observedMs)?new Date(state.observedMs).toISOString():null,receivedAt:state?.receivedAt||null,accuracyMeters:Number.isFinite(state?.observedAccuracyMeters)?state.observedAccuracyMeters:null,sampleCount:state?.sampleCount??null,sog:Number.isFinite(state?.observedSog)?state.observedSog:null,cog:Number.isFinite(state?.observedCog)?state.observedCog:null,fresh},position:approved?state.position:null};
 }
-async function consumerPositions(env:any){
+async function consumerPositions(env:any,privateDetails=false){
  const [history,state,control]=await Promise.all([positions(env),androidState(env),androidControl(env)]);
  const result=selectConsumerHistory(history,controlledAndroidState(state,control));
- return {history:consolidate(result.rows),android:androidReport(control,state,result.usable)};
+ const technical=usableAndroid(state,history.filter(p=>p.source!==ANDROID));
+ return {history:consolidate(result.rows),android:androidReport(control,state,result.usable,technical,privateDetails)};
+}
+function controlRevision(old:any){return new Date(Math.max(Date.now(),old.updatedAt?Date.parse(old.updatedAt)+1:0)).toISOString();}
+async function persistAndroidControl(env:any,old:any,next:any){
+ const result=old.updatedAt===null?await env.DB.prepare("INSERT OR IGNORE INTO publications(id,data,captured_at) VALUES('android-control',?,?)").bind(JSON.stringify(next),next.updatedAt).run():await env.DB.prepare("UPDATE publications SET data=?,captured_at=? WHERE id='android-control' AND captured_at=?").bind(JSON.stringify(next),next.updatedAt,old.updatedAt).run();
+ return result.meta?.changes===1;
 }
 async function changeAndroidControl(env:any,data:any){
- if(typeof data?.enabled!=='boolean'||!(data.previous===null||typeof data.previous==='string'))return {ok:false,status:400,error:'Controle Android inválido'};
+ const mode=data?.mode??(typeof data?.enabled==='boolean'?(data.enabled?'automatico':'desativado'):null);
+ if(!['automatico','manual','desativado'].includes(mode)||!(data.previous===null||typeof data.previous==='string'))return {ok:false,status:400,error:'Controle Android inválido'};
  const old=await androidControl(env);
  if(data.previous!==old.updatedAt)return {ok:false,status:409,error:'Estado alterado. Atualize antes de repetir.'};
- if(data.enabled===old.enabled)return {ok:true,control:old};
- const next={enabled:data.enabled,updatedAt:new Date(Math.max(Date.now(),old.updatedAt?Date.parse(old.updatedAt)+1:0)).toISOString()};
- const result=old.updatedAt===null?await env.DB.prepare("INSERT OR IGNORE INTO publications(id,data,captured_at) VALUES('android-control',?,?)").bind(JSON.stringify(next),next.updatedAt).run():await env.DB.prepare("UPDATE publications SET data=?,captured_at=? WHERE id='android-control' AND captured_at=?").bind(JSON.stringify(next),next.updatedAt,old.updatedAt).run();
- if(result.meta?.changes!==1)return {ok:false,status:409,error:'Estado alterado. Atualize antes de repetir.'};
+ if(mode===old.mode)return {ok:true,control:old};
+ const rev=controlRevision(old),next={mode,enabled:mode!=='desativado',updatedAt:rev,modeSince:rev,approvedGpsMs:null,approvedRollMs:null};
+ if(!await persistAndroidControl(env,old,next))return {ok:false,status:409,error:'Estado alterado. Atualize antes de repetir.'};
+ return {ok:true,control:next};
+}
+async function approveAndroid(env:any,data:any){
+ const sensor=data?.sensor,measurementMs=data?.measurementMs,now=Date.now();
+ if(!['gps','roll'].includes(sensor)||!Number.isSafeInteger(measurementMs)||measurementMs>now+15000||now-measurementMs>180000||!(data.previous===null||typeof data.previous==='string'))return {ok:false,status:400,error:'Leitura inválida ou antiga. Atualize antes de aprovar.'};
+ const old=await androidControl(env);
+ if(old.mode!=='manual'||old.updatedAt!==data.previous||!androidControlAllows(old,measurementMs))return {ok:false,status:409,error:'Modo ou leitura alterados. Atualize antes de aprovar.'};
+ let record:any;
+ if(sensor==='gps'){
+  const {android}=await consumerPositions(env,true);
+  if(!android.candidate?.eligible||android.candidate.measurementMs!==measurementMs)return {ok:false,status:409,error:'GPS não é mais candidato válido; aguarde nova leitura.'};
+  record=android.candidate;
+ }else{
+  try{
+   const r=await fetch('https://abdias-estacao-balanco.gps-seafarer.chatgpt.site/api/latest',{signal:AbortSignal.timeout(10000),headers:{'Cache-Control':'no-cache'}});
+   const v:any=await r.json();
+   if(!r.ok||v.control?.mode!=='manual'||v.control?.updatedAt!==old.updatedAt||!v.candidate?.eligible||v.candidate.measurementMs!==measurementMs||v.stale||v.candidate.quality!=='boa')return {ok:false,status:409,error:'Balanço não é mais candidato válido; aguarde nova leitura.'};
+   record=v.candidate;
+  }catch{return {ok:false,status:503,error:'Estação indisponível. Tente novamente.'}}
+ }
+ const field=sensor==='gps'?'approvedGpsMs':'approvedRollMs';
+ if(old[field]===measurementMs)return {ok:true,control:old};
+ const next={...old,updatedAt:controlRevision(old),[field]:measurementMs};
+ if(!await persistAndroidControl(env,old,next))return {ok:false,status:409,error:'Estado alterado. Atualize antes de repetir.'};
+ await env.DB.prepare('INSERT OR IGNORE INTO publications(id,data,captured_at) VALUES(?,?,?)').bind('android-approval-'+sensor+'-'+measurementMs,JSON.stringify({sensor,measurementMs,approvedAt:next.updatedAt,record}),next.updatedAt).run();
+ if(sensor==='gps'&&record.position){
+  const point=record.position;
+  await env.DB.prepare('INSERT INTO vessel_positions(id,data,recorded_ms) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data').bind([point.source,point.dateTime,point.latitude,point.longitude].join('|'),JSON.stringify(point),measurementMs).run();
+ }
  return {ok:true,control:next};
 }
 async function receiveAndroid(request:Request,env:any){
@@ -70,20 +107,20 @@ async function receiveAndroid(request:Request,env:any){
  if(!Number.isFinite(stamp)||stamp>now+15000||stamp<now-7*86400000)return json({error:'Horário inválido'},400);
  const [old,androidUsage]=await Promise.all([androidState(env),androidControl(env)]);
  const allowedUsage=androidControlAllows(androidUsage,stamp);
- if(old&&stamp<=Number(old.observedMs||0))return json({ok:true,accepted:allowedUsage&&stamp===old.observedMs&&old.status==='validado',reason:!allowedUsage?'Uso do Android desativado ou leitura anterior à ativação':stamp===old.observedMs?old.reason||null:'Lote antigo',reference:allowedUsage&&stamp===old.observedMs?old.reference:null});
+ if(old&&stamp<=Number(old.observedMs||0))return json({ok:true,accepted:allowedUsage&&stamp===old.observedMs&&old.status==='validado'&&androidApproved(androidUsage,'gps',stamp),reason:!allowedUsage?'Uso do Android desativado ou leitura anterior à ativação':stamp===old.observedMs?old.reason||null:'Lote antigo',reference:allowedUsage&&stamp===old.observedMs?old.reference:null});
  if(now-stamp>180000)return json({ok:true,accepted:false,reason:'Registro histórico; não é posição atual'});
  const query=await env.DB.prepare('SELECT data FROM vessel_positions WHERE recorded_ms >= ? ORDER BY recorded_ms DESC LIMIT 2400').bind(now-6*3600000).all();
  const refs=[...query.results.map((r:any)=>JSON.parse(r.data)),...await trailPoints(env)].filter(p=>p.source!==ANDROID);
  const control=await spotControl(env);
- const result=allowedUsage?assessAndroid(data.fixes,refs.filter(p=>allowedFix(control,p)),controlledAndroidState(old,androidUsage),now):{ok:false,reason:androidUsage.enabled?'Leitura anterior à ativação':'Uso do Android desativado pelo Comandante',position:null,reference:null,reference_at:null};
+ const result=allowedUsage?assessAndroid(data.fixes,refs.filter(p=>allowedFix(control,p)),androidControlAllows(androidUsage,Number(old?.observedMs))?old:null,now):{ok:false,reason:androidUsage.enabled?'Leitura anterior à ativação':'Uso do Android desativado pelo Comandante',position:null,reference:null,reference_at:null};
  const state={status:result.ok?'validado':androidUsage.enabled?'rejeitado':'desativado',reason:result.ok?null:result.reason,observedMs:stamp,observedAccuracyMeters:Number.isFinite(latest?.accuracyMeters)&&latest.accuracyMeters>=0&&latest.accuracyMeters<=100000?latest.accuracyMeters:null,observedSog:Number.isFinite(latest?.sog)&&latest.sog>=0&&latest.sog<=1000?latest.sog:null,observedCog:Number.isFinite(latest?.cog)&&latest.cog>=0&&latest.cog<360?latest.cog:null,sampleCount:Array.isArray(data.fixes)?Math.min(8,data.fixes.length):null,receivedAt:new Date(now).toISOString(),position:result.ok?result.position:old?.position||null,reference:result.ok?result.reference:null,reference_at:result.ok?result.reference_at:null,archivedMs:old?.archivedMs||0};
- if(result.ok&&stamp-state.archivedMs>=300000){
+ if(result.ok&&androidApproved(androidUsage,'gps',stamp)&&stamp-state.archivedMs>=300000){
   const point=result.position;
   await env.DB.prepare('INSERT INTO vessel_positions(id,data,recorded_ms) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data').bind([point.source,point.dateTime,point.latitude,point.longitude].join('|'),JSON.stringify(point),stamp).run();
   state.archivedMs=stamp;
  }
  await env.DB.prepare("INSERT INTO publications(id,data,captured_at) VALUES('android-gps-state',?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data,captured_at=excluded.captured_at WHERE excluded.captured_at > publications.captured_at").bind(JSON.stringify(state),new Date(stamp).toISOString()).run();
- return json({ok:true,accepted:result.ok,reason:result.reason||null,reference:result.reference||null});
+ return json({ok:true,accepted:result.ok&&androidApproved(androidUsage,'gps',stamp),reason:result.ok&&androidUsage.mode==='manual'?'GPS tecnicamente válido; aguardando aprovação manual':result.reason||null,reference:result.reference||null});
 }
 async function spotControl(env:any){
  const row=await env.DB.prepare("SELECT data FROM publications WHERE id='spot-control'").first();
@@ -146,7 +183,7 @@ export default {
   return json({error:'Link inválido ou incompleto.'},401);
  }
  try{
- if(path==='/api/android-status'){if(request.method!=='GET')return json({error:'Método não permitido'},405);const {android}=await consumerPositions(env);return json(android);}
+ if(path==='/api/android-status'){if(request.method!=='GET')return json({error:'Método não permitido'},405);const {android}=await consumerPositions(env,true);return json(android);}
  if(path==='/api/tracking/login')return await trackingLogin(request,env,json);
  if(path==='/api/tracking/stats'){if(request.method!=='GET')return json({error:'Método não permitido.'},405);return json(await trackingStats(env));}
  if(path==='/api/tracking'&&!await trackingSession(request,env))return json({error:'Informe sua matrícula para acessar.'},403);
@@ -154,6 +191,7 @@ export default {
   if(request.method!=='POST')return json({error:'Método não permitido.'},405);
   const raw=await request.text();if(raw.length>3500000)return json({error:'Limite excedido.'},413);
   const data=JSON.parse(raw);
+  if(data.androidApproval!==undefined){const result=await approveAndroid(env,data.androidApproval);return result.ok?json({ok:true,androidControl:result.control}):json({error:result.error},result.status);}
   if(data.androidControl!==undefined){const result=await changeAndroidControl(env,data.androidControl);return result.ok?json({ok:true,androidControl:result.control}):json({error:result.error},result.status);}
   if(data.spotControl){
    const {mode,windyHash,enabled}=data.spotControl;

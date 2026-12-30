@@ -42,6 +42,8 @@ export function selectConsumerHistory(history,state,now=Date.now()){
  return {rows,usable:ok};
 }
 
-// Authorization is independent of measurement quality. Missing configuration preserves the existing active station.
-export function androidControlAllows(control,stamp){return control?.enabled===true&&Number.isFinite(stamp)&&(!control.updatedAt||stamp>=Date.parse(control.updatedAt));}
-export function controlledAndroidState(state,control){if(!state)return null;if(!androidControlAllows(control,Number(state.observedMs)))return {...state,status:control?.enabled===true?'aguardando':'desativado'};return state;}
+// Approval never bypasses quality.
+export function androidMode(control){return ['automatico','manual','desativado'].includes(control?.mode)?control.mode:control?.enabled===true?'automatico':'desativado';}
+export function androidControlAllows(control,stamp){const since=control?.modeSince===undefined?control?.updatedAt:control.modeSince;return androidMode(control)!=='desativado'&&Number.isFinite(stamp)&&(!since||stamp>=Date.parse(since));}
+export function androidApproved(control,sensor,stamp){return androidControlAllows(control,stamp)&&(androidMode(control)==='automatico'||control?.[sensor==='gps'?'approvedGpsMs':'approvedRollMs']===stamp);}
+export function controlledAndroidState(state,control){if(!state)return null;if(!androidControlAllows(control,Number(state.observedMs)))return {...state,status:androidMode(control)==='desativado'?'desativado':'aguardando'};if(state.status==='validado'&&!androidApproved(control,'gps',state.observedMs))return {...state,status:'aguardando_aprovacao'};return state;}

@@ -57,5 +57,14 @@ test('Android control persists, requires sync authorization, and excludes the di
  const disabled=(await off.json()).androidControl;assert.equal(disabled.enabled,false);
  const report=await(await worker.fetch(req('/api/android-status'),env)).json();assert.equal(report.status,'desativado');assert.equal(report.position,null);
  assert.equal((await worker.fetch(req('/api/import',{androidControl:{enabled:true,previous:null}}),env)).status,409);
- const on=await worker.fetch(req('/api/import',{androidControl:{enabled:true,previous:disabled.updatedAt}}),env);assert.equal(on.status,200);assert.equal((await on.json()).androidControl.enabled,true);
+ const on=await worker.fetch(req('/api/import',{androidControl:{enabled:true,previous:disabled.updatedAt}}),env);assert.equal(on.status,200);const auto=(await on.json()).androidControl;assert.equal(auto.mode,'automatico');
+ const manual=await worker.fetch(req('/api/import',{androidControl:{mode:'manual',previous:auto.updatedAt}}),env);assert.equal(manual.status,200);
+ const m=(await manual.json()).androidControl;assert.equal(m.mode,'manual');assert.equal(m.approvedGpsMs,null);
+ const bad=await worker.fetch(req('/api/import',{androidApproval:{sensor:'gps',measurementMs:Date.now(),previous:m.updatedAt}}),env);assert.equal(bad.status,409);
+ const now=Date.now()+1,oldFetch=globalThis.fetch;
+ globalThis.fetch=async()=>Response.json({control:m,candidate:{eligible:true,quality:'boa',measurementMs:now},stale:false});
+ try{
+ const accept=await worker.fetch(req('/api/import',{androidApproval:{sensor:'roll',measurementMs:now,previous:m.updatedAt}}),env);assert.equal(accept.status,200);const approved=(await accept.json()).androidControl;assert.equal(approved.approvedRollMs,now);assert.equal(approved.approvedGpsMs,null);assert.equal(approved.modeSince,m.modeSince);
+ const stale=await worker.fetch(req('/api/import',{androidApproval:{sensor:'roll',measurementMs:now,previous:m.updatedAt}}),env);assert.equal(stale.status,409);
+ }finally{globalThis.fetch=oldFetch}
 });
