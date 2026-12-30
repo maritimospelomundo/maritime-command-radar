@@ -37,7 +37,7 @@ export function selectConsumerHistory(history,state,now=Date.now()){
  const external=history.filter(p=>p.source!==ANDROID);
  const newestExternal=external.reduce((m,p)=>Math.max(m,stamp(p)),0);
  const ok=usableAndroid(state,external,now);
- const rows=history.filter(p=>p.source!==ANDROID||stamp(p)<=newestExternal||ok&&stamp(p)<=stamp(state.position));
+ const rows=history.filter(p=>p.source!==ANDROID||stamp(p)<newestExternal||ok&&stamp(p)<=stamp(state.position));
  if(ok)rows.push(state.position);
  return {rows,usable:ok};
 }

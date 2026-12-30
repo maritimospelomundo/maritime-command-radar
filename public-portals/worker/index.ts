@@ -48,7 +48,7 @@ async function receiveAndroid(request:Request,env:any){
  const latest=Array.isArray(data.fixes)?data.fixes.at(-1):null,stamp=Date.parse(latest?.dateTime||''),now=Date.now();
  if(!Number.isFinite(stamp)||stamp>now+15000||stamp<now-7*86400000)return json({error:'Horário inválido'},400);
  const old=await androidState(env);
- if(old&&stamp<=Number(old.observedMs||0))return json({ok:true,accepted:false,reason:'Lote antigo ou já recebido'});
+ if(old&&stamp<=Number(old.observedMs||0))return json({ok:true,accepted:stamp===old.observedMs&&old.status==='validado',reason:stamp===old.observedMs?old.reason||null:'Lote antigo',reference:stamp===old.observedMs?old.reference:null});
  if(now-stamp>180000)return json({ok:true,accepted:false,reason:'Registro histórico; não é posição atual'});
  const query=await env.DB.prepare('SELECT data FROM vessel_positions WHERE recorded_ms >= ? ORDER BY recorded_ms DESC LIMIT 2400').bind(now-6*3600000).all();
  const refs=[...query.results.map((r:any)=>JSON.parse(r.data)),...await trailPoints(env)].filter(p=>p.source!==ANDROID);
