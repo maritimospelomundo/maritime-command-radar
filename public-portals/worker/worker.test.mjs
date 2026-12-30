@@ -16,7 +16,7 @@ test('API rejects missing/wrong keys before touching D1; allowed CORS does not g
 test('Windy can read positions with a valid key but cannot access shore or import', {skip:!process.env.PORTALS_WORKER_BUNDLE}, async()=>{
  const {default:worker}=await import(process.env.PORTALS_WORKER_BUNDLE);
  const key='a'.repeat(43), hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key))),b=>b.toString(16).padStart(2,'0')).join('');
- const env={PAGES_ORIGIN:'https://maritimospelomundo.github.io',TRACK_HASH:hash,DB:{prepare:()=>({bind:()=>({all:async()=>({results:[]})}),first:async()=>({checked_at:new Date().toISOString(),unavailable:0})})}};
+ const env={PAGES_ORIGIN:'https://maritimospelomundo.github.io',TRACK_HASH:hash,DB:{prepare:()=>({bind:()=>({all:async()=>({results:[]}),first:async()=>null}),first:async()=>({checked_at:new Date().toISOString(),unavailable:0})})}};
  for(const origin of ['https://www.windy.com','https://windy.com','null','capacitor://localhost','https://other.example']){
   const headers={Origin:origin,Authorization:`Bearer ${key}`};
   const r=await worker.fetch(new Request('https://example.com/api/position',{headers}),env);
@@ -44,4 +44,18 @@ test('SPOT disabled prevents both RPC collection and source fetch on scheduled r
  const stmt={bind(){return this},first:async()=>({data:JSON.stringify({enabled:false})}),all:async()=>({results:[]}),run:async()=>({meta:{changes:1}})};
  const env={DB:{prepare:()=>stmt,batch:async()=>[]},SPOT_COLLECTOR:{collect:async()=>{rpc++}},SPOT_WORKER:{fetch:async()=>{source++;return Response.json({points:[]})}}};
  try{await worker.scheduled({cron:'*/5 * * * *'},env,{waitUntil:p=>pending=p});await pending;assert.equal(rpc,0);assert.equal(source,0);}finally{globalThis.fetch=old}
+});
+
+test('Android control persists, requires sync authorization, and excludes the disabled source',{skip:!process.env.PORTALS_WORKER_BUNDLE},async()=>{
+ const {default:worker}=await import(process.env.PORTALS_WORKER_BUNDLE);let row=null;
+ const key='u'.repeat(43),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key))),b=>b.toString(16).padStart(2,'0')).join('');
+ const env={SYNC_HASH:hash,TRACK_HASH:hash,DB:{prepare(sql){assert.ok(!sql.startsWith('DELETE'));return {first:async()=>null,bind(...v){return {first:async()=>v[0]==='android-control'?row:null,all:async()=>({results:[]}),run:async()=>{if(sql.includes("'android-control'")){if(sql.startsWith('INSERT')&&row||sql.startsWith('UPDATE')&&row?.captured_at!==v[2])return {meta:{changes:0}};row={data:v[0],captured_at:v[1]};return {meta:{changes:1}}}return {meta:{changes:0}}}}}}}}};
+ const req=(path,body,auth=true)=>new Request('https://example.com'+path,{method:body?'POST':'GET',headers:auth?{Authorization:'Bearer '+key}:{},...(body?{body:JSON.stringify(body)}:{})});
+ assert.equal((await worker.fetch(req('/api/import',{androidControl:{enabled:false,previous:null}},false),env)).status,401);
+ const prior=await(await worker.fetch(req('/api/android-status'),env)).json();assert.equal(prior.control.enabled,true);
+ const off=await worker.fetch(req('/api/import',{androidControl:{enabled:false,previous:null}}),env);assert.equal(off.status,200);
+ const disabled=(await off.json()).androidControl;assert.equal(disabled.enabled,false);
+ const report=await(await worker.fetch(req('/api/android-status'),env)).json();assert.equal(report.status,'desativado');assert.equal(report.position,null);
+ assert.equal((await worker.fetch(req('/api/import',{androidControl:{enabled:true,previous:null}}),env)).status,409);
+ const on=await worker.fetch(req('/api/import',{androidControl:{enabled:true,previous:disabled.updatedAt}}),env);assert.equal(on.status,200);assert.equal((await on.json()).androidControl.enabled,true);
 });
