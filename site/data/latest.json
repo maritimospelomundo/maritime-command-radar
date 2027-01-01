@@ -10390,45 +10390,9 @@
   "vesselApiPosition": {
     "label": "VesselAPI",
     "provider": "VesselAPI terrestrial AIS",
-    "checkedAt": "2026-12-31T17:59:42.803Z",
+    "checkedAt": "2027-01-01T04:53:50.004Z",
     "refreshIntervalMinutes": 360,
     "history": [
-      {
-        "dateTime": "2026-10-02T18:24:33.000Z",
-        "unixTime": 1790965473,
-        "latitude": -23.13187,
-        "longitude": -44.48085,
-        "eventType": "Position Report",
-        "sourceType": "terrestrial",
-        "importedAt": "2026-10-02T18:28:34.479Z",
-        "sog": 0.1,
-        "cog": 229.2,
-        "heading": 158
-      },
-      {
-        "dateTime": "2026-10-02T22:57:38.000Z",
-        "unixTime": 1790981858,
-        "latitude": -23.13226,
-        "longitude": -44.48146,
-        "eventType": "Position Report",
-        "sourceType": "terrestrial",
-        "importedAt": "2026-10-02T23:00:46.640Z",
-        "sog": 0.1,
-        "cog": 238.8,
-        "heading": 141
-      },
-      {
-        "dateTime": "2026-10-03T00:48:31.000Z",
-        "unixTime": 1790988511,
-        "latitude": -23.13228,
-        "longitude": -44.48151,
-        "eventType": "Position Report",
-        "sourceType": "terrestrial",
-        "importedAt": "2026-10-03T08:12:59.049Z",
-        "sog": 0.2,
-        "cog": 59.3,
-        "heading": 137
-      },
       {
         "dateTime": "2026-10-03T13:21:30.000Z",
         "unixTime": 1791033690,
@@ -12252,19 +12216,31 @@
         "sog": 1.3,
         "cog": 256.7,
         "heading": 247
+      },
+      {
+        "dateTime": "2027-01-01T01:05:10.000Z",
+        "unixTime": 1798765510,
+        "latitude": -33.13455,
+        "longitude": 17.64086,
+        "eventType": "Position Report",
+        "sourceType": "terrestrial",
+        "importedAt": "2027-01-01T04:53:50.004Z",
+        "sog": 4.2,
+        "cog": 25.9,
+        "heading": 49
       }
     ],
     "lastKnown": {
-      "dateTime": "2026-12-31T14:19:31.000Z",
-      "unixTime": 1798726771,
-      "latitude": -33.15744,
-      "longitude": 17.64972,
+      "dateTime": "2027-01-01T01:05:10.000Z",
+      "unixTime": 1798765510,
+      "latitude": -33.13455,
+      "longitude": 17.64086,
       "eventType": "Position Report",
       "sourceType": "terrestrial",
-      "importedAt": "2026-12-31T17:59:42.803Z",
-      "sog": 1.3,
-      "cog": 256.7,
-      "heading": 247
+      "importedAt": "2027-01-01T04:53:50.004Z",
+      "sog": 4.2,
+      "cog": 25.9,
+      "heading": 49
     }
   },
   "dailyWatch": {
